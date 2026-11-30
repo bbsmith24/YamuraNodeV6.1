@@ -46,7 +46,7 @@
 // Shock     0000111 0000-1111                    0x70-0x7F
 // WheelSpd  0001000 0000-1111                    0x80-0x8F
 // RPM       0001001 0000      (only one allowed) 0x90
-// CAN       0001010 0000      (only one allowed) 0xA0
+// CAN       0001010 0000-0001 (only one allowed) 0xA0 OBD-II reading, 0xA1 status (YamuraNode_OBDII)
 // BT        0001011 0000-0010 (only one allowed) 0xB0 OBD, 0xB1 TPMS, 0xB2 link status
 //
 // CAN setup
@@ -198,8 +198,57 @@ union RPM_Data
 } rpmData;
 
 //
-// 0xA0 CAN structures
-// not defined yet
+// 0xA0-0xA1 hardwired OBD-II node (YamuraNode_OBDII) structures
+// one node; the low nibble is the record type, not a node number
+//
+#define OBD_READING_ID 0xA0
+#define OBD_STATUS_ID  0xA1
+//
+// 0xA0 OBD-II reading - same layout as the Bluetooth node's 0xB0 record: the raw reply bytes,
+// the viewer applies the PID's formula (e.g. mode 0x01 PID 0x0C RPM = (256*A + B) / 4)
+//
+#define OBD_READING_SIZE 12        // valid CAN FD length
+struct __attribute__((packed)) OBD_Reading_Structure
+{
+  uint32_t timestamp;        // 4 bytes - hub time (ms) the reply arrived
+  uint8_t  mode;             // 1 byte  - OBD mode, e.g. 0x01 current data
+  uint8_t  pid;              // 1 byte  - PID
+  uint8_t  byteCount;        // 1 byte  - data bytes used (1-4)
+  uint8_t  data[4];          // 4 bytes - A, B, C, D
+  uint8_t  ecu;              // 1 byte  - responding ECU (reply id - 0x7E8: 0 = engine)
+                             // ------------
+                             //       12 total bytes
+};
+union OBD_Reading_Data
+{
+  OBD_Reading_Structure dataStructure;
+  uint8_t dataBuffer[OBD_READING_SIZE];
+} obdReadingData;
+//
+// 0xA1 status - sent once a second
+//
+#define OBD_STATUS_SIZE 12         // valid CAN FD length
+#define OBD_STATE_STARTING   0     // finding which PIDs the car supports
+#define OBD_STATE_POLLING    1     // polling PIDs
+#define OBD_STATE_NO_REPLY   2     // the car isn't answering (ignition off, wrong bit rate, not connected)
+struct __attribute__((packed)) OBD_Status_Structure
+{
+  uint32_t timestamp;        // 4 bytes - hub time (ms)
+  uint8_t  state;            // 1 byte  - OBD_STATE_xx
+  uint8_t  supportedPids;    // 1 byte  - configured PIDs the car supports
+  uint16_t requests;         // 2 bytes - requests in the last second
+  uint16_t replies;          // 2 bytes - replies in the last second
+  uint8_t  sendFailures;     // 1 byte  - requests that couldn't be sent in the last second (no ACK on
+                             //           the car bus: not connected or wrong bit rate), capped at 255
+  uint8_t  reserved;         // 1 byte
+                             // ------------
+                             //       12 total bytes
+};
+union OBD_Status_Data
+{
+  OBD_Status_Structure dataStructure;
+  uint8_t dataBuffer[OBD_STATUS_SIZE];
+} obdStatusData;
 
 //
 // 0xB0-0xB2 Bluetooth node structures (YamuraNode_BT)

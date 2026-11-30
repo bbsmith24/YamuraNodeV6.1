@@ -14,6 +14,7 @@ All nodes are PlatformIO projects for the Teensy 4.0:
 | YamuraNode_IRTire | MLX90621 IR tire temperature | 0x60-0x6F |
 | YamuraNode_Speed | Wheel speed | 0x80-0x8F |
 | YamuraNode_RPM | Engine RPM (tach via optocoupler) + shift light | 0x90 |
+| YamuraNode_OBDII | Hardwired OBD-II on the car's CAN bus (framework) | 0xA0-0xA1 |
 | YamuraNode_BT | Bluetooth: OBD-II dongle + BLE TPMS sensors (Teensy + ESP32, framework) | 0xB0-0xB2 |
 | YamuraNode_Analyze | CAN bus analyzer (serial monitor of all node messages) | listens to all |
 
