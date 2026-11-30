@@ -5,7 +5,7 @@ Reads Bluetooth devices in the car and sends their data to the hub on CAN FD:
 - **TPMS** from BLE tire pressure sensors, by listening to their advertisements (no pairing)
 
 **Status: framework.** Both projects build, but nothing has run on hardware yet. The TPMS decoder has no
-sensor formats yet (see *TPMS*), and the hub and YamuraView don't handle 0xB0-0xB2 yet (see *Still to do*).
+sensor formats yet (see *TPMS*). The hub logs 0xB0-0xB2 and YamuraView reads them (see *Done elsewhere*).
 
 ```
  OBD dongle ───BT/BLE──┐
@@ -93,13 +93,19 @@ The ESP32 scans BLE continuously and passively, at 50% duty so the OBD link keep
 - With `VERBOSE` defined in `src/main.cpp`, the Teensy prints readings and link events on USB serial. ESP32 log
   lines (discovery, OBD connection, errors) are always printed there.
 
+## Done elsewhere
+
+- **Hub (YamuraHubV6.1, `teensy41` branch, 87a3b67):** mailbox 9 receives 0xB0-0xBF and logs 0xB0, 0xB1 and 0xB2
+  as 12-byte records, with the CAN id as the record type. Other ids in the range are dropped.
+- **YamuraView (f35b5dd, after build 31):** reads the three records. OBD replies are decoded with the mode 01 PID
+  table in `YamuraView.Core/ObdPids.cs` (mph, °F, psi); a PID that isn't in the table gets an `OBD-mmpp` channel
+  with the raw value, so add a line to the table for any new PID you poll. Channels: `OBD-*`,
+  `TPMS-<wheel>-Pressure/Temp/Battery/Alarm`, `BT-OBD-State`, `BT-OBD-Rate`, `BT-TPMS-Seen` and `BT-Alive`.
+
 ## Still to do
 
-1. **Hub (YamuraHubV6.1):** add a mailbox filter for 0xB0-0xBF and log the three records. Until then the hub
-   drops them.
-2. **YamuraView:** read records 0xB0-0xB2, with an OBD PID formula table, giving channels such as `OBD-RPM`,
-   `OBD-Coolant` and `TPMS-FL-Pressure`.
-3. **TPMS decoders** for the sensors you use.
-4. **Multi-PID OBD requests.**
-5. **Bench tests**, in this order: ESP32 DevKit alone (discovery output) → ESP32 + dongle (ELM327 init and request
-   rate) → link to the Teensy (`YamuraNode_Analyze` shows the CAN frames) → hub logging.
+1. **TPMS decoders** for the sensors you use.
+2. **Multi-PID OBD requests.**
+3. **Bench tests**, in this order: ESP32 DevKit alone (discovery output) → ESP32 + dongle (ELM327 init and request
+   rate) → link to the Teensy (`YamuraNode_Analyze` shows the CAN frames) → hub logging → open the log in
+   YamuraView. The hub needs firmware 87a3b67 or later, and YamuraView a build after 31.
