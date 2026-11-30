@@ -136,6 +136,63 @@ On the Pi, `sudo apt install rtklib` gives the real `str2str` (commands under
 *Base*). Only one program can hold a COM port, so close the serial monitor or
 GPS_Reader on that port first.
 
+### MDOT stations near the tracks
+
+Distance from the car to the correction station (the baseline) decides how
+quickly and reliably the F9P reaches RTK fixed. Every track so far is within
+about 27 km of an MDOT station, including Ohio partner sites the MDOT caster
+relays:
+
+| Track | Nearest stations (mount name without `_RTCM3-GG`) |
+|---|---|
+| Schoolcraft College Public Safety Training Complex | MILI 7 km, WAYNE 11 km, WILLOWRUN 20 km |
+| Toledo Express Airport | FULTON 27 km, TOLEDO 27 km (Ohio), ADRIAN 41 km |
+| Barstow Airport (Midland) | MIDLAND 5 km, BAYCITY 25 km, COLEMAN 27 km |
+| Oscoda-Wurtsmith Airport | MITW (Tawas City) 24 km, then 61 km and more |
+| Michigan International Speedway | MANCHESTER 19 km, ADRIAN 24 km, HUDSON 26 km |
+
+Distances use approximate track coordinates (checked 2026-11-30). For a new
+track, the caster's source table lists every station with its latitude and
+longitude, and needs no login:
+
+```powershell
+curl.exe -s -H "Ntrip-Version: Ntrip/2.0" http://148.149.0.87:10001/
+```
+
+Each `STR;` line has the mount name, constellations, and latitude and longitude
+in fields 10 and 11. `NEAREST_RTCM3-GG` picks the closest station from the GGA
+position, as long as `--lat`/`--lon` is the track's position.
+
+**What to expect:**
+- **Fixed accuracy:** about 1 cm + 1 mm per km of baseline, so 1-4 cm
+  horizontally at these tracks. Standalone GPS is 1-2 m.
+- **Time to fix:** under about 10 km (Schoolcraft, Midland) the F9P fixes
+  quickly and re-fixes within seconds after a dropout. At 20-27 km (MIS, Oscoda,
+  Toledo) expect longer fix times and some float, especially after dropouts and
+  when solar activity is high. Over about 50 km it is mostly float.
+- **GPS + GLONASS only:** every MDOT mount is GPS & GLO, so Galileo can't be
+  used for RTK. Fewer corrected satellites means slower fixes on the longer
+  baselines.
+- **Datum:** MDOT coordinates are NAD83(2011), about 1-1.5 m from the WGS84 used
+  by satellite imagery. Record track maps and laps with RTK so both use the same
+  datum.
+
+**What RTK gives:** lap-to-lap and session-to-session line comparison (standalone
+GPS wanders 1-2 m sideways, the size of line differences), and crossing times
+well under 1 ms at start/finish and sector lines (1 m of GPS noise is about
+22 ms at 45 m/s). A constant offset already cancels out of lap times.
+
+**Antenna first:** bench tests reached only about 20 dBHz signal strength on L1
+and L2 (good is 40-50), which gives float at best at any distance. Mount the
+antenna with clear sky on a metal ground plane, and check with the satellite
+diagnostics build that signal strength reaches 35-40 dBHz or more, before
+judging RTK at a track.
+
+**If a track is mostly float:** an F9P base on a tripod at the track gives a
+baseline under 2 km. Measure its position once with MDOT RTK and reuse that
+coordinate on every visit, so track maps stay in the same place between
+sessions.
+
 ## Correction radio (DX-SMART LoRa UART module, 915 MHz)
 
 A pair of DX-SMART LoRa serial modules (SX1262, AT-command firmware V1.2.4)
