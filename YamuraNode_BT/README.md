@@ -1,0 +1,105 @@
+# YamuraNode_BT — Teensy 4.0 + ESP32 Bluetooth node
+
+Reads Bluetooth devices in the car and sends their data to the hub on CAN FD:
+- **OBD-II** through an ELM327-compatible dongle (Kiwi and similar), over Bluetooth Classic or BLE
+- **TPMS** from BLE tire pressure sensors, by listening to their advertisements (no pairing)
+
+**Status: framework.** Both projects build, but nothing has run on hardware yet. The TPMS decoder has no
+sensor formats yet (see *TPMS*), and the hub and YamuraView don't handle 0xB0-0xB2 yet (see *Still to do*).
+
+```
+ OBD dongle ───BT/BLE──┐
+ TPMS sensors ───BLE───┤   ESP32 ──Serial2 921600──> Teensy 4.0 ──CAN FD──> Hub
+                           (Bluetooth)               (hub time, YamuraLog structures)
+```
+
+| Folder | What |
+|---|---|
+| `src/`, `include/config.h`, `platformio.ini` | Teensy 4.0: CAN FD node, configuration |
+| `esp32/` | ESP32 Bluetooth firmware (its own PlatformIO project) |
+| `common/BT_Link.h` | serial protocol between the two, used by both projects |
+
+## Why two processors
+
+- **The Teensy keeps the node framework:** CAN FD, `YamuraLog_Common`, and the hub heartbeat (0x10) for hub
+  time. The ESP32's CAN controller is CAN 2.0 only, so it can't talk to the hub directly.
+- **The ESP32 has both Bluetooth kinds.** It must be the original ESP32 (WROOM-32E, or **WROOM-32UE** with an
+  external antenna, recommended in a car): many OBD dongles are Bluetooth Classic, TPMS sensors are BLE, and the
+  ESP32-S3/C3/C6 and nRF52 are BLE-only.
+- The ESP32 firmware uses the core's Bluedroid BLE library, not NimBLE: NimBLE can't run alongside
+  `BluetoothSerial` (Classic).
+
+## CAN messages
+
+Defined in `YamuraLog_Common/src/YamuraLog_Structures.h`. One BT node per car; the low nibble of the ID is the
+record type. All are 12 bytes and start with the hub-time timestamp (ms).
+
+| ID | Record | Contents |
+|---|---|---|
+| 0xB0 | OBD reading | mode, PID, byte count, raw data A-D. The viewer applies the PID's formula, e.g. RPM = (256A + B) / 4 |
+| 0xB1 | TPMS reading | wheel (FL/FR/RL/RR), flags, pressure (0.1 kPa), temperature (0.1 °C), battery %, RSSI |
+| 0xB2 | Link status, once a second | OBD state (off / searching / init / polling / no reply), OBD RSSI, wheels heard in the last 60 s, ESP32 alive, OBD requests and replies in the last second |
+
+Timestamps are the time each reading reached the ESP32: the ESP32 sends the reading's age with it, and the Teensy
+subtracts it.
+
+## Wiring
+
+| Teensy 4.0 | ESP32 | |
+|---|---|---|
+| 8 (TX2) | GPIO16 (RX2) | link, 921600 baud |
+| 7 (RX2) | GPIO17 (TX2) | link |
+| 2 | EN | reset (the Teensy resets the ESP32 at start-up) |
+| 3 | GPIO0 | boot mode (only for flashing through the Teensy) |
+| GND | GND | |
+
+Power the ESP32 from its own 3.3 V regulator: it draws 150-300 mA peaks with Bluetooth running, more than the
+Teensy's 3.3 V output should supply. CAN FD transceiver and 12 V input as on the other nodes.
+
+## Configuration
+
+`include/config.h` on the Teensy. The Teensy sends it to the ESP32 every time the ESP32 starts:
+- **OBD dongle:** `OBD_TRANSPORT` (`LINK_OBD_NONE`, `LINK_OBD_CLASSIC` or `LINK_OBD_BLE`), name or MAC, and for
+  BLE the serial service and characteristic UUIDs (look the dongle up in nRF Connect).
+- **PIDs:** mode, PID and interval. Each request takes about 30-60 ms through the dongle and the car, so the total
+  across all PIDs is about 15-30 requests a second.
+- **TPMS sensors:** wheel, decoder format and MAC address.
+
+## OBD-II
+
+The ESP32 runs OBD in its own task: connect, initialize the ELM327 (`ATZ`, `ATE0`, `ATL0`, `ATS0`, `ATH0`,
+`ATSP0`, then `0100` to find the car's protocol), then poll whichever PID is most overdue. If the link drops or
+the car stops answering (10 requests in a row), it starts over after 5 s. Not done yet: multi-PID requests
+(`01 0C 0D 11`, about 3× the rate on most CAN cars).
+
+## TPMS
+
+The ESP32 scans BLE continuously and passively, at 50% duty so the OBD link keeps its share.
+- **No sensors configured: discovery mode.** Every advertiser with manufacturer data is printed on the Teensy's
+  USB serial (each at most every 5 s): address, RSSI, name and the manufacturer data in hex. Use it to find your
+  sensors' addresses.
+- **Working out a sensor's format:** list the sensor with `TPMS_FORMAT_LOG_ONLY`, watch its manufacturer data while
+  changing the pressure (or use nRF Connect), and find the pressure, temperature and battery bytes. Then add a
+  `TPMS_FORMAT_xx` case in `DecodeTpms()` in `esp32/src/Tpms.cpp`. Each brand has its own layout, and some
+  app-only sensors are proprietary or encrypted, so check a sensor before buying a set.
+
+## Building and flashing
+
+- **Teensy:** `pio run -e teensy40 -t upload` in this folder.
+- **ESP32:** `pio run -t upload` in `esp32/`, through a USB-serial adapter or an ESP32 DevKit's USB port.
+- **ESP32 through the Teensy:** flash the Teensy with `pio run -e teensy40_esp_passthrough -t upload`, which
+  turns it into a USB-serial bridge with esptool's reset lines on EN/GPIO0. Then upload the ESP32 firmware to the
+  Teensy's COM port, and reflash the Teensy with `teensy40` afterwards. Untested.
+- With `VERBOSE` defined in `src/main.cpp`, the Teensy prints readings and link events on USB serial. ESP32 log
+  lines (discovery, OBD connection, errors) are always printed there.
+
+## Still to do
+
+1. **Hub (YamuraHubV6.1):** add a mailbox filter for 0xB0-0xBF and log the three records. Until then the hub
+   drops them.
+2. **YamuraView:** read records 0xB0-0xB2, with an OBD PID formula table, giving channels such as `OBD-RPM`,
+   `OBD-Coolant` and `TPMS-FL-Pressure`.
+3. **TPMS decoders** for the sensors you use.
+4. **Multi-PID OBD requests.**
+5. **Bench tests**, in this order: ESP32 DevKit alone (discovery output) → ESP32 + dongle (ELM327 init and request
+   rate) → link to the Teensy (`YamuraNode_Analyze` shows the CAN frames) → hub logging.

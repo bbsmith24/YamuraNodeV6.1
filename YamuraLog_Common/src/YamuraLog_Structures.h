@@ -47,6 +47,7 @@
 // WheelSpd  0001000 0000-1111                    0x80-0x8F
 // RPM       0001001 0000      (only one allowed) 0x90
 // CAN       0001010 0000      (only one allowed) 0xA0
+// BT        0001011 0000-0010 (only one allowed) 0xB0 OBD, 0xB1 TPMS, 0xB2 link status
 //
 // CAN setup
 #define ARB_BAUD 500000
@@ -199,5 +200,88 @@ union RPM_Data
 //
 // 0xA0 CAN structures
 // not defined yet
+
+//
+// 0xB0-0xB2 Bluetooth node structures (YamuraNode_BT)
+// one node; the low nibble is the record type, not a node number
+//
+#define BT_OBD_ID    0xB0
+#define BT_TPMS_ID   0xB1
+#define BT_STATUS_ID 0xB2
+//
+// 0xB0 OBD-II reading - the raw reply bytes; the viewer applies the PID's formula
+// (e.g. mode 0x01 PID 0x0C RPM = (256*A + B) / 4)
+//
+#define BT_OBD_SIZE 12             // valid CAN FD length
+struct __attribute__((packed)) BT_OBD_Structure
+{
+  uint32_t timestamp;        // 4 bytes - hub time (ms) the reply was received
+  uint8_t  mode;             // 1 byte  - OBD mode, e.g. 0x01 current data
+  uint8_t  pid;              // 1 byte  - PID
+  uint8_t  byteCount;        // 1 byte  - data bytes used (1-4)
+  uint8_t  data[4];          // 4 bytes - A, B, C, D
+  uint8_t  reserved;         // 1 byte
+                             // ------------
+                             //       12 total bytes
+};
+union BT_OBD_Data
+{
+  BT_OBD_Structure dataStructure;
+  uint8_t dataBuffer[BT_OBD_SIZE];
+} btObdData;
+//
+// 0xB1 TPMS reading
+//
+#define BT_TPMS_SIZE 12            // valid CAN FD length
+#define TPMS_WHEEL_FL 0
+#define TPMS_WHEEL_FR 1
+#define TPMS_WHEEL_RL 2
+#define TPMS_WHEEL_RR 3
+#define TPMS_FLAG_ALARM   0x01     // sensor reports an alarm (leak, low pressure)
+#define TPMS_FLAG_NO_TEMP 0x02     // sensor has no temperature
+#define TPMS_FLAG_NO_BATT 0x04     // sensor has no battery level
+struct __attribute__((packed)) BT_TPMS_Structure
+{
+  uint32_t timestamp;        // 4 bytes - hub time (ms) the advertisement was received
+  uint8_t  wheel;            // 1 byte  - TPMS_WHEEL_xx
+  uint8_t  flags;            // 1 byte  - TPMS_FLAG_xx
+  uint16_t pressure;         // 2 bytes - 0.1 kPa (gauge)
+  int16_t  temperature;      // 2 bytes - 0.1 deg C
+  uint8_t  battery;          // 1 byte  - percent
+  int8_t   rssi;             // 1 byte  - dBm
+                             // ------------
+                             //       12 total bytes
+};
+union BT_TPMS_Data
+{
+  BT_TPMS_Structure dataStructure;
+  uint8_t dataBuffer[BT_TPMS_SIZE];
+} btTpmsData;
+//
+// 0xB2 link status - sent once a second
+//
+#define BT_STATUS_SIZE 12          // valid CAN FD length
+#define BT_OBD_STATE_OFF        0  // no OBD device configured
+#define BT_OBD_STATE_SEARCHING  1  // connecting to the dongle
+#define BT_OBD_STATE_INIT       2  // connected, initializing the ELM327
+#define BT_OBD_STATE_POLLING    3  // polling PIDs
+#define BT_OBD_STATE_NO_REPLY   4  // connected, but the car isn't answering
+struct __attribute__((packed)) BT_STATUS_Structure
+{
+  uint32_t timestamp;        // 4 bytes - hub time (ms)
+  uint8_t  obdState;         // 1 byte  - BT_OBD_STATE_xx
+  int8_t   obdRssi;          // 1 byte  - dBm, 0 = unknown
+  uint8_t  tpmsSeen;         // 1 byte  - bit per wheel, set if heard in the last 60 s
+  uint8_t  espAlive;         // 1 byte  - 1 if the ESP32 sent anything in the last 3 s
+  uint16_t obdRequests;      // 2 bytes - OBD requests in the last second
+  uint16_t obdReplies;       // 2 bytes - OBD replies in the last second
+                             // ------------
+                             //       12 total bytes
+};
+union BT_STATUS_Data
+{
+  BT_STATUS_Structure dataStructure;
+  uint8_t dataBuffer[BT_STATUS_SIZE];
+} btStatusData;
 
 #endif
