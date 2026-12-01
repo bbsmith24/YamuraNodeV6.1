@@ -98,6 +98,38 @@ union AD_v2_Data
   uint8_t dataBuffer[AD_SIZE];
 } adData;
 //
+// 0x30-0x3F A2D mask message (replaces AD_v2 - nodes and hub are updated together). Each of the
+// 8 ports is off, analog or digital; the masks say which, so the message is as long as the ports
+// in use and needs no configuration to decode:
+//   timestamp (4) | analog mask (1) | digital mask (1) | digital bits (1) | analog values (2 each)
+// bit n of each mask / of the digital bits is port n; analog values follow in port order.
+// The hub logs it as a length-prefixed record (0xE0) of AD_MASK_LEN(analogMask) bytes - the CAN
+// frame itself is padded up to a valid CAN FD length (8, 12, 16, 20, 24).
+//
+#define AD_PORTS 8
+#define AD_MASK_HEADER_SIZE 7
+#define AD_MASK_MAX_SIZE (AD_MASK_HEADER_SIZE + 2 * AD_PORTS)   // 23
+#define AD_PORT_OFF     0
+#define AD_PORT_ANALOG  1
+#define AD_PORT_DIGITAL 2          // input with pull-up
+inline uint8_t AD_MASK_LEN(uint8_t analogMask)
+{
+  return AD_MASK_HEADER_SIZE + 2 * __builtin_popcount(analogMask);
+}
+struct __attribute__((packed)) AD_Mask_Structure
+{
+  uint32_t timestamp;        // 4 bytes - hub time (ms)
+  uint8_t  analogMask;       // 1 byte  - bit per port: analog
+  uint8_t  digitalMask;      // 1 byte  - bit per port: digital
+  uint8_t  digitalBits;      // 1 byte  - bit per port: digital value (only digital ports are meaningful)
+  uint16_t analogVal[AD_PORTS]; // 2 bytes per analog port, in port order (only the first N are sent)
+};
+union AD_Mask_Data
+{
+  AD_Mask_Structure dataStructure;
+  uint8_t dataBuffer[AD_MASK_MAX_SIZE];
+} adMaskData;
+//
 // IMU structures
 //
 #define IMU_SIZE 16

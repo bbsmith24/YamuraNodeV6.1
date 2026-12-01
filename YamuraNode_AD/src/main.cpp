@@ -29,12 +29,12 @@
 // RPM       0001001 0000      (one allowed) 0x90
 // CAN       0001010 0000      (one allowed) 0xA0
 //
-// A/D pin definitions
-// max of 8 pins available, don't double up (no digital and analog reads...)
-int digitalPins[8];
-int analogPins[8];
-int digitalPinCount = 0;
-int analogPinCount = 0;
+// ports - 8, each off, analog or digital (AD_PORT_xx). Port n is pin 14 + n (A0-A7), which can be
+// read either way. Set in SetupChannels() for now; step 3 sends it from the hub's config.ini
+#define AD_FIRST_PIN 14
+uint8_t portMode[AD_PORTS];
+uint8_t analogMask = 0;
+uint8_t digitalMask = 0;
 //
 // flexcan FD port
 //
@@ -49,6 +49,7 @@ uint32_t deltaTime = 0;
 //
 //
 void SetupChannels();
+void ApplyPortModes(const uint8_t *modes);
 void SendSensorValues();
 
 void setup(void)
@@ -88,38 +89,42 @@ void setup(void)
 //
 void SendSensorValues()
 {
-  adData.dataStructure.timestamp = millis() + deltaTime;
-  adData.dataStructure.digitalVal = 0;
-  // read the digital pins
-  for (int idx = 0; idx < digitalPinCount; idx++)
+  adMaskData.dataStructure.timestamp = millis() + deltaTime;
+  adMaskData.dataStructure.analogMask = analogMask;
+  adMaskData.dataStructure.digitalMask = digitalMask;
+  adMaskData.dataStructure.digitalBits = 0;
+  // digital ports set their bit, analog ports append a value - in port order
+  int analogCount = 0;
+  for (int port = 0; port < AD_PORTS; port++)
   {
-    adData.dataStructure.digitalVal += (uint8_t)(digitalRead(digitalPins[idx]) << idx);
+    if (portMode[port] == AD_PORT_DIGITAL)
+    {
+      if (digitalRead(AD_FIRST_PIN + port))
+      {
+        adMaskData.dataStructure.digitalBits |= (uint8_t)(1 << port);
+      }
+    }
+    else if (portMode[port] == AD_PORT_ANALOG)
+    {
+      adMaskData.dataStructure.analogVal[analogCount++] = analogRead(AD_FIRST_PIN + port);
+    }
   }
-  // read the analog pins
-  for (int idx = 0; idx < analogPinCount; idx++)
-  {
-    adData.dataStructure.analogVal[idx] = analogRead(analogPins[idx]);
-  }
-
-
+  // 7 + 2 per analog port; the CAN FD frame is padded up to the next valid length
+  uint8_t length = AD_MASK_LEN(analogMask);
   CANFD_message_t msg;
-  msg.len = AD_SIZE;
+  msg.len = length;
   msg.id = CANID;
   msg.seq = 1;
-  // load the message payload (copy from dataBuffer)
-  for (int idx = 0; idx < AD_SIZE; idx++)
-  {
-    msg.buf[idx] = adData.dataBuffer[idx];
-  }
+  memset(msg.buf, 0, sizeof(msg.buf));
+  memcpy(msg.buf, adMaskData.dataBuffer, length);
   #ifdef EXTRA_VERBOSE
-  sprintf(buffer512, "Send\t%ld\tid\t0x%02X\tAnalog\t%d\t%d\t%d\t%d Digital 0x%X",
-          adData.dataStructure.timestamp,
+  sprintf(buffer512, "Send\t%lu\tid\t0x%02X\tanalog mask 0x%02X\tdigital mask 0x%02X\tdigital 0x%02X\t%d bytes",
+          (unsigned long)adMaskData.dataStructure.timestamp,
           (int)msg.id,
-          adData.dataStructure.analogVal[0],
-          adData.dataStructure.analogVal[1],
-          adData.dataStructure.analogVal[2],
-          adData.dataStructure.analogVal[3],
-          adData.dataStructure.digitalVal);
+          analogMask,
+          digitalMask,
+          adMaskData.dataStructure.digitalBits,
+          length);
   Serial.println(buffer512);
   #endif
   // write to can3
@@ -183,21 +188,36 @@ void loop()
 //
 //
 void SetupChannels() {
-  // digitial channels - input with internal pullup
-  digitalPinCount = 4;
-  digitalPins[0] = 14;
-  digitalPins[1] = 15;
-  digitalPins[2] = 16;
-  digitalPins[3] = 17;
-  // define digital pins as INPUT_PULLUP
-  for (int digitalPinIdx = 0; digitalPinIdx < digitalPinCount; digitalPinIdx++) {
-    pinMode(digitalPins[digitalPinIdx], INPUT_PULLUP);
+  // ports 0-3 (pins 14-17) digital, ports 4-7 (pins 18-21) analog - the same as before the mask
+  // message. Step 3 replaces this with the configuration sent by the hub
+  const uint8_t defaultModes[AD_PORTS] = { AD_PORT_DIGITAL, AD_PORT_DIGITAL, AD_PORT_DIGITAL, AD_PORT_DIGITAL,
+                                           AD_PORT_ANALOG,  AD_PORT_ANALOG,  AD_PORT_ANALOG,  AD_PORT_ANALOG };
+  ApplyPortModes(defaultModes);
+}
+//
+// set each port's mode and pin, and the masks the data message carries
+//
+void ApplyPortModes(const uint8_t *modes)
+{
+  analogMask = 0;
+  digitalMask = 0;
+  for (int port = 0; port < AD_PORTS; port++)
+  {
+    portMode[port] = modes[port];
+    int pin = AD_FIRST_PIN + port;
+    if (portMode[port] == AD_PORT_DIGITAL)
+    {
+      pinMode(pin, INPUT_PULLUP);
+      digitalMask |= (uint8_t)(1 << port);
+    }
+    else if (portMode[port] == AD_PORT_ANALOG)
+    {
+      pinMode(pin, INPUT_DISABLE);   // analog input - no pull-up or keeper skewing the reading
+      analogMask |= (uint8_t)(1 << port);
+    }
+    else
+    {
+      pinMode(pin, INPUT_DISABLE);
+    }
   }
-  // analog channels
-  analogPinCount = 4;
-  analogPins[0] = 18;
-  analogPins[1] = 19;
-  analogPins[2] = 20;
-  analogPins[3] = 21;
-  // no setup required for analog pins
 }
