@@ -101,11 +101,17 @@ The ESP32 scans BLE continuously and passively, at 50% duty so the OBD link keep
   table in `YamuraView.Core/ObdPids.cs` (mph, °F, psi); a PID that isn't in the table gets an `OBD-mmpp` channel
   with the raw value, so add a line to the table for any new PID you poll. Channels: `OBD-*`,
   `TPMS-<wheel>-Pressure/Temp/Battery/Alarm`, `BT-OBD-State`, `BT-OBD-Rate`, `BT-TPMS-Seen` and `BT-Alive`.
+  The hardwired OBD-II node's 0xA0 readings (78224ad) land in the same `OBD-*` channels.
+- **YamuraView channel profiles (055546b, 7a18fc0):** Channels > Channel Setup can rename and rescale any of these
+  channels per car, and set its display filter, Strip Chart graph, line width and color.
 
 ## Still to do
 
 1. **TPMS decoders** for the sensors you use.
 2. **Multi-PID OBD requests.**
-3. **Bench tests**, in this order: ESP32 DevKit alone (discovery output) → ESP32 + dongle (ELM327 init and request
+3. **Configuration from the hub:** the dongle, PIDs and TPMS sensors are compiled into `include/config.h`. The
+   hello/config messages the A2D node uses (0x700 / 0x600 + node id, `NodeConfigCrc` in `YamuraLog_Common`) would
+   let the hub's `config.ini` set them, kept in the Teensy's EEPROM and pushed to the ESP32 as now.
+4. **Bench tests**, in this order: ESP32 DevKit alone (discovery output) → ESP32 + dongle (ELM327 init and request
    rate) → link to the Teensy (`YamuraNode_Analyze` shows the CAN frames) → hub logging → open the log in
    YamuraView. The hub needs firmware 87a3b67 or later, and YamuraView a build after 31.

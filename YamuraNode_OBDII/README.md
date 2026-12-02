@@ -4,8 +4,8 @@ Polls OBD-II data straight from the car's CAN bus through the OBD-II connector, 
 FD. No dongle and no Bluetooth: about 50-150 requests a second, against 15-30 through a Bluetooth dongle
 (`YamuraNode_BT`).
 
-**Status: framework.** It builds, but nothing has run on a car yet. The hub and YamuraView don't log or read
-0xA0-0xA1 yet (see *Still to do*).
+**Status: framework.** It builds, but nothing has run on a car yet. The hub logs 0xA0-0xA1 and YamuraView reads
+them (see *Done elsewhere*).
 
 ```
  OBD-II connector ──CAN 500k──> transceiver ──> Teensy 4.0 CAN1        CAN3 ──CAN FD──> Hub
@@ -66,17 +66,25 @@ on the bus is filtered out in hardware.
 With `VERBOSE` defined in `src/main.cpp`, it prints the supported PIDs, skipped PIDs and once-a-second counts on
 USB serial. `EXTRA_VERBOSE` adds every reply with its round-trip time.
 
+## Done elsewhere
+
+- **Hub (YamuraHubV6.1, `teensy41` branch, caf02a1):** `CAN_CANMessage()` (mailbox 8, 0xA0-0xAF) logs 0xA0 and
+  0xA1 as 12-byte records, with the CAN id as the record type. Other ids in the range are dropped.
+- **YamuraView (78224ad, after build 31):** 0xA0 is read like the Bluetooth node's 0xB0 - same layout, same PID
+  table in `YamuraView.Core/ObdPids.cs`, same `OBD-*` channels (mph, °F, psi). 0xA1 gives `OBD-State`, `OBD-Rate`
+  and `OBD-SendFail`. A channel profile (Channels > Channel Setup) can rename or rescale any of them.
+
 ## Still to do
 
-1. **Hub (YamuraHubV6.1):** mailbox 8 already receives 0xA0-0xAF, but `CAN_CANMessage()` logs nothing. It needs
-   to log 0xA0 and 0xA1 as 12-byte records, like the Bluetooth node's.
-2. **YamuraView:** the parser's 0xA0 branch reads only the timestamp, so a log with these records would be
-   misread after the first one. Read 0xA0 like 0xB0 (same layout and PID table, `ObdPids.cs`) and 0xA1 into
-   status channels. Do this together with the hub change.
-3. **Multi-PID requests** (`01 0C 0D 11 ...`, up to 6 PIDs per request): faster, but the reply is a multi-frame
+1. **Multi-PID requests** (`01 0C 0D 11 ...`, up to 6 PIDs per request): faster, but the reply is a multi-frame
    ISO-TP message, which needs flow control.
-4. **Broadcast frames:** many cars broadcast RPM, wheel speeds, steering angle and brake pressure on the bus
+2. **Broadcast frames:** many cars broadcast RPM, wheel speeds, steering angle and brake pressure on the bus
    continuously, faster than OBD polling. Their ids and formats are model-specific; a list of ids to log raw
-   would add them.
-5. **Car test:** `VERBOSE` on, check the supported PIDs and the request rate, then `YamuraNode_Analyze` for the
-   CAN FD frames.
+   would add them. Logged as length-prefixed `0xE0` records, any frame length works and a viewer that doesn't
+   decode them skips them safely.
+3. **PID list from the hub:** the PIDs and intervals are compiled in (`include/config.h`). The hello/config
+   messages the A2D node uses (0x700 / 0x600 + node id, `NodeConfigCrc`) would let the hub's `config.ini` set them,
+   kept in EEPROM.
+4. **Car test:** `VERBOSE` on, check the supported PIDs and the request rate, then `YamuraNode_Analyze` for the
+   CAN FD frames, then open the log in YamuraView. The hub needs firmware caf02a1 or later, and YamuraView a build
+   after 31.
