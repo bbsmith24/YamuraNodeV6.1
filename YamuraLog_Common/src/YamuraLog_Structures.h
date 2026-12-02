@@ -81,6 +81,76 @@ union TimeStamp
 
 
 //
+// node configuration over CAN - low priority ids, below every data message
+//   node -> hub: hello on NODE_HELLO_BASE + node id (e.g. 0x730 for A2D node 0), every
+//                NODE_HELLO_INTERVAL_MS, carrying the CRC of the configuration it is running
+//   hub -> node: configuration on NODE_CONFIG_BASE + node id (e.g. 0x630), sent by the hub when the
+//                CRC differs from config.ini and it isn't logging. The node's next hello, with the
+//                new CRC, is the acknowledgement.
+// A node keeps its configuration in EEPROM (emulated in flash, survives power cycles and uploads),
+// so it runs the same way without a hub configuration.
+//
+#define NODE_CONFIG_BASE 0x600
+#define NODE_HELLO_BASE  0x700
+#define NODE_HELLO_INTERVAL_MS 5000
+#define NODE_MSG_HELLO  1
+#define NODE_MSG_CONFIG 2
+#define NODE_CONFIG_FROM_DEFAULTS 0   // hello: running the built-in defaults
+#define NODE_CONFIG_FROM_STORED   1   // hello: running a configuration from EEPROM / the hub
+#define NODE_HELLO_SIZE 8
+struct __attribute__((packed)) Node_Hello_Structure
+{
+  uint8_t  msgType;          // NODE_MSG_HELLO
+  uint8_t  firmwareVersion;
+  uint16_t configCrc;        // CRC of the configuration in use (NodeConfigCrc)
+  uint8_t  configSource;     // NODE_CONFIG_FROM_xx
+  uint8_t  reserved[3];
+};
+//
+// CRC-16/CCITT-FALSE - the hub computes the same one over its config.ini values
+//
+inline uint16_t NodeConfigCrc(const uint8_t *data, size_t length)
+{
+  uint16_t crc = 0xFFFF;
+  for(size_t idx = 0; idx < length; idx++)
+  {
+    crc ^= (uint16_t)data[idx] << 8;
+    for(int bit = 0; bit < 8; bit++)
+    {
+      crc = (crc & 0x8000) ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+    }
+  }
+  return crc;
+}
+//
+// A2D node configuration - the CRC covers settings (rate and port modes), little endian
+//
+#define AD_CONFIG_RATE_MIN_MS 1
+#define AD_CONFIG_RATE_MAX_MS 1000
+struct __attribute__((packed)) AD_Config_Settings
+{
+  uint16_t rateMs;           // sample interval (ms)
+  uint8_t  portMode[8];      // AD_PORT_xx per port
+};
+#define AD_CONFIG_MSG_SIZE 16      // valid CAN FD length (14 used)
+struct __attribute__((packed)) AD_Config_Message
+{
+  uint8_t  msgType;          // NODE_MSG_CONFIG
+  uint8_t  reserved;
+  AD_Config_Settings settings;
+  uint16_t crc;              // NodeConfigCrc(settings)
+  uint8_t  padding[2];
+};
+// the hub builds and reads these messages by byte offset (YamuraHubV6.1 CAN_NodeHello) -
+// these fail the build if a field moves
+static_assert(sizeof(Node_Hello_Structure) == NODE_HELLO_SIZE, "hello is 8 bytes");
+static_assert(offsetof(Node_Hello_Structure, configCrc) == 2, "hub reads the hello CRC at byte 2");
+static_assert(sizeof(AD_Config_Settings) == 10, "rate (2) + 8 port modes");
+static_assert(offsetof(AD_Config_Message, settings) == 2, "hub writes settings at byte 2");
+static_assert(offsetof(AD_Config_Message, crc) == 12, "hub writes the CRC at byte 12");
+static_assert(sizeof(AD_Config_Message) == AD_CONFIG_MSG_SIZE, "config message is 16 bytes");
+
+//
 // 0x30 A2D structures
 //
 #define AD_SIZE 21
