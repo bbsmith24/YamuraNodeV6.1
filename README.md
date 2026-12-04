@@ -43,6 +43,11 @@ Ways to reach pads 30/31 from a carrier PCB, best first:
 
 Put the CAN FD transceiver right next to pads 30/31 so the traces are short.
 
+**Plan (decided 2026-12-03):** the first custom node boards use a **socketed Teensy 4.1**, so it can be pulled for
+reflashing. The A2D node will probably always use a 4.1, for its extra analog inputs. The PlatformIO projects still
+target the Teensy 4.0 (`teensy40`): the bench nodes and existing node boxes use 4.0s. Add a 4.1 build target when
+the first 4.1 board is built.
+
 ### Teensy 4.1 instead of 4.0?
 
 No speed difference: same i.MX RT1062 at 600 MHz, same 1 MB of RAM, same CAN FD controller. A 4.1 node would run
