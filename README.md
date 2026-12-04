@@ -64,3 +64,36 @@ exactly like a 4.0 node. What the 4.1 adds:
 For the nodes, the only extras that matter are CAN on edge pins and, for an A2D node, more analog inputs. A 4.1
 costs more and is longer. Use option 1 for nodes that are built once and left alone; use a 4.1 if you want to be
 able to swap Teensys.
+
+## Other boards with CAN FD (notes, 2026-12-04)
+
+No other board is a drop-in replacement: the node framework uses Teensy-only libraries (FlexCAN_T4FD and the
+Teensy core). Switching means rewriting the CAN layer and re-checking each node's peripherals.
+
+| Board | Chip / speed | CAN FD ports | Notes |
+|---|---|---|---|
+| STM32 Nucleo-H723ZG / H743ZI2, WeAct H7 core boards | STM32H7, Cortex-M7 at 480-550 MHz | 2-3 | Closest to Teensy speed. Many pins, good ADCs (16-bit on the H7). Nucleo about $30, WeAct about $15-25 |
+| STM32 Nucleo-G474RE, WeAct G474 core board | STM32G4, Cortex-M4F at 170 MHz | 3 | Plenty for a sensor node. Five fast 12-bit ADCs, better analog than the Teensy. About $10-20 |
+| STM32 Nucleo-G0B1RE | STM32G0, Cortex-M0+ at 64 MHz | 2 | Cheap; fine for simple nodes (RPM, digital inputs) |
+| Adafruit Feather M4 CAN Express | SAME51, Cortex-M4F at 120 MHz | 1 | Transceiver on the board, fewer pins. Not sure the Arduino library supports FD mode; check first |
+| Microchip SAMC21 Xplained Pro | SAMC21, Cortex-M0+ at 48 MHz | 2 | Runs at 5 V; slow |
+| NXP S32K144 EVB | S32K1, Cortex-M4F at 80-112 MHz | 1 or more | Automotive-grade parts, heavy vendor toolchain |
+| NXP MIMXRT1060-EVK / RT1170-EVK | i.MX RT (the Teensy's chip family; RT1170 at 1 GHz) | 1-3 | Same silicon as the Teensy, but big, expensive evaluation boards with no Arduino-style core |
+
+**No CAN FD:** every ESP32 variant (classic CAN only), Raspberry Pi Pico / Pico 2 (no CAN controller), and the
+Arduino UNO R4 (classic CAN only). Any of them can get CAN FD from an external MCP2518FD controller on SPI, at
+the cost of an extra chip, SPI latency and an interrupt line.
+
+**Compared with the Teensy:**
+- **Speed:** only the STM32H7 and NXP i.MX RT boards match 600 MHz. The nodes don't need it; a G4 is plenty for
+  A/D, IMU, GPS, RPM and speed nodes.
+- **Analog:** the STM32G4 and H7 ADCs are better than the Teensy 4's, which matters for the A2D node.
+- **Software:** the Teensy's real advantage. PlatformIO supports the STM32 boards through stm32duino, but there's
+  no CAN FD library as easy as FlexCAN_T4FD; CAN FD would likely go through ST's HAL drivers directly.
+- **Size:** WeAct core boards are Teensy-sized and much cheaper. Nucleo boards are big: fine on the bench, but a
+  core board or the bare chip suits a custom PCB better.
+
+**Recommendation:** stay with the Teensy; the framework is done and works. For a second platform later, the
+STM32G474 (three CAN FD ports, better analog, low cost), with the STM32H723 if a node ever needs Teensy-class
+processing. To try it, port one simple node (RPM, say) to a G474 board and run it alongside the Teensy nodes on
+the same bus.
