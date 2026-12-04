@@ -48,10 +48,11 @@ int led = 13;
 char buffer512[512];
 
 bool timeValid = true;
-// 0 unused,1 A/D,2 IMU,3 GPS,4 tire,5 wheel,6 shock,7 RPM,8 CAN,9 hub,10 IMU ext,11 GPS ext
-#define DISPLAY_COUNT 12
+// 0 unused,1 A/D,2 IMU,3 GPS,4 tire,5 wheel,6 shock,7 RPM,8 CAN,9 hub,10 IMU ext,11 GPS ext,12 node config
+#define DISPLAY_COUNT 13
 #define DISPLAY_IMU_EX 10
 #define DISPLAY_GPS_EX 11
+#define DISPLAY_CONFIG 12
 bool displayMessages[DISPLAY_COUNT] = {false};
 // unformatted mode - print id, length and raw bytes of every message received, any id
 bool displayRaw = false;
@@ -67,6 +68,7 @@ void CAN_RPMMessage(const CANFD_message_t &msg);
 void CAN_CANMessage(const CANFD_message_t &msg);
 void CAN_HubMessage(const CANFD_message_t &msg);
 void CAN_OtherMessage(const CANFD_message_t &msg);
+void CAN_ConfigMessage(const CANFD_message_t &msg);
 bool PrintRaw(const CANFD_message_t &msg);
 void sendHeartbeat();
 
@@ -158,8 +160,9 @@ void setup(void)
   canFD.enhanceFilter(MB9);
   canFD.onReceive(MB9,CAN_HubMessage);
 
-  // mailbox 10 - every id above the YamuraLog range (only shown in unformatted mode)
-  canFD.setMBFilterRange(MB10,0xB0,0x7FF); 
+  // mailbox 10 - every id above the YamuraLog data range: node configuration (0x600-0x7FF, decoded
+  // by CAN_ConfigMessage) and anything else (only shown in unformatted mode)
+  canFD.setMBFilterRange(MB10,0xB0,0x7FF);
   canFD.enhanceFilter(MB10);
   canFD.onReceive(MB10,CAN_OtherMessage);
 
@@ -249,6 +252,11 @@ void loop()
         Serial.println("CAN messages (id 0xA0) ON");
         displayMessages[8] = true;
         break;
+      case 'c':
+      case 'C':
+        Serial.println("Node configuration messages (hello 0x700+node, config 0x600+node) ON");
+        displayMessages[DISPLAY_CONFIG] = true;
+        break;
       case 'u':
       case 'U':
         Serial.println("Unformatted messages (all ids 0x000-0x7FF) ON");
@@ -303,7 +311,8 @@ void DisplayMenu()
   Serial.println("\tS - Show Shock Position messages (ids 0x70-0x7F)");
   Serial.println("\tR - Show RPM messages            (id 0x90)");
   Serial.println("\tX - Show CAN messages            (id 0xA0)");
-  Serial.println("\tA - Show All messages            (ids 0x10-0xA0)");
+  Serial.println("\tC - Show node configuration      (hello 0x700+node, config 0x600+node)");
+  Serial.println("\tA - Show All messages            (ids 0x10-0xA0, node configuration)");
   Serial.println("\tU - Show all messages unformatted (id, length, raw bytes)");
   Serial.println("\tB - Send Heartbeat");
   Serial.println();
@@ -325,28 +334,36 @@ void CAN_A2DMessage(const CANFD_message_t &msg)
   {
     return;
   }
-  for(int idx = 0; idx < AD_SIZE; idx++)
+  // mask message: timestamp | analog mask | digital mask | digital bits | analog values in port order
+  memset(adMaskData.dataBuffer, 0, sizeof(adMaskData.dataBuffer));
+  memcpy(adMaskData.dataBuffer, msg.buf, min((int)msg.len, AD_MASK_MAX_SIZE));
+  const AD_Mask_Structure &ad = adMaskData.dataStructure;
+  int pos = sprintf(buffer512, "%08lu\t0x%02X\tA+D", (unsigned long)ad.timestamp, (unsigned int)msg.id);
+  // the frame must hold every analog value the mask says is there
+  if (msg.len < AD_MASK_LEN(ad.analogMask))
   {
-    adData.dataBuffer[idx] = msg.buf[idx];
+    sprintf(&buffer512[pos], "\tshort message: len %d, analog mask 0x%02X needs %d", msg.len, ad.analogMask, AD_MASK_LEN(ad.analogMask));
+    Serial.println(buffer512);
+    return;
   }
-  sprintf(buffer512, "%08d\t0x%X\tA+D\tAnalog\t%04d\t%04d\t%04d\t%04d\t%04d\t%04d\t%04d\t%04d Digital %d%d%d%d%d%d%d%d", adData.dataStructure.timestamp,
-                                                                                                                         msg.id,
-                                                                                                                         adData.dataStructure.analogVal[0],
-                                                                                                                         adData.dataStructure.analogVal[1],
-                                                                                                                         adData.dataStructure.analogVal[2],
-                                                                                                                         adData.dataStructure.analogVal[3],
-                                                                                                                         adData.dataStructure.analogVal[4],
-                                                                                                                         adData.dataStructure.analogVal[5],
-                                                                                                                         adData.dataStructure.analogVal[6],
-                                                                                                                         adData.dataStructure.analogVal[7],
-                                                                                                                         (adData.dataStructure.digitalVal &     1) == 0 ? 0 : 1,
-                                                                                                                         (adData.dataStructure.digitalVal &     2) == 0 ? 0 : 1,
-                                                                                                                         (adData.dataStructure.digitalVal &     4) == 0 ? 0 : 1,
-                                                                                                                         (adData.dataStructure.digitalVal &     8) == 0 ? 0 : 1,
-                                                                                                                         (adData.dataStructure.digitalVal &    16) == 0 ? 0 : 1,
-                                                                                                                         (adData.dataStructure.digitalVal &    32) == 0 ? 0 : 1,
-                                                                                                                         (adData.dataStructure.digitalVal &    64) == 0 ? 0 : 1,
-                                                                                                                         (adData.dataStructure.digitalVal &   128) == 0 ? 0 : 1);
+  // per port: A3=1023 (analog), D2=1 (digital), A5 - (off)
+  int analogIdx = 0;
+  for (int port = 0; port < AD_PORTS; port++)
+  {
+    uint8_t bit = 1 << port;
+    if (ad.analogMask & bit)
+    {
+      pos += sprintf(&buffer512[pos], "\tA%d=%4u", port, ad.analogVal[analogIdx++]);
+    }
+    else if (ad.digitalMask & bit)
+    {
+      pos += sprintf(&buffer512[pos], "\tD%d=%d", port, (ad.digitalBits & bit) ? 1 : 0);
+    }
+    else
+    {
+      pos += sprintf(&buffer512[pos], "\t%d -", port);
+    }
+  }
   Serial.println(buffer512);
 }
 //
@@ -608,7 +625,110 @@ void CAN_HubMessage(const CANFD_message_t &msg)
 //
 void CAN_OtherMessage(const CANFD_message_t &msg)
 {
+  if (msg.id >= NODE_CONFIG_BASE && msg.id <= NODE_HELLO_BASE + 0xFF)
+  {
+    CAN_ConfigMessage(msg);
+    return;
+  }
   PrintRaw(msg);
+}
+//
+// node name from its data id (low byte of a hello/config id), e.g. 0x30 -> "A2D 0"
+//
+const char *NodeName(uint8_t nodeId, char *out)
+{
+  const char *type;
+  switch (nodeId & 0xF0)
+  {
+    case 0x30: type = "A2D";      break;
+    case 0x40: type = "IMU";      break;
+    case 0x50: type = "GPS";      break;
+    case 0x60: type = "TireIR";   break;
+    case 0x70: type = "Shock";    break;
+    case 0x80: type = "Speed";    break;
+    case 0x90: type = "RPM";      break;
+    case 0xA0: type = "OBDII";    break;
+    case 0xB0: type = "BT";       break;
+    default:   type = "node";     break;
+  }
+  sprintf(out, "%s %d (0x%02X)", type, nodeId & 0x0F, nodeId);
+  return out;
+}
+//
+// node configuration: hello (node -> hub, 0x700 + node id) and configuration (hub -> node,
+// 0x600 + node id). Times are local - these messages carry no hub timestamp.
+//
+void CAN_ConfigMessage(const CANFD_message_t &msg)
+{
+  if(PrintRaw(msg))
+  {
+    return;
+  }
+  if(!displayMessages[DISPLAY_CONFIG])
+  {
+    return;
+  }
+  char name[32];
+  uint8_t nodeId = msg.id & 0xFF;
+  NodeName(nodeId, name);
+  int pos;
+  if (msg.id >= NODE_HELLO_BASE)
+  {
+    pos = sprintf(buffer512, "%lu\t0x%03lX\tHello\t%s", (unsigned long)millis(), (unsigned long)msg.id, name);
+    if (msg.buf[0] == NODE_MSG_HELLO && msg.len >= NODE_HELLO_SIZE)
+    {
+      Node_Hello_Structure hello;
+      memcpy(&hello, msg.buf, sizeof(hello));
+      sprintf(&buffer512[pos], "\tfirmware %d\tCRC %04X\t%s", hello.firmwareVersion, hello.configCrc,
+              hello.configSource == NODE_CONFIG_FROM_DEFAULTS ? "built-in defaults" :
+              hello.configSource == NODE_CONFIG_FROM_STORED ? "stored configuration" : "unknown source");
+    }
+    else
+    {
+      sprintf(&buffer512[pos], "\tunexpected: type %d, len %d", msg.buf[0], msg.len);
+    }
+    Serial.println(buffer512);
+    return;
+  }
+
+  pos = sprintf(buffer512, "%lu\t0x%03lX\tConfig\t%s", (unsigned long)millis(), (unsigned long)msg.id, name);
+  if (msg.buf[0] != NODE_MSG_CONFIG)
+  {
+    sprintf(&buffer512[pos], "\tunexpected: type %d, len %d", msg.buf[0], msg.len);
+    Serial.println(buffer512);
+    return;
+  }
+  // only the A2D node has a configuration message so far
+  if ((nodeId & 0xF0) == 0x30 && msg.len >= AD_CONFIG_MSG_SIZE)
+  {
+    AD_Config_Message cfg;
+    memcpy(&cfg, msg.buf, sizeof(cfg));
+    uint16_t crc = NodeConfigCrc((const uint8_t *)&cfg.settings, sizeof(cfg.settings));
+    pos += sprintf(&buffer512[pos], "\trate %u ms\tports", cfg.settings.rateMs);
+    // A = analog, D = digital, - = off, ? = unknown mode
+    for (int port = 0; port < AD_PORTS; port++)
+    {
+      uint8_t mode = cfg.settings.portMode[port];
+      pos += sprintf(&buffer512[pos], " %d%c", port,
+                     mode == AD_PORT_ANALOG ? 'A' : mode == AD_PORT_DIGITAL ? 'D' : mode == AD_PORT_OFF ? '-' : '?');
+    }
+    sprintf(&buffer512[pos], "\tCRC %04X %s", cfg.crc, cfg.crc == crc ? "ok" : "BAD");
+    if (cfg.crc != crc)
+    {
+      Serial.println(buffer512);
+      sprintf(buffer512, "\t\t\t\t(CRC of the settings is %04X)", crc);
+    }
+  }
+  else
+  {
+    // a node type without a decoder here - raw bytes
+    pos += sprintf(&buffer512[pos], "\tlen %d\t", msg.len);
+    for (uint8_t idx = 0; idx < msg.len && idx < 64; idx++)
+    {
+      pos += sprintf(&buffer512[pos], "%02X ", msg.buf[idx]);
+    }
+  }
+  Serial.println(buffer512);
 }
 //
 // unformatted mode: print local time, id, length and raw bytes, return true if printed
