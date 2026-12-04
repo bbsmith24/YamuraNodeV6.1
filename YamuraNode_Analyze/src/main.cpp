@@ -56,6 +56,12 @@ bool timeValid = true;
 bool displayMessages[DISPLAY_COUNT] = {false};
 // unformatted mode - print id, length and raw bytes of every message received, any id
 bool displayRaw = false;
+// bus status mode (E) - once a second: frames received, error state, error counters, error types
+bool displayStatus = false;
+volatile uint32_t framesReceived = 0;   // counted in PrintRaw, which every handler calls once per frame
+uint32_t esr1Seen = 0;                  // ESR1 error flags clear when read - collected between reports
+uint32_t lastStatusMs = 0;
+void PrintBusStatus();
 // forward declarations
 void DisplayMenu();
 void CAN_A2DMessage(const CANFD_message_t &msg);
@@ -108,9 +114,11 @@ void setup(void)
   canFD.setMB(MB8,RX,STD);
   canFD.setMB(MB9,RX,STD);
   canFD.setMB(MB10,RX,STD);
+  canFD.setMB(MB11,RX,STD);
   canFD.enableMBInterrupts();
   
   // mailbox 0 - ids 0x20-0x2F (no YamuraLog node uses them; only shown in unformatted mode)
+  // (setRegions(64) gives 14 mailboxes: 0-11 receive, 12-13 transmit)
   canFD.setMBFilterRange(MB0,0x20,0x2F); 
   canFD.enhanceFilter(MB0);
   canFD.onReceive(MB0,CAN_OtherMessage);
@@ -155,16 +163,24 @@ void setup(void)
   canFD.enhanceFilter(MB8);
   canFD.onReceive(MB8,CAN_CANMessage);
 
+  // FlexCAN_T4 setMBFilterRange silently sets NO filter for a range starting at 0 or spanning more
+  // than 1000 ids - the mailbox then takes every frame, and as a frame goes to the lowest matching
+  // empty mailbox, it swallowed everything the mailboxes below it didn't. Keep ranges inside that.
+
   // mailbox 9 - messages from hub node
-  canFD.setMBFilterRange(MB9,0x00,0x1F); 
+  canFD.setMBFilterRange(MB9,0x10,0x1F);
   canFD.enhanceFilter(MB9);
   canFD.onReceive(MB9,CAN_HubMessage);
 
-  // mailbox 10 - every id above the YamuraLog data range: node configuration (0x600-0x7FF, decoded
-  // by CAN_ConfigMessage) and anything else (only shown in unformatted mode)
-  canFD.setMBFilterRange(MB10,0xB0,0x7FF);
+  // mailbox 10 - node configuration: config 0x600+node (hub -> node), hello 0x700+node (node -> hub)
+  canFD.setMBFilterRange(MB10,NODE_CONFIG_BASE,NODE_HELLO_BASE + 0xFF);
   canFD.enhanceFilter(MB10);
-  canFD.onReceive(MB10,CAN_OtherMessage);
+  canFD.onReceive(MB10,CAN_ConfigMessage);
+
+  // mailbox 11 - no filter: everything the mailboxes above don't take - ids outside the YamuraLog
+  // ranges, and frames that arrive while their own mailbox is still full. CAN_OtherMessage hands
+  // each to its decoder by id. MB12 and MB13 stay transmit mailboxes (heartbeat).
+  canFD.onReceive(MB11,CAN_OtherMessage);
 
   canFD.mailboxStatus();
   DisplayMenu();
@@ -175,7 +191,15 @@ void setup(void)
 void loop() 
 {
   // check CAN messages
-  canFD.events(); 
+  canFD.events();
+  if (displayStatus)
+  {
+    esr1Seen |= FLEXCANb_ESR1(CAN3);
+    if (millis() - lastStatusMs >= 1000)
+    {
+      PrintBusStatus();
+    }
+  }
   char menuChoice;
   if (Serial.available()) 
   {
@@ -184,7 +208,8 @@ void loop()
       displayMessages[idx] = false;
     }
     displayRaw = false;
-   
+    displayStatus = false;
+
     menuChoice = Serial.read();
     switch (menuChoice) 
     {
@@ -257,6 +282,15 @@ void loop()
         Serial.println("Node configuration messages (hello 0x700+node, config 0x600+node) ON");
         displayMessages[DISPLAY_CONFIG] = true;
         break;
+      case 'e':
+      case 'E':
+        Serial.println("Bus status ON - once a second: frames, error state, error counters, error types");
+        displayStatus = true;
+        framesReceived = 0;
+        esr1Seen = FLEXCANb_ESR1(CAN3);   // also clears old error flags
+        esr1Seen = 0;
+        lastStatusMs = millis();
+        break;
       case 'u':
       case 'U':
         Serial.println("Unformatted messages (all ids 0x000-0x7FF) ON");
@@ -289,8 +323,9 @@ void DisplayMenu()
     displayMessages[idx] = false;
   }
   displayRaw = false;
+  displayStatus = false;
   Serial.println();
-  
+
   Serial.println("CAN Configuration:");
   sprintf(buffer512, "Clock\t\t%d", config.clock);
   Serial.println(buffer512);  
@@ -314,6 +349,7 @@ void DisplayMenu()
   Serial.println("\tC - Show node configuration      (hello 0x700+node, config 0x600+node)");
   Serial.println("\tA - Show All messages            (ids 0x10-0xA0, node configuration)");
   Serial.println("\tU - Show all messages unformatted (id, length, raw bytes)");
+  Serial.println("\tE - Bus status once a second     (frames, error state, error counters)");
   Serial.println("\tB - Send Heartbeat");
   Serial.println();
   Serial.println("\tM - Menu");
@@ -625,12 +661,19 @@ void CAN_HubMessage(const CANFD_message_t &msg)
 //
 void CAN_OtherMessage(const CANFD_message_t &msg)
 {
-  if (msg.id >= NODE_CONFIG_BASE && msg.id <= NODE_HELLO_BASE + 0xFF)
-  {
-    CAN_ConfigMessage(msg);
-    return;
-  }
-  PrintRaw(msg);
+  // catch-all mailboxes: decode by id, as its own mailbox would have
+  uint32_t id = msg.id;
+  if      (id >= 0x10 && id <= 0x1F) CAN_HubMessage(msg);
+  else if (id >= 0x30 && id <= 0x3F) CAN_A2DMessage(msg);
+  else if (id >= 0x40 && id <= 0x4F) CAN_AccelMessage(msg);
+  else if (id >= 0x50 && id <= 0x5F) CAN_GPSMessage(msg);
+  else if (id >= 0x60 && id <= 0x6F) CAN_TireIRMessage(msg);
+  else if (id >= 0x70 && id <= 0x7F) CAN_ShockMessage(msg);
+  else if (id >= 0x80 && id <= 0x8F) CAN_WheelSpeedMessage(msg);
+  else if (id >= 0x90 && id <= 0x9F) CAN_RPMMessage(msg);
+  else if (id >= 0xA0 && id <= 0xAF) CAN_CANMessage(msg);
+  else if (id >= NODE_CONFIG_BASE && id <= NODE_HELLO_BASE + 0xFF) CAN_ConfigMessage(msg);
+  else PrintRaw(msg);
 }
 //
 // node name from its data id (low byte of a hello/config id), e.g. 0x30 -> "A2D 0"
@@ -735,6 +778,7 @@ void CAN_ConfigMessage(const CANFD_message_t &msg)
 //
 bool PrintRaw(const CANFD_message_t &msg)
 {
+  framesReceived++;
   if(!displayRaw)
   {
     return false;
@@ -746,6 +790,60 @@ bool PrintRaw(const CANFD_message_t &msg)
   }
   Serial.println(buffer512);
   return true;
+}
+//
+// bus status (E): frames received in the last second, the controller's error state and counters
+// (ECR), and the error types seen since the last report (ESR1 flags, which clear when read).
+//   nothing at all, state OK, counters 0 - no frames reach the RX pin (wiring, transceiver standby)
+//   BIT/FORM/STUFF/CRC errors, counters climbing - frames arrive but garbled (CAN H/L swapped,
+//     bad transceiver, missing termination, or a bit rate / timing mismatch)
+//   fast-phase (FD) errors only - the data-phase timing doesn't match the other nodes
+//
+void PrintBusStatus()
+{
+  uint32_t now = millis();
+  uint32_t esr1 = FLEXCANb_ESR1(CAN3);
+  uint32_t flags = esr1Seen | esr1;
+  uint32_t ecr = FLEXCANb_ECR(CAN3);
+  uint32_t frames = framesReceived;
+  framesReceived = 0;
+  esr1Seen = 0;
+  lastStatusMs = now;
+
+  // fault confinement state, ESR1 bits 4-5
+  const char *state;
+  switch ((esr1 >> 4) & 3)
+  {
+    case 0:  state = "error active (OK)"; break;
+    case 1:  state = "ERROR PASSIVE";     break;
+    default: state = "BUS OFF";           break;
+  }
+  int pos = sprintf(buffer512, "%lu\tBus\t%lu frames/s\t%s\t%s\tRX err %lu\tTX err %lu\tFD RX err %lu\tFD TX err %lu\terrors:",
+                    (unsigned long)now, (unsigned long)frames, state,
+                    (esr1 & (1UL << 18)) ? "synced" : "NOT SYNCED",
+                    (unsigned long)((ecr >> 8) & 0xFF), (unsigned long)(ecr & 0xFF),
+                    (unsigned long)((ecr >> 24) & 0xFF), (unsigned long)((ecr >> 16) & 0xFF));
+  // error types since the last report - arbitration phase, then FD data phase
+  struct { uint8_t bit; const char *name; } errors[] =
+  {
+    {10, "STUFF"}, {11, "FORM"}, {12, "CRC"}, {13, "ACK"}, {14, "BIT0"}, {15, "BIT1"},
+    {26, "FD-STUFF"}, {27, "FD-FORM"}, {28, "FD-CRC"}, {30, "FD-BIT0"}, {31, "FD-BIT1"},
+    {21, "OVERRUN"},
+  };
+  bool any = false;
+  for (auto &error : errors)
+  {
+    if (flags & (1UL << error.bit))
+    {
+      pos += sprintf(&buffer512[pos], " %s", error.name);
+      any = true;
+    }
+  }
+  if (!any)
+  {
+    sprintf(&buffer512[pos], " none");
+  }
+  Serial.println(buffer512);
 }
 //
 // send a timestamp heartbeat
