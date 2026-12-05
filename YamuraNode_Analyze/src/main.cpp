@@ -1,5 +1,5 @@
-// YamuraLog V6.1 (Teensy 4.0 CAN FD bus analyzer - formerly CAN_Sniffer)
-// Teensy 4.0/CAN FD
+// YamuraLog V6.1 (Teensy 4.1 CAN FD bus analyzer - formerly CAN_Sniffer)
+// Teensy 4.1/CAN FD (CAN3, pins 30 RX / 31 TX - edge pins on the 4.1)
 //
 // Brian B. Smith
 // brianbsmith.com
@@ -61,6 +61,21 @@ bool displayStatus = false;
 volatile uint32_t framesReceived = 0;   // counted in PrintRaw, which every handler calls once per frame
 uint32_t esr1Seen = 0;                  // ESR1 error flags clear when read - collected between reports
 uint32_t lastStatusMs = 0;
+// error counts since the last report, one per ESR1 error flag (see PrintBusStatus for the bits).
+// The library's receive interrupt also clears ESR1, so errors just before a good frame can be
+// missed - the counts are a lower bound.
+struct ErrorType { uint8_t bit; const char *name; };
+const ErrorType errorTypes[] =
+{
+  {10, "STUFF"}, {11, "FORM"}, {12, "CRC"}, {13, "ACK"}, {14, "BIT0"}, {15, "BIT1"},
+  {26, "FD-STUFF"}, {27, "FD-FORM"}, {28, "FD-CRC"}, {30, "FD-BIT0"}, {31, "FD-BIT1"},
+  {21, "OVERRUN"},
+};
+#define ERROR_TYPE_COUNT (sizeof(errorTypes) / sizeof(errorTypes[0]))
+uint32_t errorCounts[ERROR_TYPE_COUNT] = {0};
+uint32_t CollectErrors();
+// listen-only mode (default on) - L toggles it
+bool listenOnly = true;
 void PrintBusStatus();
 // forward declarations
 void DisplayMenu();
@@ -101,7 +116,9 @@ void setup(void)
   config.bus_length = 1;
   config.sample = 75;
   canFD.setRegions(64);
-  canFD.setBaudRateAdvanced(config, 1, 1);
+  // listen-only: never ACKs or sends error frames, so the analyzer can't disturb the bus
+  // (L toggles it - B needs it off to send a heartbeat)
+  canFD.setBaudRateAdvanced(config, 1, 1, listenOnly ? LISTEN_ONLY : TX);
   // receive MBs start at 0
   canFD.setMB(MB0,RX,STD);
   canFD.setMB(MB1,RX,STD);
@@ -194,7 +211,7 @@ void loop()
   canFD.events();
   if (displayStatus)
   {
-    esr1Seen |= FLEXCANb_ESR1(CAN3);
+    CollectErrors();
     if (millis() - lastStatusMs >= 1000)
     {
       PrintBusStatus();
@@ -289,7 +306,20 @@ void loop()
         framesReceived = 0;
         esr1Seen = FLEXCANb_ESR1(CAN3);   // also clears old error flags
         esr1Seen = 0;
+        for (uint32_t idx = 0; idx < ERROR_TYPE_COUNT; idx++)
+        {
+          errorCounts[idx] = 0;
+        }
         lastStatusMs = millis();
+        break;
+      case 'l':
+      case 'L':
+        listenOnly = !listenOnly;
+        // same timings as setup (choices 1, 1), without reprinting the timing tables
+        canFD.setBaudRate(config, listenOnly ? LISTEN_ONLY : TX);
+        Serial.println(listenOnly ? "Listen-only ON - no ACKs or error frames sent"
+                                  : "Listen-only OFF - analyzer ACKs frames and sends error frames");
+        DisplayMenu();
         break;
       case 'u':
       case 'U':
@@ -299,6 +329,12 @@ void loop()
         break;
       case 'b': 
       case 'B':
+        if (listenOnly)
+        {
+          Serial.println("Listen-only is ON - press L to turn it off before sending a heartbeat");
+          DisplayMenu();
+          break;
+        }
         Serial.println("Send Heartbeat message");
         displayMessages[8] = true;
         sendHeartbeat();
@@ -349,8 +385,10 @@ void DisplayMenu()
   Serial.println("\tC - Show node configuration      (hello 0x700+node, config 0x600+node)");
   Serial.println("\tA - Show All messages            (ids 0x10-0xA0, node configuration)");
   Serial.println("\tU - Show all messages unformatted (id, length, raw bytes)");
-  Serial.println("\tE - Bus status once a second     (frames, error state, error counters)");
-  Serial.println("\tB - Send Heartbeat");
+  Serial.println("\tE - Bus status once a second     (frames, error state, error counts)");
+  Serial.println(listenOnly ? "\tL - Listen-only is ON  (press to turn off)"
+                            : "\tL - Listen-only is OFF (press to turn on)");
+  Serial.println("\tB - Send Heartbeat               (listen-only must be off)");
   Serial.println();
   Serial.println("\tM - Menu");
   Serial.println();
@@ -798,16 +836,31 @@ bool PrintRaw(const CANFD_message_t &msg)
 //   BIT/FORM/STUFF/CRC errors, counters climbing - frames arrive but garbled (CAN H/L swapped,
 //     bad transceiver, missing termination, or a bit rate / timing mismatch)
 //   fast-phase (FD) errors only - the data-phase timing doesn't match the other nodes
+// In listen-only mode the controller freezes its error counters and never sends, so the RX/TX
+// counters stay put and BIT0/BIT1 can't happen - watch the per-second error counts instead.
 //
+// read ESR1 (which clears its error flags) and count each error type that was flagged
+uint32_t CollectErrors()
+{
+  uint32_t esr1 = FLEXCANb_ESR1(CAN3);
+  esr1Seen |= esr1;
+  for (uint32_t idx = 0; idx < ERROR_TYPE_COUNT; idx++)
+  {
+    if (esr1 & (1UL << errorTypes[idx].bit))
+    {
+      errorCounts[idx]++;
+    }
+  }
+  return esr1;
+}
+
 void PrintBusStatus()
 {
   uint32_t now = millis();
-  uint32_t esr1 = FLEXCANb_ESR1(CAN3);
-  uint32_t flags = esr1Seen | esr1;
+  uint32_t esr1 = CollectErrors();   // current state bits (fault confinement, synced)
   uint32_t ecr = FLEXCANb_ECR(CAN3);
   uint32_t frames = framesReceived;
   framesReceived = 0;
-  esr1Seen = 0;
   lastStatusMs = now;
 
   // fault confinement state, ESR1 bits 4-5
@@ -818,31 +871,29 @@ void PrintBusStatus()
     case 1:  state = "ERROR PASSIVE";     break;
     default: state = "BUS OFF";           break;
   }
-  int pos = sprintf(buffer512, "%lu\tBus\t%lu frames/s\t%s\t%s\tRX err %lu\tTX err %lu\tFD RX err %lu\tFD TX err %lu\terrors:",
-                    (unsigned long)now, (unsigned long)frames, state,
+  int pos = sprintf(buffer512, "%lu\tBus\t%lu frames/s\t%s\t%s\t%s\tRX err %lu\tTX err %lu\tFD RX err %lu\tFD TX err %lu\terrors/s:",
+                    (unsigned long)now, (unsigned long)frames,
+                    listenOnly ? "listen-only" : "normal",
+                    state,
                     (esr1 & (1UL << 18)) ? "synced" : "NOT SYNCED",
                     (unsigned long)((ecr >> 8) & 0xFF), (unsigned long)(ecr & 0xFF),
                     (unsigned long)((ecr >> 24) & 0xFF), (unsigned long)((ecr >> 16) & 0xFF));
-  // error types since the last report - arbitration phase, then FD data phase
-  struct { uint8_t bit; const char *name; } errors[] =
+  // error counts since the last report - arbitration phase, then FD data phase
+  uint32_t total = 0;
+  for (uint32_t idx = 0; idx < ERROR_TYPE_COUNT; idx++)
   {
-    {10, "STUFF"}, {11, "FORM"}, {12, "CRC"}, {13, "ACK"}, {14, "BIT0"}, {15, "BIT1"},
-    {26, "FD-STUFF"}, {27, "FD-FORM"}, {28, "FD-CRC"}, {30, "FD-BIT0"}, {31, "FD-BIT1"},
-    {21, "OVERRUN"},
-  };
-  bool any = false;
-  for (auto &error : errors)
-  {
-    if (flags & (1UL << error.bit))
+    if (errorCounts[idx] > 0)
     {
-      pos += sprintf(&buffer512[pos], " %s", error.name);
-      any = true;
+      pos += sprintf(&buffer512[pos], " %s %lu", errorTypes[idx].name, (unsigned long)errorCounts[idx]);
+      total += errorCounts[idx];
     }
+    errorCounts[idx] = 0;
   }
-  if (!any)
+  if (total == 0)
   {
     sprintf(&buffer512[pos], " none");
   }
+  esr1Seen = 0;
   Serial.println(buffer512);
 }
 //
