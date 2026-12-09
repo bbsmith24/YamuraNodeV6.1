@@ -83,7 +83,8 @@ the normal build afterwards turns NAV-SAT off again and goes back to 10 Hz.
 Set at every boot (RAM and battery-backed RAM):
 
 - I2C: UBX out; UBX + RTCM3 in
-- UART2: RTCM3 in at 57,600 baud (`RTCM_UART2_BAUD`), nothing out
+- UART2: RTCM3 in at 57,600 baud (`RTCM_UART2_BAUD`); NMEA GGA out once a
+  second (for the ESP32 NTRIP bridge), every other NMEA message off
 - GPS + GLONASS + Galileo; BeiDou, SBAS and QZSS off
 - Automotive dynamic model, 10 Hz (`NAV_RATE_HZ`), auto NAV-PVT
 
@@ -95,7 +96,8 @@ stays under 10 Hz in RTK, disable Galileo as well.
 
 ## Corrections
 
-- **In the car:** a radio on UART2. The F9P reads it directly; the Teensy is not involved.
+- **In the car:** a radio, or the ESP32 NTRIP bridge (below), on UART2. The F9P
+  reads it directly; the Teensy is not involved.
 - **On the bench:** send RTCM3 to the Teensy's USB serial port and it is pushed to
   the F9P over I2C, or to the base radio's COM port to test the whole radio link.
 
@@ -135,6 +137,128 @@ epoch, how many were over the limit, and the count of each message type.
 On the Pi, `sudo apt install rtklib` gives the real `str2str` (commands under
 *Base*). Only one program can hold a COM port, so close the serial monitor or
 GPS_Reader on that port first.
+
+### Corrections over a phone hotspot: ESP32 NTRIP bridge (`esp32/`)
+
+An ESP32 in the car replaces the Pi + LoRa pair. It joins a phone's hotspot,
+logs in to the caster itself, and writes the RTCM straight to the F9P's RX2:
+no radio, no 455-byte limit, no base box in the paddock. The F9P sends its own
+GGA back on TX2 once a second and the ESP32 passes it to the caster every 10 s,
+so `NEAREST_RTCM3-GG` follows the car to whichever track it's at.
+
+Phases: 1, the ESP32 alone with the F9P (done); **2, a link to the Teensy
+(done):** the ESP32's status and event lines reach the Teensy's USB serial, and
+the Teensy resets it at start-up and if it goes silent; 3, a CAN status message
+for the hub and viewer (when the node gets CAN).
+
+Wiring (all 3.3 V logic). Take the LoRa radio's TX off RX2 first: two outputs
+on one input garble both.
+
+| ESP32 DevKit | Connects to | |
+|---|---|---|
+| GPIO17 (TX2) | F9P breakout RX2 | RTCM3 in, 57,600 baud |
+| GPIO16 (RX2) | F9P breakout TX2 | GGA out, 1 Hz |
+| GPIO26 (TX1) | Teensy 7 (RX2) | link to the Teensy, 115,200 baud |
+| GPIO25 (RX1) | Teensy 8 (TX2) | link (nothing sent this way yet) |
+| EN | Teensy 2 | reset |
+| GND | breakout GND and Teensy GND | |
+
+The Teensy resets the ESP32 by pulling EN low for 50 ms and then letting go (the
+ESP32 board's own pull-up brings it back), so it never drives EN high against
+the board's EN button. The ESP32 is flashed over its own USB, not through the
+Teensy: its bootloader only listens on GPIO1/GPIO3, which the DevKit's USB chip uses.
+
+On the bench the DevKit runs from its own USB. In the car give it its own 3.3 V
+regulator from 5 V: WiFi draws 300-400 mA peaks, more than the Teensy's 3.3 V
+pin can supply. A WROOM-32UE with an external antenna reaches the phone more
+reliably if the node sits in a metal box or behind the seats.
+
+**WiFi networks and the correction service: `esp32/include/secrets.h`.** Copy
+`secrets.example.h` to `secrets.h` in the same folder (done once already on the
+development PC) and fill in up to three networks and the MDOT user and password.
+The caster's name, address, port and mount point are there too (MDOT is
+filled in). They aren't secret, but keeping each service's address with its
+account makes it simple to add other states' DOT networks for races elsewhere.
+`secrets.h` is git-ignored, so the passwords stay on that computer; building
+without it gives a warning and an empty login. Keep them out of the hub's
+`config.ini`, whose lines are copied into every log file. SSIDs are exact: an
+iPhone's default name has a curly apostrophe (`’`), so paste it from the phone
+or use `wifi scan` / `wifi add #n` on the console instead.
+
+Build and upload from `esp32/` (`pio run -t upload`). The ESP32's USB port, at
+115200 (`pio device monitor`, or VS Code's Serial Monitor - any line ending),
+also takes commands; type `help`. Console settings are kept in the ESP32's flash
+(NVS) and used on top of `secrets.h`: console networks are added to its
+networks, and a console login, caster or mount replaces its own (`login clear`
+and `caster clear` go back).
+Passwords are never printed back.
+
+```
+wifi scan                      list networks in range, numbered
+wifi add #3 <password>         save network 3 from the scan (no need to type an
+                               iPhone's curly apostrophe)
+login <user> <password>        MDOT login
+show                           settings and state
+restart                        WiFi changes take effect
+```
+
+Also `wifi add "<ssid>" <password>`, `wifi remove "<ssid>"`, `wifi clear` (up to
+three console networks; `secrets.h` ones aren't touched), `login clear`, `caster <host> [port]`, `mount <name>`
+and `caster clear` (the `secrets.h` caster is the default),
+`position <lat> <lon> [height]` / `position clear` (a GGA to send while the F9P
+has no fix, for the bench indoors; the F9P's own position wins once it has one),
+and `status on | off`.
+
+Once a second it prints a status line on its own USB:
+
+```
+Status	wifi	iPhone -58 dBm	ntrip	streaming	RTCM	392 B/s	frames	6	age	0.2 s	GGA	F9P	F9P in	72 B/s	bad frames	0
+```
+
+- `ntrip`: `no wifi`, `no login`, `waiting for position` (no F9P fix and no saved
+  position: a NEAREST mount needs one), `logging in`, `streaming`, `retrying`, or
+  `refused` (bad login, or an unknown mount - `show` gives the caster's answer).
+- `RTCM` / `frames`: bytes and complete RTCM3 frames per second from the caster;
+  `bad frames` counts CRC failures since start (should stay 0 over TCP).
+- `age`: time since the last byte from the caster.
+- `GGA`: where the position sent to the caster comes from. `nothing from F9P`
+  means TX2 isn't wired, or the Teensy firmware that turns GGA on hasn't run.
+- `F9P in`: bytes per second arriving from the F9P's TX2, about 70-80 with GGA on.
+  0 means no GGA output (Teensy not reflashed), the wire on the wrong pin
+  (breakout TX2 → GPIO16), or no common ground.
+
+**On the Teensy's USB serial** (the port that's plugged in, in the car), the
+ESP32's event lines show up as `ESP32: ...` (start-up, WiFi connected or lost,
+caster connected, refused, retrying), and its status is added to the Teensy's
+status line once the bridge has been heard from:
+
+```
+Status	rate	10 Hz	fix	3	RTK	float	SIV	23	hAcc	412 mm	USB RTCM	0 B/s	NTRIP	streaming	caster	392 B/s	corr age	0.2 s	WiFi	-58 dBm	GGA	F9P
+```
+
+`NTRIP bridge silent` means no frame from the ESP32 for 3 s; after 10 s the
+Teensy resets it (at most once every 30 s). With no ESP32 at all (radio setup)
+nothing is added and nothing is reset.
+
+It recovers by itself: no corrections for 10 s → reconnect to the caster
+(backing off 5, 10, then 30 s); refused → retry after 60 s; WiFi down 30 s →
+restart WiFi. The DevKit's blue LED is on while streaming, blinks slowly with
+WiFi up but no stream, and fast with no WiFi.
+
+Phone hotspot notes:
+
+- The ESP32 is **2.4 GHz only**. iPhone: Settings > Personal Hotspot >
+  *Maximize Compatibility* on. Android: hotspot band 2.4 GHz.
+- An iPhone hotspot is only visible while its Personal Hotspot screen is open;
+  keep it open until the ESP32 connects, after which it stays up.
+- Android turns an idle hotspot off: turn off its *turn off automatically* option.
+- No cell signal means no corrections. The F9P keeps RTK until its differential
+  timeout runs out, then falls back to a standalone fix; the ESP32 reconnects
+  when the signal comes back.
+
+Bench check: the Teensy's status line should go to `RTK float` (or `fixed`)
+with the bridge streaming, as it did with `ntrip2serial.py`. The antenna still
+limits RTK here (C/N0 ~20 dBHz) until it's tested outdoors on a ground plane.
 
 ### MDOT stations near the tracks
 

@@ -14,9 +14,17 @@
 //   3.3V -> 3V3, GND -> GND, pin 18 (SDA) -> SDA, pin 19 (SCL) -> SCL
 //   (or a Qwiic cable to the breakout's Qwiic connector)
 //   Correction radio TX -> breakout RX2 (UART2, RTCM3 in at RTCM_UART2_BAUD)
+//   or the ESP32 NTRIP bridge (esp32/): GPIO17 -> RX2, GPIO16 <- TX2 (GGA out, 1 Hz)
+//
+// ESP32 NTRIP bridge link (common/RTK_Link.h) - Serial2 is pins 7 (RX2) and 8 (TX2):
+//   Teensy 7 (RX2) <- ESP32 GPIO26     status once a second, event lines
+//   Teensy 8 (TX2) -> ESP32 GPIO25     (nothing sent yet)
+//   Teensy 2       -> ESP32 EN         reset at start-up, and when the bridge goes silent
+// Without an ESP32 (radio setup) none of this does anything.
 //
 // RTCM corrections reach the F9P two ways:
-//   1. a radio on the breakout's UART2 (the in-car setup) - no firmware involved
+//   1. a radio or the ESP32 NTRIP bridge on the breakout's UART2 (the in-car setup) - no
+//      firmware involved beyond turning on GGA output on UART2 for the bridge
 //   2. bytes sent to the Teensy's USB serial port are pushed to the F9P over
 //      I2C (bench testing, e.g. str2str/RTKLIB from an NTRIP caster to the COM port)
 //
@@ -27,6 +35,7 @@
 #include <Wire.h>
 #include <SparkFun_u-blox_GNSS_v3.h>
 #include "../../YamuraLog_Common/src/YamuraLog_Structures.h"
+#include "RTK_Link.h"
 
 #define STATUS_LED 13         // off: no RTK, blinking: RTK float, on: RTK fixed
 #define GPS_AQ_LED 22         // on when there is a 3D (or better) fix
@@ -37,6 +46,11 @@
 #endif
 #define RTCM_UART2_BAUD 57600 // must match the correction radio's serial baud
 #define CANID 0x050           // same id as the GPS node, for when CAN is added
+#define ESP_SERIAL Serial2    // ESP32 NTRIP bridge link
+#define ESP_EN_PIN 2          // ESP32 EN (reset, active low)
+#define ESP_ALIVE_MS 3000     // the bridge counts as alive if it sent a frame this recently
+#define ESP_SILENT_MS 10000   // the bridge was running, then silent this long: reset it
+#define ESP_RESET_GAP_MS 30000 // at most one silent-bridge reset this often
 
 // extended GPS record - same layout as YamuraNode_GPS sends on CAN 0x50
 // (the hub tells it from the 28-byte basic record by length and logs it as record 0x51)
@@ -67,6 +81,15 @@ uint32_t lastStatus = 0;
 uint16_t fixesThisSecond = 0;
 uint32_t rtcmBytesThisSecond = 0;
 uint8_t rtcmBuffer[256];
+// ESP32 NTRIP bridge
+RtkLinkParser linkParser;
+uint8_t espRxBuffer[1024];     // Serial2's own buffer is 64 bytes: room for the frames that
+                               // arrive while setup() configures the F9P
+bool espSeen = false;          // any frame since start-up - no ESP32 (radio setup): stays false
+uint32_t lastEspFrame = 0;
+uint32_t lastEspReset = 0;
+RtkLinkStatus espStatus = {};
+bool espStatusValid = false;
 #ifdef SAT_DIAGNOSTICS
 // satellites per constellation from NAV-SAT: used in the solution / tracked (signal present)
 enum { CONST_GPS, CONST_GLO, CONST_GAL, CONST_BDS, CONST_COUNT };
@@ -91,6 +114,9 @@ void UpdateLeds();
 void PrintFix();
 void PrintStatus();
 const char* CarrSolnText(uint8_t carrSoln);
+void ResetEsp32();
+void ServiceEspLink();
+void HandleEspFrame();
 
 //
 //
@@ -106,6 +132,11 @@ void setup(void)
   Serial.println("YamuraLog GPS-RTK Node/Teensy 4.0 (ZED-F9P)");
   digitalWrite(STATUS_LED, LOW);
   digitalWrite(GPS_AQ_LED, LOW);
+
+  // ESP32 NTRIP bridge: start it first, so it's joining WiFi while the F9P is configured
+  ESP_SERIAL.addMemoryForRead(espRxBuffer, sizeof(espRxBuffer));
+  ESP_SERIAL.begin(RTK_LINK_BAUD);
+  ResetEsp32();
 
   Wire.begin();
   Wire.setClock(400000);
@@ -138,10 +169,19 @@ void ConfigureGNSS()
   // I2C: UBX only out (no NMEA noise); UBX + RTCM3 in (RTCM3 for USB-forwarded corrections)
   ok &= CheckSetting(gnssDevice.setI2COutput(COM_TYPE_UBX), "I2C output");
   ok &= CheckSetting(gnssDevice.setI2CInput(COM_TYPE_UBX | COM_TYPE_RTCM3), "I2C input");
-  // UART2: corrections from the radio
+  // UART2: corrections in from the radio or the ESP32 NTRIP bridge; NMEA GGA out once a
+  // second for the bridge, which passes it to the caster so a NEAREST mount picks the
+  // station closest to the car. GGA only - the other default NMEA messages at 10 Hz would
+  // overrun 57600 baud. (A LoRa radio wired to RX2 alone never sees the GGA.)
   ok &= CheckSetting(gnssDevice.setVal32(UBLOX_CFG_UART2_BAUDRATE, RTCM_UART2_BAUD), "UART2 baud");
   ok &= CheckSetting(gnssDevice.setUART2Input(COM_TYPE_RTCM3), "UART2 input");
-  ok &= CheckSetting(gnssDevice.setUART2Output(0), "UART2 output");
+  ok &= CheckSetting(gnssDevice.setUART2Output(COM_TYPE_NMEA), "UART2 output");
+  ok &= CheckSetting(gnssDevice.setVal8(UBLOX_CFG_MSGOUT_NMEA_ID_GGA_UART2, NAV_RATE_HZ), "UART2 GGA 1 Hz");
+  ok &= CheckSetting(gnssDevice.setVal8(UBLOX_CFG_MSGOUT_NMEA_ID_GLL_UART2, 0), "UART2 GLL off");
+  ok &= CheckSetting(gnssDevice.setVal8(UBLOX_CFG_MSGOUT_NMEA_ID_GSA_UART2, 0), "UART2 GSA off");
+  ok &= CheckSetting(gnssDevice.setVal8(UBLOX_CFG_MSGOUT_NMEA_ID_GSV_UART2, 0), "UART2 GSV off");
+  ok &= CheckSetting(gnssDevice.setVal8(UBLOX_CFG_MSGOUT_NMEA_ID_RMC_UART2, 0), "UART2 RMC off");
+  ok &= CheckSetting(gnssDevice.setVal8(UBLOX_CFG_MSGOUT_NMEA_ID_VTG_UART2, 0), "UART2 VTG off");
   // constellations: GPS + GLONASS + Galileo. The MDOT CORS stream carries GPS and
   // GLONASS corrections, so those two give RTK; Galileo adds satellites to the
   // standalone solution. BeiDou is off: nothing sends corrections for it, and three
@@ -168,7 +208,7 @@ void ConfigureGNSS()
   ok &= CheckSetting(gnssDevice.setVal8(UBLOX_CFG_MSGOUT_UBX_NAV_SAT_I2C, 0), "NAV-SAT off");
   ok &= CheckSetting(gnssDevice.setVal8(UBLOX_CFG_MSGOUT_UBX_NAV_SIG_I2C, 0), "NAV-SIG off");
 #endif
-  sprintf(buffer512, "ZED-F9P configured%s - %d Hz, UART2 RTCM3 in at %d baud",
+  sprintf(buffer512, "ZED-F9P configured%s - %d Hz, UART2 RTCM3 in at %d baud, GGA out 1 Hz",
           ok ? "" : " (some settings failed)",
           gnssDevice.getNavigationFrequency(),
           RTCM_UART2_BAUD);
@@ -194,6 +234,7 @@ void loop()
   gnssDevice.checkCallbacks();   // runs NavSatReceived when one has arrived
 #endif
   UpdateLeds();
+  ServiceEspLink();
   if (millis() - lastStatus >= 1000)
   {
     PrintStatus();
@@ -316,7 +357,104 @@ void PrintStatus()
           sigUsed[BAND_L2], sigTracked[BAND_L2], sigCn0[BAND_L2],
           sigCorrected);
 #endif
+  // the ESP32 NTRIP bridge, once it has been heard from (nothing added in a radio setup)
+  if (espSeen)
+  {
+    if (millis() - lastEspFrame >= ESP_ALIVE_MS || !espStatusValid)
+    {
+      strcat(buffer512, "\tNTRIP\tbridge silent");
+    }
+    else
+    {
+      char age[16];
+      if (espStatus.correctionAgeMs == RTK_AGE_NONE)
+      {
+        strcpy(age, "-");
+      }
+      else
+      {
+        sprintf(age, "%.1f s", espStatus.correctionAgeMs / 1000.0);
+      }
+      char wifi[16];
+      if (espStatus.wifiState == RTK_WIFI_CONNECTED)
+      {
+        sprintf(wifi, "%d dBm", espStatus.rssi);
+      }
+      else
+      {
+        strcpy(wifi, espStatus.wifiState == RTK_WIFI_SEARCHING ? "searching" : "no network");
+      }
+      const char *gga = espStatus.ggaSource == RTK_GGA_F9P ? "F9P" :
+                        espStatus.ggaSource == RTK_GGA_SAVED ? "saved" : "none";
+      sprintf(buffer512 + strlen(buffer512), "\tNTRIP\t%s\tcaster\t%u B/s\tcorr age\t%s\tWiFi\t%s\tGGA\t%s",
+              RtkNtripStateText(espStatus.ntripState), espStatus.rtcmBytesPerSec, age, wifi, gga);
+    }
+  }
   Serial.println(buffer512);
+}
+//
+// ESP32 NTRIP bridge: reset it - EN low, then released (the ESP32 board pulls EN up), so the
+// Teensy never drives EN high against the board's EN button
+//
+void ResetEsp32()
+{
+  pinMode(ESP_EN_PIN, OUTPUT);
+  digitalWrite(ESP_EN_PIN, LOW);
+  delay(50);
+  pinMode(ESP_EN_PIN, INPUT);
+  lastEspReset = millis();
+}
+//
+// frames from the bridge, and a reset if it was running and has gone silent
+//
+void ServiceEspLink()
+{
+  while (ESP_SERIAL.available())
+  {
+    if (linkParser.Feed((uint8_t)ESP_SERIAL.read()))
+    {
+      espSeen = true;
+      lastEspFrame = millis();
+      HandleEspFrame();
+    }
+  }
+  if (espSeen && millis() - lastEspFrame > ESP_SILENT_MS && millis() - lastEspReset > ESP_RESET_GAP_MS)
+  {
+    Serial.println("ESP32 NTRIP bridge silent for 10 s - resetting it");
+    espStatusValid = false;
+    ResetEsp32();
+  }
+}
+
+void HandleEspFrame()
+{
+  uint8_t type = linkParser.type;
+  uint8_t len = linkParser.len;
+  const uint8_t *payload = linkParser.payload;
+  switch (type)
+  {
+    case RTK_LINK_HELLO:
+      if (len >= sizeof(RtkLinkHello))
+      {
+        Serial.printf("ESP32 NTRIP bridge started, firmware %u\n", ((const RtkLinkHello *)payload)->firmwareVersion);
+      }
+      break;
+    case RTK_LINK_STATUS:
+      if (len >= sizeof(RtkLinkStatus))
+      {
+        memcpy(&espStatus, payload, sizeof(RtkLinkStatus));
+        espStatusValid = true;
+      }
+      break;
+    case RTK_LINK_LOG:
+      // connects, refusals, retries - always shown
+      Serial.print("ESP32: ");
+      Serial.write(payload, len);
+      Serial.println();
+      break;
+    default:
+      break;
+  }
 }
 #ifdef SAT_DIAGNOSTICS
 //
