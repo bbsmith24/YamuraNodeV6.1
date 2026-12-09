@@ -31,17 +31,19 @@ float, and stays on with RTK fixed.
 
 ## USB serial output (115200)
 
-With `DEBUG_VERBOSE` defined, each fix prints one tab-separated line in the same
-format YamuraNode_Analyze uses for an extended GPS message, so GPS_Reader can read
-either one:
+With `DEBUG_VERBOSE` defined, each fix prints one tab-separated line in the
+format YamuraNode_Analyze uses for an extended GPS message, except that FIX and RTK
+are words instead of numbers (GPS_Reader reads both forms):
 
 ```
-00123456	0x50	GPS	22/11/2026 14:05:09	LAT	451234567	LONG	-931234567	COURSE	27012345	SPEED	15	SIV	22	TOW	345600100	HACC	14	FIX	3	RTK	2
+00123456	0x50	GPS	22/11/2026 14:05:09	LAT	451234567	LONG	-931234567	COURSE	27012345	SPEED	15	SIV	22	TOW	345600100	HACC	14	FIX	3D	RTK	Fixed
 ```
 
 The fields are millis, the CAN id, the date as DD/MM/YYYY and the UTC time, then:
 LAT/LONG in degrees x 1e7, COURSE in degrees x 1e5, SPEED in mm/s, TOW in ms and HACC in mm.
-FIX is 0 none, 2 2D, 3 3D, 4 GNSS+DR, 5 time only. RTK is 0 none, 1 float, 2 fixed.
+FIX is `None`, `DR` (dead reckoning only), `2D`, `3D`, `GNSS+DR` or `Time` (time only).
+RTK is `None`, `Float` or `Fixed`. (YamuraNode_Analyze and the hub print the numbers:
+FIX 0-5 in that order, RTK 0 none, 1 float, 2 fixed.)
 Once a second a status line follows:
 
 ```
@@ -147,8 +149,8 @@ GGA back on TX2 once a second and the ESP32 passes it to the caster every 10 s,
 so `NEAREST_RTCM3-GG` follows the car to whichever track it's at.
 
 Phases: 1, the ESP32 alone with the F9P (done); **2, a link to the Teensy
-(done):** the ESP32's status and event lines reach the Teensy's USB serial, and
-the Teensy resets it at start-up and if it goes silent; 3, a CAN status message
+(done):** the ESP32's status and event lines reach the Teensy's USB serial;
+3, a CAN status message
 for the hub and viewer (when the node gets CAN).
 
 Wiring (all 3.3 V logic). Take the LoRa radio's TX off RX2 first: two outputs
@@ -158,15 +160,21 @@ on one input garble both.
 |---|---|---|
 | GPIO17 (TX2) | F9P breakout RX2 | RTCM3 in, 57,600 baud |
 | GPIO16 (RX2) | F9P breakout TX2 | GGA out, 1 Hz |
-| GPIO26 (TX1) | Teensy 7 (RX2) | link to the Teensy, 115,200 baud |
-| GPIO25 (RX1) | Teensy 8 (TX2) | link (nothing sent this way yet) |
-| EN | Teensy 2 | reset |
+| GPIO26 (TX1) | **1 kΩ** → Teensy 7 (RX2) | link to the Teensy, 115,200 baud |
 | GND | breakout GND and Teensy GND | |
 
-The Teensy resets the ESP32 by pulling EN low for 50 ms and then letting go (the
-ESP32 board's own pull-up brings it back), so it never drives EN high against
-the board's EN button. The ESP32 is flashed over its own USB, not through the
-Teensy: its bootloader only listens on GPIO1/GPIO3, which the DevKit's USB chip uses.
+Only two wires go between the ESP32 and the Teensy, data and ground, and the
+data wire has a 1 kΩ resistor in series at the Teensy end. A Teensy 4.0's pins
+mustn't be driven while it's unpowered, and the ESP32's idle-high TX would do
+exactly that if the ESP32 powers up first (two USB cables on the bench); the
+resistor keeps that current under about 1 mA. GPIO25 / Teensy 8 stay unwired
+until something goes from the Teensy to the ESP32. There is no reset line: the
+ESP32 restarts itself if its loop stalls for 30 s (a task watchdog) and says so
+in its first event line. In the car both boards come up together from the
+node's one supply.
+
+The ESP32 is flashed over its own USB, not through the Teensy: its bootloader
+only listens on GPIO1/GPIO3, which the DevKit's USB chip uses.
 
 On the bench the DevKit runs from its own USB. In the car give it its own 3.3 V
 regulator from 5 V: WiFi draws 300-400 mA peaks, more than the Teensy's 3.3 V
@@ -236,9 +244,9 @@ status line once the bridge has been heard from:
 Status	rate	10 Hz	fix	3	RTK	float	SIV	23	hAcc	412 mm	USB RTCM	0 B/s	NTRIP	streaming	caster	392 B/s	corr age	0.2 s	WiFi	-58 dBm	GGA	F9P
 ```
 
-`NTRIP bridge silent` means no frame from the ESP32 for 3 s; after 10 s the
-Teensy resets it (at most once every 30 s). With no ESP32 at all (radio setup)
-nothing is added and nothing is reset.
+`NTRIP bridge silent` means no frame from the ESP32 for 3 s; the Teensy also
+prints `ESP32 NTRIP bridge silent` once, and `... back` when frames return.
+With no ESP32 at all (radio setup) nothing is added.
 
 It recovers by itself: no corrections for 10 s → reconnect to the caster
 (backing off 5, 10, then 30 s); refused → retry after 60 s; WiFi down 30 s →

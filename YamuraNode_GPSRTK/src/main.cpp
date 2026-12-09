@@ -17,10 +17,14 @@
 //   or the ESP32 NTRIP bridge (esp32/): GPIO17 -> RX2, GPIO16 <- TX2 (GGA out, 1 Hz)
 //
 // ESP32 NTRIP bridge link (common/RTK_Link.h) - Serial2 is pins 7 (RX2) and 8 (TX2):
-//   Teensy 7 (RX2) <- ESP32 GPIO26     status once a second, event lines
-//   Teensy 8 (TX2) -> ESP32 GPIO25     (nothing sent yet)
-//   Teensy 2       -> ESP32 EN         reset at start-up, and when the bridge goes silent
-// Without an ESP32 (radio setup) none of this does anything.
+//   Teensy 7 (RX2) <- 1k <- ESP32 GPIO26   status once a second, event lines. The series 1k
+//                                          (at this end) keeps the current into pin 7 under
+//                                          ~1 mA if the ESP32 is powered before the Teensy
+//   Teensy 8 (TX2)                         unwired - nothing goes to the ESP32 yet
+//   GND -- GND
+// No reset line: the ESP32 restarts itself from its own watchdog, so no wire from its 3.3 V
+// side can drive this Teensy while it's unpowered. Without an ESP32 (radio setup) none of
+// this does anything.
 //
 // RTCM corrections reach the F9P two ways:
 //   1. a radio or the ESP32 NTRIP bridge on the breakout's UART2 (the in-car setup) - no
@@ -47,10 +51,7 @@
 #define RTCM_UART2_BAUD 57600 // must match the correction radio's serial baud
 #define CANID 0x050           // same id as the GPS node, for when CAN is added
 #define ESP_SERIAL Serial2    // ESP32 NTRIP bridge link
-#define ESP_EN_PIN 2          // ESP32 EN (reset, active low)
 #define ESP_ALIVE_MS 3000     // the bridge counts as alive if it sent a frame this recently
-#define ESP_SILENT_MS 10000   // the bridge was running, then silent this long: reset it
-#define ESP_RESET_GAP_MS 30000 // at most one silent-bridge reset this often
 
 // extended GPS record - same layout as YamuraNode_GPS sends on CAN 0x50
 // (the hub tells it from the 28-byte basic record by length and logs it as record 0x51)
@@ -87,7 +88,7 @@ uint8_t espRxBuffer[1024];     // Serial2's own buffer is 64 bytes: room for the
                                // arrive while setup() configures the F9P
 bool espSeen = false;          // any frame since start-up - no ESP32 (radio setup): stays false
 uint32_t lastEspFrame = 0;
-uint32_t lastEspReset = 0;
+bool espSilentReported = false;
 RtkLinkStatus espStatus = {};
 bool espStatusValid = false;
 #ifdef SAT_DIAGNOSTICS
@@ -114,7 +115,8 @@ void UpdateLeds();
 void PrintFix();
 void PrintStatus();
 const char* CarrSolnText(uint8_t carrSoln);
-void ResetEsp32();
+const char* FixTypeName(uint8_t fixType);
+const char* RtkName(uint8_t carrSoln);
 void ServiceEspLink();
 void HandleEspFrame();
 
@@ -133,10 +135,10 @@ void setup(void)
   digitalWrite(STATUS_LED, LOW);
   digitalWrite(GPS_AQ_LED, LOW);
 
-  // ESP32 NTRIP bridge: start it first, so it's joining WiFi while the F9P is configured
+  // ESP32 NTRIP bridge link: listen from the start, so the frames it sends while the F9P is
+  // configured below are kept
   ESP_SERIAL.addMemoryForRead(espRxBuffer, sizeof(espRxBuffer));
   ESP_SERIAL.begin(RTK_LINK_BAUD);
-  ResetEsp32();
 
   Wire.begin();
   Wire.setClock(400000);
@@ -305,15 +307,16 @@ void UpdateLeds()
   }
 }
 //
-// one line per fix, in the same format YamuraNode_Analyze prints an extended GPS
-// message (id 0x50, 38 bytes), so GPS_Reader and log tools read both the same way:
-// millis  id  GPS  DD/MM/YYYY hh:mm:ss  LAT n  LONG n  COURSE n  SPEED n  SIV n  TOW n  HACC n  FIX n  RTK n
+// one line per fix, in the format YamuraNode_Analyze prints an extended GPS message
+// (id 0x50, 38 bytes), except that FIX and RTK are words, not numbers:
+// millis  id  GPS  DD/MM/YYYY hh:mm:ss  LAT n  LONG n  COURSE n  SPEED n  SIV n  TOW n  HACC n  FIX 3D  RTK Float
+// FIX: None, DR, 2D, 3D, GNSS+DR, Time. RTK: None, Float, Fixed. GPS_Reader reads either form.
 //
 void PrintFix()
 {
   const GPS_Structure& base = gpsExData.dataStructure.base;
   sprintf(buffer512, "%08lu\t0x%02X\tGPS\t%02d/%02d/%04d %02d:%02d:%02d\tLAT\t%ld\tLONG\t%ld\tCOURSE\t%ld\tSPEED\t%ld\tSIV\t%d"
-                     "\tTOW\t%lu\tHACC\t%lu\tFIX\t%d\tRTK\t%d",
+                     "\tTOW\t%lu\tHACC\t%lu\tFIX\t%s\tRTK\t%s",
           (unsigned long)base.timestamp,
           CANID,
           base.gpsDay,
@@ -329,8 +332,8 @@ void PrintFix()
           base.SIV,
           (unsigned long)gpsExData.dataStructure.iTOW,
           (unsigned long)gpsExData.dataStructure.hAcc,
-          gpsExData.dataStructure.fixType,
-          gpsExData.dataStructure.carrSoln);
+          FixTypeName(gpsExData.dataStructure.fixType),
+          RtkName(gpsExData.dataStructure.carrSoln));
   Serial.println(buffer512);
 }
 //
@@ -393,19 +396,8 @@ void PrintStatus()
   Serial.println(buffer512);
 }
 //
-// ESP32 NTRIP bridge: reset it - EN low, then released (the ESP32 board pulls EN up), so the
-// Teensy never drives EN high against the board's EN button
-//
-void ResetEsp32()
-{
-  pinMode(ESP_EN_PIN, OUTPUT);
-  digitalWrite(ESP_EN_PIN, LOW);
-  delay(50);
-  pinMode(ESP_EN_PIN, INPUT);
-  lastEspReset = millis();
-}
-//
-// frames from the bridge, and a reset if it was running and has gone silent
+// frames from the bridge; a line when it goes silent and when it's back (it restarts itself
+// from its own watchdog - the Teensy has no reset line)
 //
 void ServiceEspLink()
 {
@@ -415,14 +407,19 @@ void ServiceEspLink()
     {
       espSeen = true;
       lastEspFrame = millis();
+      if (espSilentReported)
+      {
+        Serial.println("ESP32 NTRIP bridge back");
+        espSilentReported = false;
+      }
       HandleEspFrame();
     }
   }
-  if (espSeen && millis() - lastEspFrame > ESP_SILENT_MS && millis() - lastEspReset > ESP_RESET_GAP_MS)
+  if (espSeen && !espSilentReported && millis() - lastEspFrame > ESP_ALIVE_MS)
   {
-    Serial.println("ESP32 NTRIP bridge silent for 10 s - resetting it");
+    Serial.println("ESP32 NTRIP bridge silent");
     espStatusValid = false;
-    ResetEsp32();
+    espSilentReported = true;
   }
 }
 
@@ -538,6 +535,31 @@ void NavSigReceived(UBX_NAV_SIG_data_t *navSig)
   sigCorrected = corrected;
 }
 #endif
+
+// fix line words (FIX / RTK fields)
+const char* FixTypeName(uint8_t fixType)
+{
+  switch (fixType)
+  {
+    case 0:  return "None";
+    case 1:  return "DR";        // dead reckoning only
+    case 2:  return "2D";
+    case 3:  return "3D";
+    case 4:  return "GNSS+DR";
+    case 5:  return "Time";      // time only
+    default: return "Unknown";
+  }
+}
+
+const char* RtkName(uint8_t carrSoln)
+{
+  switch (carrSoln)
+  {
+    case 1:  return "Float";
+    case 2:  return "Fixed";
+    default: return "None";
+  }
+}
 
 const char* CarrSolnText(uint8_t carrSoln)
 {

@@ -9,7 +9,8 @@
 // the CRC (CCITT, init 0xFFFF) covers type, len and payload
 // both processors are little endian, so the packed structs below go over the wire as they are
 //
-// Wiring: Teensy 8 (TX2) -> ESP32 GPIO25, Teensy 7 (RX2) <- ESP32 GPIO26, Teensy 2 -> ESP32 EN
+// Wiring: ESP32 GPIO26 -> 1k -> Teensy 7 (RX2), and GND. Nothing goes Teensy -> ESP32 yet, so
+// Teensy 8 (TX2) / ESP32 GPIO25 stay unwired; no reset line (the ESP32 has its own watchdog).
 //
 #include <Arduino.h>
 

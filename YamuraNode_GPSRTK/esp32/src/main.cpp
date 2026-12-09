@@ -12,15 +12,17 @@
 // whichever track it's at.
 //
 // Phase 2: a link to the Teensy (common/RTK_Link.h) - a status frame once a second and the
-// event lines (connects, refusals, retries) for the Teensy's USB serial and status line. The
-// Teensy resets the ESP32 at start-up, and again if it goes silent.
+// event lines (connects, refusals, retries) for the Teensy's USB serial and status line.
+// The ESP32 looks after itself: a 30 s watchdog restarts it if loop() ever hangs, so the
+// Teensy needs no reset line - and no wire from the ESP32's 3.3 V side can drive a Teensy
+// that's still unpowered.
 //
 // Wiring, all 3.3 V logic:
 //   GPIO17 (TX2) -> F9P breakout RX2   RTCM3 in (take the LoRa radio's TX off RX2 first)
 //   GPIO16 (RX2) <- F9P breakout TX2   NMEA GGA out (the Teensy firmware turns it on)
-//   GPIO26 (TX1) -> Teensy 7 (RX2)     link to the Teensy
-//   GPIO25 (RX1) <- Teensy 8 (TX2)     link (nothing sent this way yet)
-//   EN           <- Teensy 2           reset
+//   GPIO26 (TX1) -> 1k -> Teensy 7     link to the Teensy; the series 1k (at the Teensy end)
+//                                      keeps an unpowered Teensy's pin under ~1 mA
+//   GPIO25 (RX1)                       unwired - nothing comes from the Teensy yet
 //   GND          -- GND (breakout and Teensy)
 //
 // WiFi networks and the caster login: include/secrets.h (git-ignored; copy secrets.example.h),
@@ -34,6 +36,7 @@
 #include <Preferences.h>
 #include <base64.h>
 #include <stdarg.h>
+#include <esp_task_wdt.h>
 #include "RTK_Link.h"
 #if __has_include("secrets.h")
 #include "secrets.h"
@@ -47,7 +50,10 @@
 #define F9P_TX_PIN         17        // ESP32 TX  -> F9P RX2 (RTCM3)
 #define F9P_BAUD           57600     // the F9P's UART2 baud (RTCM_UART2_BAUD in the Teensy firmware)
 #define TEENSY_SERIAL      Serial1
-#define TEENSY_RX_PIN      25        // ESP32 RX  <- Teensy 8 (TX2)
+#define TEENSY_RX_PIN      25        // ESP32 RX  <- Teensy 8 (TX2) - unwired for now
+#define WATCHDOG_S         30        // loop() silent this long: restart. Its longest blocking
+                                     // calls (WiFi scan + connect, caster connect, "wifi scan"
+                                     // waiting on a scan) stay well under this
 #define TEENSY_TX_PIN      26        // ESP32 TX  -> Teensy 7 (RX2)
 #define LED_PIN            2         // DevKit blue LED: on streaming, slow blink WiFi up, fast blink no WiFi
 
@@ -233,8 +239,17 @@ void setup()
   Serial2.setTxBufferSize(2048);
   Serial2.begin(F9P_BAUD, SERIAL_8N1, F9P_RX_PIN, F9P_TX_PIN);
   TEENSY_SERIAL.begin(RTK_LINK_BAUD, SERIAL_8N1, TEENSY_RX_PIN, TEENSY_TX_PIN);
+  gpio_pullup_en((gpio_num_t)TEENSY_RX_PIN);   // unwired for now: idle high, not floating noise
   RtkLinkHello hello = { FIRMWARE_VERSION };
   RtkLinkSend(TEENSY_SERIAL, RTK_LINK_HELLO, &hello, sizeof(hello));
+  if (esp_reset_reason() == ESP_RST_TASK_WDT || esp_reset_reason() == ESP_RST_INT_WDT)
+  {
+    Log("ESP32 restarted by its watchdog (loop stalled for %d s)", WATCHDOG_S);
+  }
+  // watchdog on loop(): re-initialising the task watchdog the core already started just
+  // sets the new timeout (and keeps it panicking - i.e. restarting - when it fires)
+  esp_task_wdt_init(WATCHDOG_S, true);
+  esp_task_wdt_add(NULL);
 
   LoadSettings();
   WiFi.persistent(false);        // our own NVS keeps the networks, not the WiFi driver's
@@ -276,6 +291,7 @@ void setup()
 
 void loop()
 {
+  esp_task_wdt_reset();
   ReadConsole();
   ReadF9P();
   ServiceWifi();
