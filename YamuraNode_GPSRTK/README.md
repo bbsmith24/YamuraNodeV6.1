@@ -154,7 +154,10 @@ Phases: 1, the ESP32 alone with the F9P (done); **2, a link to the Teensy
 for the hub and viewer (when the node gets CAN).
 
 Wiring (all 3.3 V logic). Take the LoRa radio's TX off RX2 first: two outputs
-on one input garble both.
+on one input garble both. The whole bench setup (Teensy, F9P breakout and ESP32)
+is drawn in [docs/wiring.svg](docs/wiring.svg):
+
+![Bench wiring: Teensy 4.0, ZED-F9P breakout and ESP32](docs/wiring.svg)
 
 | ESP32 DevKit | Connects to | |
 |---|---|---|
