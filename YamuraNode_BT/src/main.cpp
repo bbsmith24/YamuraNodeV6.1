@@ -40,11 +40,12 @@
 // ESP32 connections - Serial2 is pins 7 (RX2) and 8 (TX2)
 //   Teensy 8 (TX2) -> ESP32 GPIO16 (RX2)
 //   Teensy 7 (RX2) <- ESP32 GPIO17 (TX2)
-//   Teensy 2       -> ESP32 EN   (reset, active low)
-//   Teensy 3       -> ESP32 GPIO0 (boot mode, low at reset = download mode)
+//   Teensy 2       -> ESP32 EN   (reset, active low - pulled low only during a reset, otherwise
+//                     an input, so a USB-serial adapter or DevKit USB can still reset the ESP32)
+// The ESP32 is flashed over its own UART0 (GPIO1/GPIO3), never through the Teensy: its ROM
+// bootloader only listens on UART0, and GPIO16/17 are UART2. See README "Building and flashing"
 #define ESP_SERIAL Serial2
 #define ESP_EN_PIN 2
-#define ESP_BOOT_PIN 3
 #define HELLO_WAIT_MS 3000      // push the configuration anyway if the ESP32 hasn't said hello by then
 #define ESP_ALIVE_MS 3000       // ESP32 counts as alive if it sent anything this recently
 #define STATUS_INTERVAL_MS 1000
@@ -64,12 +65,11 @@ LinkStatus lastLinkStatus = {};
 uint32_t lastStatusMillis = 0;
 //
 //
-void ResetEsp32(bool downloadMode);
+void ResetEsp32();
 void SendConfig();
 void HandleLinkFrame();
 void SendCan(uint32_t id, const uint8_t *buf, uint8_t len);
 void HubMessages();
-void RunPassthrough();
 
 void setup(void)
 {
@@ -81,14 +81,8 @@ void setup(void)
   Serial.println("YamuraLog Bluetooth Node/Teensy 4.0 + ESP32");
   #endif
   digitalWrite(STATUS_LED, LOW);
-  pinMode(ESP_EN_PIN, OUTPUT);
-  pinMode(ESP_BOOT_PIN, OUTPUT);
-  #ifdef ESP_PASSTHROUGH
-    // flashing the ESP32 through the Teensy - no CAN, just the bridge
-    RunPassthrough();
-  #endif
   ESP_SERIAL.begin(BT_LINK_BAUD);
-  ResetEsp32(false);
+  ResetEsp32();
   //
   // CAN-FD setup
   //
@@ -146,16 +140,16 @@ void loop()
   }
 }
 //
-// reset the ESP32 - downloadMode holds GPIO0 low so it starts the ROM bootloader
+// reset the ESP32 - pull EN low, then let it go (the ESP32 side's pull-up brings it back high).
+// EN is never driven high, so a USB-serial adapter's auto-reset can still work on it
 //
-void ResetEsp32(bool downloadMode)
+void ResetEsp32()
 {
-  digitalWrite(ESP_BOOT_PIN, downloadMode ? LOW : HIGH);
+  pinMode(ESP_EN_PIN, OUTPUT);
   digitalWrite(ESP_EN_PIN, LOW);
   delay(50);
-  digitalWrite(ESP_EN_PIN, HIGH);
+  pinMode(ESP_EN_PIN, INPUT);
   delay(50);
-  digitalWrite(ESP_BOOT_PIN, HIGH);
   espStartMillis = millis();
   configSent = false;
 }
@@ -315,35 +309,5 @@ void HubMessages()
       Serial.println(msg.id, HEX);
     }
     #endif
-  }
-}
-//
-// ESP_PASSTHROUGH build: USB serial <-> ESP32 bridge so esptool (PlatformIO upload) can flash the
-// ESP32 through the Teensy. DTR/RTS drive EN/GPIO0 the same way a USB-serial adapter's
-// auto-reset circuit does, and the ESP32 serial follows the baud rate esptool sets
-//
-void RunPassthrough()
-{
-  ESP_SERIAL.begin(115200);
-  uint32_t baud = 115200;
-  while(true)
-  {
-    bool dtr = Serial.dtr();
-    bool rts = Serial.rts();
-    digitalWrite(ESP_EN_PIN, (rts && !dtr) ? LOW : HIGH);
-    digitalWrite(ESP_BOOT_PIN, (dtr && !rts) ? LOW : HIGH);
-    if(Serial.baud() != baud && Serial.baud() != 0)
-    {
-      baud = Serial.baud();
-      ESP_SERIAL.begin(baud);
-    }
-    while(Serial.available() && ESP_SERIAL.availableForWrite())
-    {
-      ESP_SERIAL.write(Serial.read());
-    }
-    while(ESP_SERIAL.available())
-    {
-      Serial.write(ESP_SERIAL.read());
-    }
   }
 }

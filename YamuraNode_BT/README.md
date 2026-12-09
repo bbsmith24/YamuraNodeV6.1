@@ -49,12 +49,15 @@ subtracts it.
 |---|---|---|
 | 8 (TX2) | GPIO16 (RX2) | link, 921600 baud |
 | 7 (RX2) | GPIO17 (TX2) | link |
-| 2 | EN | reset (the Teensy resets the ESP32 at start-up) |
-| 3 | GPIO0 | boot mode (only for flashing through the Teensy) |
+| 2 | EN | reset: the Teensy pulls it low for 50 ms at start-up, otherwise leaves it as an input |
 | GND | GND | |
 
 Power the ESP32 from its own 3.3 V regulator: it draws 150-300 mA peaks with Bluetooth running, more than the
 Teensy's 3.3 V output should supply. CAN FD transceiver and 12 V input as on the other nodes.
+
+On a bare WROOM module (no DevKit), the board needs what a DevKit has: 10 kΩ pull-up and 1 µF to GND on EN
+(Espressif's reference circuit; the Teensy only pulls EN low), and a programming header for UART0 (see
+*Building and flashing*). GPIO0 has an internal pull-up, so the ESP32 boots normally with GPIO0 unconnected.
 
 ## Configuration
 
@@ -86,10 +89,17 @@ The ESP32 scans BLE continuously and passively, at 50% duty so the OBD link keep
 ## Building and flashing
 
 - **Teensy:** `pio run -e teensy40 -t upload` in this folder.
-- **ESP32:** `pio run -t upload` in `esp32/`, through a USB-serial adapter or an ESP32 DevKit's USB port.
-- **ESP32 through the Teensy:** flash the Teensy with `pio run -e teensy40_esp_passthrough -t upload`, which
-  turns it into a USB-serial bridge with esptool's reset lines on EN/GPIO0. Then upload the ESP32 firmware to the
-  Teensy's COM port, and reflash the Teensy with `teensy40` afterwards. Untested.
+- **ESP32:** `pio run -t upload` in `esp32/`, over the ESP32's own UART0 (GPIO1 TX, GPIO3 RX). The ESP32's ROM
+  bootloader only listens on UART0, so the ESP32 can't be flashed through the Teensy: the link is on GPIO16/17
+  (UART2).
+  - **DevKit:** plug its USB port in. The DevKit's USB-serial chip and auto-reset do the rest, with the Teensy
+    connected or not (the Teensy only ever pulls EN low, never high).
+  - **Bare module:** a header with GND, GPIO1 (TX0), GPIO3 (RX0), EN and GPIO0 (power the node while flashing),
+    for a USB-serial adapter with DTR/RTS auto-reset (ESP-Prog, or a CP2102/CH340 board with the
+    two-transistor circuit). Without auto-reset: hold GPIO0 to GND, pulse EN low, then upload.
+  - After flashing, reset the Teensy (or power-cycle the node) so the Teensy resets the ESP32 and sends it the
+    configuration. If the ESP32 was reset without the Teensy, the Teensy pushes the configuration when it hears the
+    ESP32's hello.
 - With `VERBOSE` defined in `src/main.cpp`, the Teensy prints readings and link events on USB serial. ESP32 log
   lines (discovery, OBD connection, errors) are always printed there.
 
