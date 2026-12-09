@@ -261,6 +261,37 @@ union GPS_Data
   GPS_Structure dataStructure;
   uint8_t dataBuffer[GPS_SIZE];
 } gpsData;
+//
+// GPS-RTK node status (CAN 0x51), once a second: the state of its ESP32 NTRIP bridge, as the
+// ESP32 reports it over the link (RtkLinkStatus in YamuraNode_GPSRTK/common/RTK_Link.h, where the
+// state values are defined). The hub logs it as a length-prefixed record (0xE0) of
+// RTK_STATUS_SIZE bytes, so a viewer that doesn't know it skips it.
+// When bridgeAlive is 0 (no status from the ESP32 lately) the bridge fields are zero and
+// correctionAgeMs is RTK_STATUS_AGE_NONE.
+//
+#define RTK_STATUS_ID       0x51
+#define RTK_STATUS_SIZE     20
+#define RTK_STATUS_AGE_NONE 0xFFFF   // not streaming, or over 65 s
+struct __attribute__((packed)) RTK_Status_Structure
+{
+  uint32_t timestamp;        // 4 bytes - hub time (ms)
+  uint8_t  bridgeAlive;      // 1 - 1: the ESP32 sent its status within the last 3 s
+  uint8_t  wifiState;        // 1 - 0 no network saved, 1 searching, 2 connected
+  int8_t   rssi;             // 1 - dBm, while connected
+  uint8_t  ntripState;       // 1 - 0 no wifi, 1 no login, 2 waiting for position, 3 logging in,
+                             //     4 streaming, 5 retrying, 6 refused
+  uint8_t  ggaSource;        // 1 - position sent to the caster: 0 none, 1 F9P, 2 fallback
+  uint8_t  framesPerSec;     // 1 - complete RTCM3 frames from the caster, last second
+  uint16_t rtcmBytesPerSec;  // 2 - from the caster, last second
+  uint16_t correctionAgeMs;  // 2 - since the last byte from the caster
+  uint16_t f9pBytesPerSec;   // 2 - from the F9P's TX2 (GGA), last second
+  uint16_t badFrames;        // 2 - RTCM3 CRC failures since the ESP32 started (saturates)
+  uint8_t  hubSettings;      // 1 - 1: running settings from the hub, 0: secrets.h only
+  uint8_t  reserved;         // 1
+                             // --------
+                             // 20 total bytes
+};
+static_assert(sizeof(RTK_Status_Structure) == RTK_STATUS_SIZE, "RTK status is 20 bytes (a valid CAN FD length)");
 
 //
 // Tire temp structures

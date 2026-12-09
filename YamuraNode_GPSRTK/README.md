@@ -9,8 +9,9 @@ serial. Use this node or YamuraNode_GPS on a bus, not both: they share the id.
 
 CAN FD on CAN3, as on the other nodes: Teensy **30 (CRX3)** and **31 (CTX3)** to
 a CAN FD transceiver. Besides the fixes, the node takes the hub's heartbeat
-(0x10), says hello on 0x750 every 5 s, and takes the ESP32's settings from the
-hub on 0x650 (see *Settings from the hub* below).
+(0x10), says hello on 0x750 every 5 s, takes the ESP32's settings from the
+hub on 0x650 (see *Settings from the hub* below), and sends the NTRIP bridge's
+status on 0x51 once a second (see *Status in the log* below).
 
 Build and upload:
 
@@ -155,8 +156,8 @@ so `NEAREST_RTCM3-GG` follows the car to whichever track it's at.
 Phases: 1, the ESP32 alone with the F9P (done); 2, a link to the Teensy
 (done): the ESP32's status and event lines reach the Teensy's USB serial;
 **3, settings from the hub (written, untested):** WiFi and correction service
-from `[gpsrtk]` in the hub's config.ini, over CAN and the link; 4, a CAN status
-message for the hub and viewer.
+from `[gpsrtk]` in the hub's config.ini, over CAN and the link; **4, a CAN status
+message for the hub and viewer (written, untested).**
 
 Wiring (all 3.3 V logic). Take the LoRa radio's TX off RX2 first: two outputs
 on one input garble both. The whole bench setup (Teensy, F9P breakout and ESP32)
@@ -236,6 +237,29 @@ password may contain a `;`. The comments above are only for this page.)
   the hub refused: ...` line on the Teensy's USB if anything is wrong.
 - Builds before this one kept USB console settings in the ESP32's flash; the
   first boot of this build erases them.
+
+**Status in the log.** Once a second the Teensy sends the bridge's state on
+CAN 0x51: a 20-byte `RTK_Status_Structure` (YamuraLog_Common). It holds the hub
+time, whether the ESP32 is answering, its WiFi state and RSSI, the NTRIP state,
+the GGA source, RTCM frames and bytes per second, the correction age, F9P bytes
+per second, bad RTCM frames and whether it runs hub settings. The hub logs it as
+a length-prefixed record (0xE0, CAN id 0x51), not as record type 0x51, which is
+the extended fix. YamuraView shows it as the `NTRIP` channels:
+
+| Channel | |
+|---|---|
+| NTRIP-Bridge | ESP32 answering (0/1) |
+| NTRIP-Rate | corrections from the caster, bytes/s |
+| NTRIP-State | 0 no wifi, 1 no login, 2 waiting for position, 3 logging in, 4 streaming, 5 retrying, 6 refused |
+| NTRIP-WiFi | 0 no network, 1 searching, 2 connected |
+| NTRIP-RSSI | dBm, while connected |
+| NTRIP-Age | age of the last correction, s (only while streaming) |
+| NTRIP-GGA | position sent to the caster: 0 none, 1 F9P, 2 fallback |
+| NTRIP-BadFrames | RTCM3 CRC failures since the ESP32 started |
+
+The channels other than Bridge and Rate are only written while the ESP32 is
+answering. Put NTRIP-Age next to GPS-RTK to see whether a drop from fixed to
+float lines up with the corrections stopping.
 
 Build and upload from `esp32/` (`pio run -t upload`). At start-up the ESP32
 prints where each setting comes from (hub or secrets.h - never a password) on

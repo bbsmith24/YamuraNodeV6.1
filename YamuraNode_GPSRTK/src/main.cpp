@@ -58,7 +58,7 @@
 #endif
 #define RTCM_UART2_BAUD 57600 // must match the correction radio's serial baud
 #define CANID 0x050           // same id as the GPS node
-#define FIRMWARE_VERSION 1    // in the hello
+#define FIRMWARE_VERSION 2    // in the hello (2: status message on 0x51)
 #define ESP_SERIAL Serial2    // ESP32 NTRIP bridge link
 #define ESP_ALIVE_MS 3000     // the bridge counts as alive if it sent a frame this recently
 #define SETTINGS_PENDING_MS 15000  // after passing settings on: the ESP32 restarts with them -
@@ -146,6 +146,7 @@ void SetupCan();
 void ServiceCan();
 void SendFix();
 void SendHello();
+void SendStatus();
 void HandleSettingsMessage(const CANFD_message_t &msg);
 void PassSettingsToEsp(uint16_t length, uint16_t crc);
 void EspSettingsReport(uint8_t hubSettings, uint16_t crc);
@@ -272,6 +273,7 @@ void loop()
   ServiceEspLink();
   if (millis() - lastStatus >= 1000)
   {
+    SendStatus();
     PrintStatus();
     lastStatus += 1000;
     fixesThisSecond = 0;
@@ -570,6 +572,35 @@ void SendFix()
   msg.seq = 1;
   memset(msg.buf, 0, sizeof(msg.buf));
   memcpy(msg.buf, gpsExData.dataBuffer, GPS_EX_SIZE);
+  canFD.write(msg);
+}
+
+// once a second on 0x51: the NTRIP bridge's state, for the log - zeros when it isn't answering
+void SendStatus()
+{
+  RTK_Status_Structure status = {};
+  status.timestamp = millis() + deltaTime;
+  status.correctionAgeMs = RTK_STATUS_AGE_NONE;
+  if (espStatusValid && millis() - lastEspFrame < ESP_ALIVE_MS)
+  {
+    status.bridgeAlive = 1;
+    status.wifiState = espStatus.wifiState;
+    status.rssi = espStatus.rssi;
+    status.ntripState = espStatus.ntripState;
+    status.ggaSource = espStatus.ggaSource;
+    status.framesPerSec = espStatus.framesPerSec;
+    status.rtcmBytesPerSec = espStatus.rtcmBytesPerSec;
+    status.correctionAgeMs = espStatus.correctionAgeMs;
+    status.f9pBytesPerSec = espStatus.f9pBytesPerSec;
+    status.badFrames = espStatus.badFrames;
+    status.hubSettings = espStatus.hubSettings;
+  }
+  CANFD_message_t msg;
+  msg.id = RTK_STATUS_ID;
+  msg.len = RTK_STATUS_SIZE;
+  msg.seq = 1;
+  memset(msg.buf, 0, sizeof(msg.buf));
+  memcpy(msg.buf, &status, sizeof(status));
   canFD.write(msg);
 }
 
