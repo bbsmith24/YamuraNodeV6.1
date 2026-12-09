@@ -6,9 +6,16 @@
 // November 2026
 // Part of the YamuraLog project
 //
-// Stage 1: GPS-RTK module only, no CAN yet. Each fix is packed into the same
-// 38-byte extended GPS record the GPS node sends on CAN id 0x50, and printed
-// to USB serial, so adding CAN later is just a write of gpsExData.
+// Each fix is packed into the same 38-byte extended GPS record the GPS node sends, sent on
+// CAN id 0x50 and printed to USB serial. Use this node or YamuraNode_GPS, not both: they
+// share the id.
+//
+// CAN FD (CAN3): Teensy 30 (CRX3) and 31 (CTX3) to a CAN FD transceiver, as on the other
+// nodes. From the hub: the heartbeat (0x10) and the ESP32's settings ([gpsrtk] in the hub's
+// config.ini) on 0x650, in pieces. To the hub: fixes on 0x50, and a hello on 0x750 every 5 s
+// carrying the CRC of the settings the ESP32 is running, so the hub sends them only when they
+// differ (and never while it's logging). This node passes them to the ESP32 and never prints
+// them: they hold passwords.
 //
 // Wiring (Teensy 4.0 <-> ZED-F9P breakout):
 //   3.3V -> 3V3, GND -> GND, pin 18 (SDA) -> SDA, pin 19 (SCL) -> SCL
@@ -17,11 +24,11 @@
 //   or the ESP32 NTRIP bridge (esp32/): GPIO17 -> RX2, GPIO16 <- TX2 (GGA out, 1 Hz)
 //
 // ESP32 NTRIP bridge link (common/RTK_Link.h) - Serial2 is pins 7 (RX2) and 8 (TX2):
-//   Teensy 7 (RX2) <- 1k <- ESP32 GPIO26   status once a second, event lines. The series 1k
-//                                          (at this end) keeps the current into pin 7 under
-//                                          ~1 mA if the ESP32 is powered before the Teensy
-//   Teensy 8 (TX2)                         unwired - nothing goes to the ESP32 yet
+//   Teensy 7 (RX2) <- 1k <- ESP32 GPIO26   status once a second, event lines
+//   Teensy 8 (TX2) -> 1k -> ESP32 GPIO25   settings from the hub
 //   GND -- GND
+// Each series 1k sits at the receiving end and keeps the current into an unpowered board's
+// pin under ~1 mA when the other board is powered first.
 // No reset line: the ESP32 restarts itself from its own watchdog, so no wire from its 3.3 V
 // side can drive this Teensy while it's unpowered. Without an ESP32 (radio setup) none of
 // this does anything.
@@ -37,6 +44,7 @@
 //                         // per constellation (used/tracked) added to the status line.
 //                         // The F9P only sends NAV-SAT at 1 Hz, so not for logging laps.
 #include <Wire.h>
+#include <FlexCAN_T4.h>
 #include <SparkFun_u-blox_GNSS_v3.h>
 #include "../../YamuraLog_Common/src/YamuraLog_Structures.h"
 #include "RTK_Link.h"
@@ -49,9 +57,12 @@
 #define NAV_RATE_HZ 10        // solutions per second
 #endif
 #define RTCM_UART2_BAUD 57600 // must match the correction radio's serial baud
-#define CANID 0x050           // same id as the GPS node, for when CAN is added
+#define CANID 0x050           // same id as the GPS node
+#define FIRMWARE_VERSION 1    // in the hello
 #define ESP_SERIAL Serial2    // ESP32 NTRIP bridge link
 #define ESP_ALIVE_MS 3000     // the bridge counts as alive if it sent a frame this recently
+#define SETTINGS_PENDING_MS 15000  // after passing settings on: the ESP32 restarts with them -
+                                   // the hello reports no bridge until it shows the new CRC
 
 // extended GPS record - same layout as YamuraNode_GPS sends on CAN 0x50
 // (the hub tells it from the 28-byte basic record by length and logs it as record 0x51)
@@ -74,8 +85,16 @@ union GPS_Ex_Data
 
 SFE_UBLOX_GNSS gnssDevice;
 char buffer512[512];
-// hub time offset - stays 0 until CAN (and the hub heartbeat) is added
+FlexCAN_T4FD<CAN3, RX_SIZE_256, TX_SIZE_16> canFD;  // pins 30 (CRX3), 31 (CTX3)
+// hub time offset, from its heartbeat
 uint32_t deltaTime = 0;
+uint32_t lastHelloMs = 0;
+// settings from the hub, arriving in pieces over CAN
+char hubSettings[RTK_CONFIG_TEXT_MAX];
+size_t hubSettingsLen = 0;
+bool hubSettingsBad = false;
+uint32_t settingsSentMs = 0;   // when settings were passed to the ESP32 (0: none pending)
+uint16_t settingsSentCrc = 0;
 
 // once-a-second status
 uint32_t lastStatus = 0;
@@ -86,11 +105,15 @@ uint8_t rtcmBuffer[256];
 RtkLinkParser linkParser;
 uint8_t espRxBuffer[1024];     // Serial2's own buffer is 64 bytes: room for the frames that
                                // arrive while setup() configures the F9P
+uint8_t espTxBuffer[1024];     // a whole settings text goes out without waiting
 bool espSeen = false;          // any frame since start-up - no ESP32 (radio setup): stays false
 uint32_t lastEspFrame = 0;
 bool espSilentReported = false;
 RtkLinkStatus espStatus = {};
 bool espStatusValid = false;
+bool espSettingsKnown = false; // from its hello or status
+uint8_t espHubSettings = 0;
+uint16_t espSettingsCrc = 0;
 #ifdef SAT_DIAGNOSTICS
 // satellites per constellation from NAV-SAT: used in the solution / tracked (signal present)
 enum { CONST_GPS, CONST_GLO, CONST_GAL, CONST_BDS, CONST_COUNT };
@@ -119,6 +142,13 @@ const char* FixTypeName(uint8_t fixType);
 const char* RtkName(uint8_t carrSoln);
 void ServiceEspLink();
 void HandleEspFrame();
+void SetupCan();
+void ServiceCan();
+void SendFix();
+void SendHello();
+void HandleSettingsMessage(const CANFD_message_t &msg);
+void PassSettingsToEsp(uint16_t length, uint16_t crc);
+void EspSettingsReport(uint8_t hubSettings, uint16_t crc);
 
 //
 //
@@ -138,7 +168,9 @@ void setup(void)
   // ESP32 NTRIP bridge link: listen from the start, so the frames it sends while the F9P is
   // configured below are kept
   ESP_SERIAL.addMemoryForRead(espRxBuffer, sizeof(espRxBuffer));
+  ESP_SERIAL.addMemoryForWrite(espTxBuffer, sizeof(espTxBuffer));
   ESP_SERIAL.begin(RTK_LINK_BAUD);
+  SetupCan();
 
   Wire.begin();
   Wire.setClock(400000);
@@ -226,11 +258,12 @@ void loop()
   {
     ReadFix();
     fixesThisSecond++;
+    SendFix();
     #ifdef DEBUG_VERBOSE
     PrintFix();
     #endif
-    // CAN goes here later: send gpsExData.dataBuffer (GPS_EX_SIZE bytes) on CANID
   }
+  ServiceCan();
 #ifdef SAT_DIAGNOSTICS
   gnssDevice.checkUblox();       // take in NAV-SAT
   gnssDevice.checkCallbacks();   // runs NavSatReceived when one has arrived
@@ -389,8 +422,9 @@ void PrintStatus()
       }
       const char *gga = espStatus.ggaSource == RTK_GGA_F9P ? "F9P" :
                         espStatus.ggaSource == RTK_GGA_SAVED ? "saved" : "none";
-      sprintf(buffer512 + strlen(buffer512), "\tNTRIP\t%s\tcaster\t%u B/s\tcorr age\t%s\tWiFi\t%s\tGGA\t%s",
-              RtkNtripStateText(espStatus.ntripState), espStatus.rtcmBytesPerSec, age, wifi, gga);
+      sprintf(buffer512 + strlen(buffer512), "\tNTRIP\t%s\tcaster\t%u B/s\tcorr age\t%s\tWiFi\t%s\tGGA\t%s\tsettings\t%s",
+              RtkNtripStateText(espStatus.ntripState), espStatus.rtcmBytesPerSec, age, wifi, gga,
+              espStatus.hubSettings ? "hub" : "secrets.h");
     }
   }
   Serial.println(buffer512);
@@ -419,6 +453,7 @@ void ServiceEspLink()
   {
     Serial.println("ESP32 NTRIP bridge silent");
     espStatusValid = false;
+    espSettingsKnown = false;
     espSilentReported = true;
   }
 }
@@ -433,7 +468,15 @@ void HandleEspFrame()
     case RTK_LINK_HELLO:
       if (len >= sizeof(RtkLinkHello))
       {
-        Serial.printf("ESP32 NTRIP bridge started, firmware %u\n", ((const RtkLinkHello *)payload)->firmwareVersion);
+        RtkLinkHello hello;
+        memcpy(&hello, payload, sizeof(hello));
+        Serial.printf("ESP32 NTRIP bridge started, firmware %u, %s\n", hello.firmwareVersion,
+                      hello.hubSettings ? "settings from the hub" : "secrets.h only");
+        EspSettingsReport(hello.hubSettings, hello.settingsCrc);
+      }
+      else if (len >= sizeof(uint16_t))
+      {
+        Serial.println("ESP32 NTRIP bridge started - old firmware, can't take settings from the hub: update it");
       }
       break;
     case RTK_LINK_STATUS:
@@ -441,6 +484,7 @@ void HandleEspFrame()
       {
         memcpy(&espStatus, payload, sizeof(RtkLinkStatus));
         espStatusValid = true;
+        EspSettingsReport(espStatus.hubSettings, espStatus.settingsCrc);
       }
       break;
     case RTK_LINK_LOG:
@@ -452,6 +496,177 @@ void HandleEspFrame()
     default:
       break;
   }
+}
+// the settings the ESP32 says it's running - a pending hand-over ends when they match
+void EspSettingsReport(uint8_t hubSettings, uint16_t crc)
+{
+  espSettingsKnown = true;
+  espHubSettings = hubSettings;
+  espSettingsCrc = crc;
+  if (settingsSentMs != 0 && crc == settingsSentCrc)
+  {
+    settingsSentMs = 0;
+    SendHello();   // tell the hub now, rather than at the next 5 s hello
+  }
+}
+//
+// CAN FD, as on the other nodes: mailbox 0 the hub's heartbeat, mailbox 1 this node's settings
+//
+void SetupCan()
+{
+  canFD.begin();
+  CANFD_timings_t config;
+  config.clock = CLK_24MHz;
+  config.baudrate = ARB_BAUD;
+  config.baudrateFD = FD_BAUD;
+  config.propdelay = 190;
+  config.bus_length = 1;
+  config.sample = 75;
+  canFD.setRegions(64);
+  canFD.setBaudRateAdvanced(config, 1, 1);
+  canFD.setMB(MB0, RX, STD);
+  canFD.setMB(MB1, RX, STD);
+  canFD.setMBFilter(REJECT_ALL);
+  canFD.setMBFilterRange(MB0, 0x10, 0x10);
+  canFD.enhanceFilter(MB0);
+  canFD.setMBFilterRange(MB1, NODE_CONFIG_BASE + CANID, NODE_CONFIG_BASE + CANID);
+  canFD.enhanceFilter(MB1);
+}
+
+void ServiceCan()
+{
+  canFD.events();
+  if (millis() - lastHelloMs >= NODE_HELLO_INTERVAL_MS)
+  {
+    SendHello();
+  }
+  // the hub sends a settings text as several frames back to back: take all that are waiting
+  CANFD_message_t msg;
+  while (canFD.readMB(msg))
+  {
+    if (msg.id == NODE_CONFIG_BASE + CANID)
+    {
+      HandleSettingsMessage(msg);
+    }
+    else if (msg.id == 0x10 && msg.buf[0] == 1)
+    {
+      // hub heartbeat: its millis(), for the fix timestamps
+      uint32_t localTime = millis();
+      timeStampData.byteBuffer[0] = msg.buf[1];
+      timeStampData.byteBuffer[1] = msg.buf[2];
+      timeStampData.byteBuffer[2] = msg.buf[3];
+      timeStampData.byteBuffer[3] = msg.buf[4];
+      deltaTime = timeStampData.timestamp - localTime;
+    }
+  }
+}
+
+// the extended GPS record (38 bytes) on 0x50 - the hub logs it as record 0x51
+void SendFix()
+{
+  CANFD_message_t msg;
+  msg.id = CANID;
+  msg.len = GPS_EX_SIZE;
+  msg.seq = 1;
+  memset(msg.buf, 0, sizeof(msg.buf));
+  memcpy(msg.buf, gpsExData.dataBuffer, GPS_EX_SIZE);
+  canFD.write(msg);
+}
+
+// hello: the CRC of the ESP32's hub settings, so the hub sends [gpsrtk] only when it differs
+void SendHello()
+{
+  lastHelloMs = millis();
+  if (settingsSentMs != 0 && millis() - settingsSentMs > SETTINGS_PENDING_MS)
+  {
+    settingsSentMs = 0;        // the ESP32 never showed them: let the hub send them again
+  }
+  bool alive = espSettingsKnown && millis() - lastEspFrame < ESP_ALIVE_MS;
+  Node_Hello_Structure hello = {};
+  hello.msgType = NODE_MSG_HELLO;
+  hello.firmwareVersion = FIRMWARE_VERSION;
+  hello.configCrc = espSettingsCrc;
+  if (!alive || settingsSentMs != 0)
+  {
+    hello.configSource = NODE_CONFIG_NO_BRIDGE;
+  }
+  else
+  {
+    hello.configSource = espHubSettings ? NODE_CONFIG_FROM_STORED : NODE_CONFIG_FROM_DEFAULTS;
+  }
+  CANFD_message_t msg;
+  msg.id = NODE_HELLO_BASE + CANID;
+  msg.len = NODE_HELLO_SIZE;
+  msg.seq = 1;
+  memset(msg.buf, 0, sizeof(msg.buf));
+  memcpy(msg.buf, &hello, sizeof(hello));
+  canFD.write(msg);
+}
+
+// settings from the hub: pieces in order from offset 0, then the end frame with length and CRC
+void HandleSettingsMessage(const CANFD_message_t &msg)
+{
+  if (msg.buf[0] == NODE_MSG_CONFIG_PART)
+  {
+    uint8_t count = msg.buf[1];
+    uint16_t offset = (uint16_t)(msg.buf[2] | (msg.buf[3] << 8));
+    if (offset == 0)
+    {
+      hubSettingsLen = 0;      // a new set starts
+      hubSettingsBad = false;
+    }
+    if (count == 0 || count > RTK_CONFIG_PART_DATA || msg.len < RTK_CONFIG_PART_HEADER + count ||
+        offset != hubSettingsLen || hubSettingsLen + count > sizeof(hubSettings))
+    {
+      hubSettingsBad = true;
+      return;
+    }
+    memcpy(hubSettings + hubSettingsLen, msg.buf + RTK_CONFIG_PART_HEADER, count);
+    hubSettingsLen += count;
+    return;
+  }
+  if (msg.buf[0] != NODE_MSG_CONFIG_END || msg.len < 6)
+  {
+    return;
+  }
+  uint16_t length = (uint16_t)(msg.buf[2] | (msg.buf[3] << 8));
+  uint16_t crc = (uint16_t)(msg.buf[4] | (msg.buf[5] << 8));
+  bool good = !hubSettingsBad && length == hubSettingsLen &&
+              NodeConfigCrc((const uint8_t *)hubSettings, length) == crc;
+  hubSettingsLen = 0;
+  hubSettingsBad = false;
+  if (!good)
+  {
+    Serial.println("Settings from the hub: pieces missing or CRC failed - ignored, the hub sends them again");
+    return;
+  }
+  if (millis() - lastEspFrame >= ESP_ALIVE_MS || !espSeen)
+  {
+    Serial.println("Settings from the hub, but no ESP32 NTRIP bridge answering - dropped");
+    return;
+  }
+  PassSettingsToEsp(length, crc);
+}
+
+// to the ESP32 in link-sized pieces; it checks the CRC, saves them and restarts
+void PassSettingsToEsp(uint16_t length, uint16_t crc)
+{
+  uint8_t part[2 + RTK_LINK_SETTINGS_DATA];
+  uint16_t offset = 0;
+  do
+  {
+    uint16_t count = min((uint16_t)(length - offset), (uint16_t)RTK_LINK_SETTINGS_DATA);
+    part[0] = (uint8_t)(offset & 0xFF);
+    part[1] = (uint8_t)(offset >> 8);
+    memcpy(part + 2, hubSettings + offset, count);
+    RtkLinkSend(ESP_SERIAL, RTK_LINK_SETTINGS_PART, part, (uint8_t)(2 + count));
+    offset += count;
+  } while (offset < length);
+  RtkLinkSettingsEnd end = { length, crc };
+  RtkLinkSend(ESP_SERIAL, RTK_LINK_SETTINGS_END, &end, sizeof(end));
+  settingsSentMs = millis();
+  settingsSentCrc = crc;
+  Serial.printf("Settings from the hub (%u bytes, CRC %04X) passed to the ESP32\n", length, crc);
 }
 #ifdef SAT_DIAGNOSTICS
 //

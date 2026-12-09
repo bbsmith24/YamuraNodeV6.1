@@ -3,10 +3,14 @@
 PlatformIO project for an RTK GPS node: a Teensy 4.0 with a SparkFun
 GPS-RTK-SMA Breakout (u-blox ZED-F9P).
 
-Stage 1 is the GPS-RTK module only — **no CAN yet**. Each fix is packed into
-the same 38-byte extended GPS record that YamuraNode_GPS sends on CAN id 0x50
-(record 0x51 in the hub log) and printed to USB serial. Adding CAN later means
-sending `gpsExData.dataBuffer` on 0x50, as YamuraNode_GPS does.
+Each fix is packed into the same 38-byte extended GPS record that YamuraNode_GPS
+sends, sent on CAN id 0x50 (record 0x51 in the hub log) and printed to USB
+serial. Use this node or YamuraNode_GPS on a bus, not both: they share the id.
+
+CAN FD on CAN3, as on the other nodes: Teensy **30 (CRX3)** and **31 (CTX3)** to
+a CAN FD transceiver. Besides the fixes, the node takes the hub's heartbeat
+(0x10), says hello on 0x750 every 5 s, and takes the ESP32's settings from the
+hub on 0x650 (see *Settings from the hub* below).
 
 Build and upload:
 
@@ -148,10 +152,11 @@ no radio, no 455-byte limit, no base box in the paddock. The F9P sends its own
 GGA back on TX2 once a second and the ESP32 passes it to the caster every 10 s,
 so `NEAREST_RTCM3-GG` follows the car to whichever track it's at.
 
-Phases: 1, the ESP32 alone with the F9P (done); **2, a link to the Teensy
-(done):** the ESP32's status and event lines reach the Teensy's USB serial;
-3, a CAN status message
-for the hub and viewer (when the node gets CAN).
+Phases: 1, the ESP32 alone with the F9P (done); 2, a link to the Teensy
+(done): the ESP32's status and event lines reach the Teensy's USB serial;
+**3, settings from the hub (written, untested):** WiFi and correction service
+from `[gpsrtk]` in the hub's config.ini, over CAN and the link; 4, a CAN status
+message for the hub and viewer.
 
 Wiring (all 3.3 V logic). Take the LoRa radio's TX off RX2 first: two outputs
 on one input garble both. The whole bench setup (Teensy, F9P breakout and ESP32)
@@ -164,14 +169,14 @@ is drawn in [docs/wiring.svg](docs/wiring.svg):
 | GPIO17 (TX2) | F9P breakout RX2 | RTCM3 in, 57,600 baud |
 | GPIO16 (RX2) | F9P breakout TX2 | GGA out, 1 Hz |
 | GPIO26 (TX1) | **1 kΩ** → Teensy 7 (RX2) | link to the Teensy, 115,200 baud |
+| GPIO25 (RX1) | **1 kΩ** ← Teensy 8 (TX2) | link from the Teensy (settings from the hub) |
 | GND | breakout GND and Teensy GND | |
 
-Only two wires go between the ESP32 and the Teensy, data and ground, and the
-data wire has a 1 kΩ resistor in series at the Teensy end. A Teensy 4.0's pins
-mustn't be driven while it's unpowered, and the ESP32's idle-high TX would do
-exactly that if the ESP32 powers up first (two USB cables on the bench); the
-resistor keeps that current under about 1 mA. GPIO25 / Teensy 8 stay unwired
-until something goes from the Teensy to the ESP32. There is no reset line: the
+Three wires go between the ESP32 and the Teensy: one data wire each way and
+ground. Each data wire has a 1 kΩ resistor in series at its receiving end.
+Neither board's pins may be driven while it's unpowered, and the other
+board's idle-high TX would do exactly that if it powered up first (two USB
+cables on the bench); the resistor keeps that current under about 1 mA. There is no reset line: the
 ESP32 restarts itself if its loop stalls for 30 s (a task watchdog) and says so
 in its first event line. In the car both boards come up together from the
 node's one supply.
@@ -191,36 +196,50 @@ The caster's name, address, port and mount point are there too (MDOT is
 filled in). They aren't secret, but keeping each service's address with its
 account makes it simple to add other states' DOT networks for races elsewhere.
 `secrets.h` is git-ignored, so the passwords stay on that computer; building
-without it gives a warning and an empty login. Keep them out of the hub's
-`config.ini`, whose lines are copied into every log file. SSIDs are exact: an
-iPhone's default name has a curly apostrophe (`’`), so paste it from the phone
-or use `wifi scan` / `wifi add #n` on the console instead.
+without it gives a warning and an empty login. SSIDs are exact: an iPhone's
+default name has a curly apostrophe (`’`), so paste it from the phone or rename
+the phone. Optional `SECRET_POSITION_LAT` / `_LON` / `_HEIGHT` give a position to
+send while the F9P has no fix (the bench indoors); the F9P's own wins once it has one.
 
-Build and upload from `esp32/` (`pio run -t upload`). The ESP32's USB port, at
-115200 (`pio device monitor`, or VS Code's Serial Monitor - any line ending),
-also takes commands; type `help`. Console settings are kept in the ESP32's flash
-(NVS) and used on top of `secrets.h`: console networks are added to its
-networks, and a console login, caster or mount replaces its own (`login clear`
-and `caster clear` go back).
-Passwords are never printed back.
+**Settings from the hub: `[gpsrtk]` in its config.ini.** The only other source
+of settings: the ESP32 has no console (there's no way to set anything on it
+in the car either). The hub sends the section over CAN, the Teensy passes it
+on, and the ESP32 keeps it in its flash (NVS) and restarts with it:
 
+```ini
+[gpsrtk]
+wifi1_ssid=Pit Phone          ; up to wifi3_ssid / wifi3_password
+wifi1_password=...
+caster_name=MDOT CORS
+caster_host=148.149.0.87
+caster_port=10001
+caster_mount=NEAREST_RTCM3-GG
+ntrip_user=...
+ntrip_password=...
+position=42.40, -83.37, 200   ; optional fallback position
 ```
-wifi scan                      list networks in range, numbered
-wifi add #3 <password>         save network 3 from the scan (no need to type an
-                               iPhone's curly apostrophe)
-login <user> <password>        MDOT login
-show                           settings and state
-restart                        WiFi changes take effect
-```
 
-Also `wifi add "<ssid>" <password>`, `wifi remove "<ssid>"`, `wifi clear` (up to
-three console networks; `secrets.h` ones aren't touched), `login clear`, `caster <host> [port]`, `mount <name>`
-and `caster clear` (the `secrets.h` caster is the default),
-`position <lat> <lon> [height]` / `position clear` (a GGA to send while the F9P
-has no fix, for the bench indoors; the F9P's own position wins once it has one),
-and `status on | off`.
+(No inline `;` comments on real lines - the value is taken whole, because a
+password may contain a `;`. The comments above are only for this page.)
 
-Once a second it prints a status line on its own USB:
+- Its networks are **added** to `secrets.h`'s (the hub's entry wins for the
+  same SSID); its caster, mount, login and position each **replace**
+  `secrets.h`'s. A blank or missing key leaves `secrets.h`'s in use.
+- An empty `[gpsrtk]` section clears the hub settings on the ESP32; no section
+  at all leaves the ESP32 alone.
+- The node's hello carries the CRC of the settings the ESP32 is running; the
+  hub sends `[gpsrtk]` only when its CRC differs, never while logging, and not
+  when no ESP32 is answering. It is never written to a log file, and no board
+  prints the values (only lengths and CRCs).
+- The ESP32 checks the text (known keys, port 1-65535, position range,
+  passwords with their user/SSID) and refuses it with an `ESP32: Settings from
+  the hub refused: ...` line on the Teensy's USB if anything is wrong.
+- Builds before this one kept USB console settings in the ESP32's flash; the
+  first boot of this build erases them.
+
+Build and upload from `esp32/` (`pio run -t upload`). At start-up the ESP32
+prints where each setting comes from (hub or secrets.h - never a password) on
+its own USB (115200), and once a second a status line:
 
 ```
 Status	wifi	iPhone -58 dBm	ntrip	streaming	RTCM	392 B/s	frames	6	age	0.2 s	GGA	F9P	F9P in	72 B/s	bad frames	0
@@ -228,7 +247,8 @@ Status	wifi	iPhone -58 dBm	ntrip	streaming	RTCM	392 B/s	frames	6	age	0.2 s	GGA	F
 
 - `ntrip`: `no wifi`, `no login`, `waiting for position` (no F9P fix and no saved
   position: a NEAREST mount needs one), `logging in`, `streaming`, `retrying`, or
-  `refused` (bad login, or an unknown mount - `show` gives the caster's answer).
+  `refused` (bad login, or an unknown mount - the `ESP32: NTRIP refused: ...` event
+  line gives the caster's answer).
 - `RTCM` / `frames`: bytes and complete RTCM3 frames per second from the caster;
   `bad frames` counts CRC failures since start (should stay 0 over TCP).
 - `age`: time since the last byte from the caster.
@@ -244,8 +264,13 @@ caster connected, refused, retrying), and its status is added to the Teensy's
 status line once the bridge has been heard from:
 
 ```
-Status	rate	10 Hz	fix	3	RTK	float	SIV	23	hAcc	412 mm	USB RTCM	0 B/s	NTRIP	streaming	caster	392 B/s	corr age	0.2 s	WiFi	-58 dBm	GGA	F9P
+Status	rate	10 Hz	fix	3	RTK	float	SIV	23	hAcc	412 mm	USB RTCM	0 B/s	NTRIP	streaming	caster	392 B/s	corr age	0.2 s	WiFi	-58 dBm	GGA	F9P	settings	hub
 ```
+
+`settings` is `hub` when the ESP32 runs `[gpsrtk]` from the hub, `secrets.h`
+otherwise. Settings arriving from the hub print `Settings from the hub (N bytes,
+CRC xxxx) passed to the ESP32`, then the ESP32's `Settings from the hub saved
+... restarting` and its start-up line.
 
 `NTRIP bridge silent` means no frame from the ESP32 for 3 s; the Teensy also
 prints `ESP32 NTRIP bridge silent` once, and `... back` when frames return.

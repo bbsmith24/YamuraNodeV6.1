@@ -149,6 +149,27 @@ static_assert(sizeof(AD_Config_Settings) == 10, "rate (2) + 8 port modes");
 static_assert(offsetof(AD_Config_Message, settings) == 2, "hub writes settings at byte 2");
 static_assert(offsetof(AD_Config_Message, crc) == 12, "hub writes the CRC at byte 12");
 static_assert(sizeof(AD_Config_Message) == AD_CONFIG_MSG_SIZE, "config message is 16 bytes");
+//
+// GPS-RTK node (0x50) configuration - settings text for its ESP32 NTRIP bridge (WiFi networks,
+// correction service and login), "key=value" lines ending in '\n', from the [gpsrtk] section
+// of the hub's config.ini. Too long for one frame, so the hub sends it in pieces on
+// NODE_CONFIG_BASE + 0x50, every piece a 64-byte CAN FD frame:
+//   part: [0] NODE_MSG_CONFIG_PART, [1] text bytes in this piece (1-60), [2-3] offset (LE),
+//         [4...] text
+//   end:  [0] NODE_MSG_CONFIG_END, [1] 0, [2-3] total length (LE), [4-5] NodeConfigCrc of the
+//         whole text (LE)
+// The node's hello carries the CRC of the text the ESP32 is using (configSource
+// NODE_CONFIG_FROM_STORED), NODE_CONFIG_FROM_DEFAULTS when it has none (secrets.h only), or
+// NODE_CONFIG_NO_BRIDGE when no ESP32 is answering - the hub then sends nothing.
+// Never written to the log file: it holds passwords.
+//
+#define NODE_MSG_CONFIG_PART      3
+#define NODE_MSG_CONFIG_END       4
+#define NODE_CONFIG_NO_BRIDGE     2   // hello: GPS-RTK node with no ESP32 answering
+#define RTK_CONFIG_TEXT_MAX       512 // settings text, bytes
+#define RTK_CONFIG_PART_HEADER    4
+#define RTK_CONFIG_PART_DATA      60  // text bytes per 64-byte frame
+#define RTK_CONFIG_FRAME_SIZE     64
 
 //
 // 0x30 A2D structures

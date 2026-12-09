@@ -11,24 +11,24 @@
 // second, and the caster gets it every 10 s, so a NEAREST mount point follows the car to
 // whichever track it's at.
 //
-// Phase 2: a link to the Teensy (common/RTK_Link.h) - a status frame once a second and the
-// event lines (connects, refusals, retries) for the Teensy's USB serial and status line.
+// A two-way link to the Teensy (common/RTK_Link.h): a status frame once a second and the event
+// lines (connects, refusals, retries) go to the Teensy; settings from the hub come back.
 // The ESP32 looks after itself: a 30 s watchdog restarts it if loop() ever hangs, so the
-// Teensy needs no reset line - and no wire from the ESP32's 3.3 V side can drive a Teensy
-// that's still unpowered.
+// Teensy needs no reset line.
 //
 // Wiring, all 3.3 V logic:
 //   GPIO17 (TX2) -> F9P breakout RX2   RTCM3 in (take the LoRa radio's TX off RX2 first)
 //   GPIO16 (RX2) <- F9P breakout TX2   NMEA GGA out (the Teensy firmware turns it on)
-//   GPIO26 (TX1) -> 1k -> Teensy 7     link to the Teensy; the series 1k (at the Teensy end)
-//                                      keeps an unpowered Teensy's pin under ~1 mA
-//   GPIO25 (RX1)                       unwired - nothing comes from the Teensy yet
+//   GPIO26 (TX1) -> 1k -> Teensy 7     link to the Teensy (1k at the Teensy end)
+//   GPIO25 (RX1) <- 1k <- Teensy 8     link from the Teensy (1k at this end)
 //   GND          -- GND (breakout and Teensy)
 //
-// WiFi networks and the caster login: include/secrets.h (git-ignored; copy secrets.example.h),
-// plus anything saved with the USB console (115200, type "help"), kept in the ESP32's NVS.
-// Passwords are never printed back, and never go in the hub's config.ini: its lines are copied
-// into every log file.
+// Settings come from two places only - nothing is set on the ESP32 itself:
+//   include/secrets.h (git-ignored; copy secrets.example.h) - built in
+//   [gpsrtk] in the hub's config.ini - sent over CAN to the Teensy, passed on over the link,
+//     kept in the ESP32's NVS. Its networks are added to secrets.h's; its caster, mount, login
+//     and position each replace secrets.h's. The ESP32 restarts to use new settings.
+// Passwords are never printed. The USB serial port only prints (status and events).
 //
 #include <Arduino.h>
 #include <WiFi.h>
@@ -45,20 +45,19 @@
 #include "secrets.example.h"
 #endif
 
-#define FIRMWARE_VERSION   2
+#define FIRMWARE_VERSION   3
 #define F9P_RX_PIN         16        // ESP32 RX  <- F9P TX2 (GGA)
 #define F9P_TX_PIN         17        // ESP32 TX  -> F9P RX2 (RTCM3)
 #define F9P_BAUD           57600     // the F9P's UART2 baud (RTCM_UART2_BAUD in the Teensy firmware)
 #define TEENSY_SERIAL      Serial1
-#define TEENSY_RX_PIN      25        // ESP32 RX  <- Teensy 8 (TX2) - unwired for now
-#define WATCHDOG_S         30        // loop() silent this long: restart. Its longest blocking
-                                     // calls (WiFi scan + connect, caster connect, "wifi scan"
-                                     // waiting on a scan) stay well under this
+#define TEENSY_RX_PIN      25        // ESP32 RX  <- Teensy 8 (TX2)
 #define TEENSY_TX_PIN      26        // ESP32 TX  -> Teensy 7 (RX2)
+#define WATCHDOG_S         30        // loop() silent this long: restart. Its longest blocking
+                                     // calls (WiFi scan + connect, caster connect) stay well
+                                     // under this
 #define LED_PIN            2         // DevKit blue LED: on streaming, slow blink WiFi up, fast blink no WiFi
 
-#define MAX_WIFI           3         // saved networks (e.g. two phones and the shop)
-#define MAX_SCAN           20
+#define MAX_WIFI           3         // networks from each source (e.g. two phones and the shop)
 #define WIFI_RETRY_MS      5000      // between connect attempts while WiFi is down
 #define WIFI_RESTART_MS    30000     // WiFi down this long: restart the WiFi stack
 #define GGA_INTERVAL_MS    10000     // GGA to the caster
@@ -86,52 +85,90 @@
 #endif
 
 //
-// settings (NVS namespace "ntrip")
+// settings from the hub: the text as it arrived ("key=value" lines), kept in NVS namespace
+// "hub", and what was read from it. "" / 0 = not set: secrets.h's is used.
 //
-struct Settings
+struct HubSettings
 {
   String ssid[MAX_WIFI];
   String pass[MAX_WIFI];
-  String host;           // console caster - replaces the secrets.h one when set ("" / 0 = secrets.h)
-  uint16_t port;
-  String mount;          // console mount - replaces the secrets.h one when set
-  String user;           // console login - replaces the secrets.h one when set
+  String casterName;
+  String host;
+  uint16_t port = 0;
+  String mount;
+  String user;
   String password;
-  bool hasPosition;     // fallback position for GGA while the F9P has no fix (bench indoors)
-  double lat;
-  double lon;
-  float height;
-} settings;
+  bool hasPosition = false;
+  double lat = 0;
+  double lon = 0;
+  float height = 0;
+};
+HubSettings hub;
+String hubText;                  // "" = none
+uint16_t hubCrc = 0xFFFF;        // RtkSettingsCrc(hubText) - reported to the Teensy, and by it to the hub
 Preferences prefs;
 
 void LoadSettings();
-void SaveSettings();
+bool ParseSettings(const char *text, size_t length, HubSettings &out, String &error);
 
 // networks and login built in from secrets.h ("" = not set)
 const char *const secretSsid[MAX_WIFI] = { SECRET_WIFI_SSID_1, SECRET_WIFI_SSID_2, SECRET_WIFI_SSID_3 };
 const char *const secretPass[MAX_WIFI] = { SECRET_WIFI_PASSWORD_1, SECRET_WIFI_PASSWORD_2, SECRET_WIFI_PASSWORD_3 };
 
-// the login in use: the console's if one was saved, else secrets.h's
+// the login in use: the hub's if it sent one, else secrets.h's
 String LoginUser()
 {
-  return settings.user.length() ? settings.user : String(SECRET_NTRIP_USER);
+  return hub.user.length() ? hub.user : String(SECRET_NTRIP_USER);
 }
 String LoginPassword()
 {
-  return settings.user.length() ? settings.password : String(SECRET_NTRIP_PASSWORD);
+  return hub.user.length() ? hub.password : String(SECRET_NTRIP_PASSWORD);
 }
-// the caster in use, the same way: the console's if set, else secrets.h's
+// the caster in use, the same way
+String CasterName()
+{
+  return hub.host.length() ? (hub.casterName.length() ? hub.casterName : hub.host) : String(SECRET_NTRIP_NAME);
+}
 String CasterHost()
 {
-  return settings.host.length() ? settings.host : String(SECRET_NTRIP_HOST);
+  return hub.host.length() ? hub.host : String(SECRET_NTRIP_HOST);
 }
 uint16_t CasterPort()
 {
-  return settings.host.length() ? settings.port : (uint16_t)SECRET_NTRIP_PORT;
+  return hub.host.length() && hub.port ? hub.port : (uint16_t)SECRET_NTRIP_PORT;
 }
 String CasterMount()
 {
-  return settings.mount.length() ? settings.mount : String(SECRET_NTRIP_MOUNT);
+  return hub.mount.length() ? hub.mount : String(SECRET_NTRIP_MOUNT);
+}
+// fallback position for GGA while the F9P has no fix: the hub's, else secrets.h's, else none
+bool FallbackPosition(double &lat, double &lon, float &height)
+{
+  if (hub.hasPosition)
+  {
+    lat = hub.lat;
+    lon = hub.lon;
+    height = hub.height;
+    return true;
+  }
+#if defined(SECRET_POSITION_LAT) && defined(SECRET_POSITION_LON)
+  lat = SECRET_POSITION_LAT;
+  lon = SECRET_POSITION_LON;
+#ifdef SECRET_POSITION_HEIGHT
+  height = SECRET_POSITION_HEIGHT;
+#else
+  height = 0;
+#endif
+  return true;
+#else
+  return false;
+#endif
+}
+bool HasFallbackPosition()
+{
+  double lat, lon;
+  float height;
+  return FallbackPosition(lat, lon, height);
 }
 
 //
@@ -139,12 +176,10 @@ String CasterMount()
 //
 WiFiMulti wifiMulti;
 WiFiClient client;
-int savedNetworks = 0;           // networks given to wifiMulti at start-up (secrets.h + console)
+int savedNetworks = 0;           // networks given to wifiMulti at start-up (secrets.h + hub)
 bool wifiWasUp = false;
 uint32_t wifiDownSince = 0;
 uint32_t lastWifiTry = 0;
-String scanNames[MAX_SCAN];
-int scanCount = 0;
 
 enum NtripState { NTRIP_NO_WIFI, NTRIP_NO_LOGIN, NTRIP_WAIT_GGA, NTRIP_HEADER, NTRIP_STREAMING, NTRIP_RETRY, NTRIP_REFUSED };
 NtripState ntripState = NTRIP_NO_WIFI;
@@ -172,19 +207,17 @@ uint16_t framesThisSecond = 0;
 uint32_t badFrames = 0;
 uint32_t totalBytes = 0;
 uint32_t f9pBytesThisSecond = 0; // anything from the F9P's TX2: 0 means wiring or no GGA output
-bool statusLines = true;
 
 // RTCM3 frame scanner - only for the status line (the bytes go to the F9P as they arrive)
 uint8_t frame[3 + 1023 + 3];
 size_t frameLen = 0;
 size_t frameNeed = 0;
 
-// console
-char consoleLine[200];
-size_t consoleLen = 0;
-
 // link to the Teensy
-RtkLinkParser linkParser;        // nothing comes from the Teensy yet - read and dropped
+RtkLinkParser linkParser;
+char settingsRx[RTK_LINK_SETTINGS_MAX];  // hub settings arriving in pieces
+size_t settingsRxLen = 0;
+bool settingsRxBad = false;      // a piece out of order or too long: wait for the next set
 
 //
 // an event line (connects, refusals, retries): printed here and sent to the Teensy, which
@@ -219,8 +252,9 @@ void Retry(const char *why, uint32_t delayMs = 0);
 void ReadF9P();
 String GgaToSend();
 void ScanRtcm(const uint8_t *data, size_t len);
-void ReadConsole();
-void RunCommand(char *line);
+void ServiceTeensyLink();
+void HandleTeensyFrame();
+void PrintSettings();
 void PrintStatus();
 void UpdateLed();
 const char *StateText();
@@ -233,14 +267,19 @@ void setup()
   pinMode(LED_PIN, OUTPUT);
   Serial.begin(115200);
   delay(500);
-  Serial.printf("\nYamuraLog GPS-RTK NTRIP bridge (ESP32) v%d - type \"help\"\n", FIRMWARE_VERSION);
+  Serial.printf("\nYamuraLog GPS-RTK NTRIP bridge (ESP32) v%d\n", FIRMWARE_VERSION);
 
   Serial2.setRxBufferSize(1024);
   Serial2.setTxBufferSize(2048);
   Serial2.begin(F9P_BAUD, SERIAL_8N1, F9P_RX_PIN, F9P_TX_PIN);
+  TEENSY_SERIAL.setRxBufferSize(1024);   // a whole settings text arrives in one go
   TEENSY_SERIAL.begin(RTK_LINK_BAUD, SERIAL_8N1, TEENSY_RX_PIN, TEENSY_TX_PIN);
-  gpio_pullup_en((gpio_num_t)TEENSY_RX_PIN);   // unwired for now: idle high, not floating noise
-  RtkLinkHello hello = { FIRMWARE_VERSION };
+  gpio_pullup_en((gpio_num_t)TEENSY_RX_PIN);   // idle high, not noise, if the wire is off
+  LoadSettings();
+  RtkLinkHello hello = {};
+  hello.firmwareVersion = FIRMWARE_VERSION;
+  hello.hubSettings = hubText.length() ? 1 : 0;
+  hello.settingsCrc = hubCrc;
   RtkLinkSend(TEENSY_SERIAL, RTK_LINK_HELLO, &hello, sizeof(hello));
   if (esp_reset_reason() == ESP_RST_TASK_WDT || esp_reset_reason() == ESP_RST_INT_WDT)
   {
@@ -251,40 +290,40 @@ void setup()
   esp_task_wdt_init(WATCHDOG_S, true);
   esp_task_wdt_add(NULL);
 
-  LoadSettings();
   WiFi.persistent(false);        // our own NVS keeps the networks, not the WiFi driver's
   WiFi.mode(WIFI_STA);
   WiFi.setHostname("yamura-gpsrtk");
   WiFi.setSleep(false);          // modem sleep adds 100+ ms latency to the stream
-  // secrets.h networks, then the console's (a console entry for the same SSID wins)
+  // the hub's networks, then secrets.h's (the hub's entry for the same SSID wins)
   for (int i = 0; i < MAX_WIFI; i++)
   {
-    bool inConsole = false;
+    if (hub.ssid[i].length())
+    {
+      wifiMulti.addAP(hub.ssid[i].c_str(), hub.pass[i].c_str());
+      savedNetworks++;
+    }
+  }
+  for (int i = 0; i < MAX_WIFI; i++)
+  {
+    bool fromHub = false;
     for (int j = 0; j < MAX_WIFI; j++)
     {
-      inConsole |= settings.ssid[j] == secretSsid[i];
+      fromHub |= hub.ssid[j] == secretSsid[i];
     }
-    if (strlen(secretSsid[i]) && !inConsole)
+    if (strlen(secretSsid[i]) && !fromHub)
     {
       wifiMulti.addAP(secretSsid[i], secretPass[i]);
       savedNetworks++;
     }
   }
-  for (int i = 0; i < MAX_WIFI; i++)
-  {
-    if (settings.ssid[i].length())
-    {
-      wifiMulti.addAP(settings.ssid[i].c_str(), settings.pass[i].c_str());
-      savedNetworks++;
-    }
-  }
+  PrintSettings();
   if (savedNetworks == 0)
   {
-    Log("No WiFi network: set one in secrets.h, or \"wifi scan\" then \"wifi add #n <password>\" on the ESP32's USB");
+    Log("No WiFi network: set one in secrets.h, or in [gpsrtk] in the hub's config.ini");
   }
   if (LoginUser().length() == 0)
   {
-    Log("No caster login: set it in secrets.h, or \"login <user> <password>\" on the ESP32's USB");
+    Log("No caster login: set it in secrets.h, or in [gpsrtk] in the hub's config.ini");
   }
   lastStatus = millis();
 }
@@ -292,24 +331,16 @@ void setup()
 void loop()
 {
   esp_task_wdt_reset();
-  ReadConsole();
+  ServiceTeensyLink();
   ReadF9P();
   ServiceWifi();
   ServiceNtrip();
   UpdateLed();
-  // nothing comes from the Teensy yet: keep its receive buffer drained
-  while (TEENSY_SERIAL.available())
-  {
-    linkParser.Feed((uint8_t)TEENSY_SERIAL.read());
-  }
   if (millis() - lastStatus >= 1000)
   {
     lastStatus += 1000;
     SendLinkStatus();
-    if (statusLines)
-    {
-      PrintStatus();
-    }
+    PrintStatus();
     rtcmBytesThisSecond = 0;
     framesThisSecond = 0;
     f9pBytesThisSecond = 0;
@@ -319,8 +350,7 @@ void loop()
 //
 // WiFi: WiFiMulti picks the strongest saved network in range. Its run() blocks while it
 // scans and connects, so it's only called every WIFI_RETRY_MS while WiFi is down - and not
-// at all with no network saved: its scans would only collide with "wifi scan" (when its
-// blocking scan fails it leaves an async one running, and ours then fails).
+// at all with no network saved.
 //
 void ServiceWifi()
 {
@@ -634,27 +664,29 @@ void ReadF9P()
   }
 }
 
-// the F9P's position if it's current, else the saved fallback position, else nothing
+// the F9P's position if it's current, else the fallback position, else nothing
 String GgaToSend()
 {
   if (latestGga.length() && millis() - latestGgaMs < GGA_FRESH_MS)
   {
     return latestGga;
   }
-  if (!settings.hasPosition)
+  double lat, lon;
+  float height;
+  if (!FallbackPosition(lat, lon, height))
   {
     return "";
   }
   // casters only use it to pick a station: fix quality 1, 12 satellites, HDOP 1.0, and the
   // ellipsoidal height all in the MSL field with geoid separation 0
-  double latA = fabs(settings.lat);
-  double lonA = fabs(settings.lon);
+  double latA = fabs(lat);
+  double lonA = fabs(lon);
   char body[100];
   snprintf(body, sizeof(body), "GPGGA,%s,%02d%08.5f,%c,%03d%08.5f,%c,1,12,1.0,%.1f,M,0.0,M,,",
            latestGgaTime.c_str(),
-           (int)latA, (latA - (int)latA) * 60.0, settings.lat >= 0 ? 'N' : 'S',
-           (int)lonA, (lonA - (int)lonA) * 60.0, settings.lon >= 0 ? 'E' : 'W',
-           settings.height);
+           (int)latA, (latA - (int)latA) * 60.0, lat >= 0 ? 'N' : 'S',
+           (int)lonA, (lonA - (int)lonA) * 60.0, lon >= 0 ? 'E' : 'W',
+           height);
   uint8_t sum = 0;
   for (char *p = body; *p; p++)
   {
@@ -722,6 +754,93 @@ void ScanRtcm(const uint8_t *data, size_t len)
 }
 
 //
+// frames from the Teensy: settings from the hub, in pieces, then an end frame with the CRC
+//
+void ServiceTeensyLink()
+{
+  while (TEENSY_SERIAL.available())
+  {
+    if (linkParser.Feed((uint8_t)TEENSY_SERIAL.read()))
+    {
+      HandleTeensyFrame();
+    }
+  }
+}
+
+void HandleTeensyFrame()
+{
+  const uint8_t *payload = linkParser.payload;
+  uint8_t len = linkParser.len;
+  if (linkParser.type == RTK_LINK_SETTINGS_PART)
+  {
+    if (len < 2)
+    {
+      return;
+    }
+    uint16_t offset = (uint16_t)(payload[0] | (payload[1] << 8));
+    size_t count = len - 2;
+    if (offset == 0)
+    {
+      settingsRxLen = 0;         // a new set starts
+      settingsRxBad = false;
+    }
+    if (offset != settingsRxLen || settingsRxLen + count > sizeof(settingsRx))
+    {
+      settingsRxBad = true;
+      return;
+    }
+    memcpy(settingsRx + settingsRxLen, payload + 2, count);
+    settingsRxLen += count;
+    return;
+  }
+  if (linkParser.type != RTK_LINK_SETTINGS_END || len < sizeof(RtkLinkSettingsEnd))
+  {
+    return;
+  }
+  RtkLinkSettingsEnd end;
+  memcpy(&end, payload, sizeof(end));
+  if (settingsRxBad || end.length != settingsRxLen)
+  {
+    Log("Settings from the hub: pieces missing (%u of %u bytes) - ignored, the hub sends them again",
+        (unsigned)settingsRxLen, end.length);
+    settingsRxLen = 0;
+    return;
+  }
+  settingsRxLen = 0;
+  if (RtkSettingsCrc(settingsRx, end.length) != end.crc)
+  {
+    Log("Settings from the hub: CRC check failed - ignored, the hub sends them again");
+    return;
+  }
+  if (end.crc == hubCrc)
+  {
+    Log("Settings from the hub: already in use");
+    return;
+  }
+  HubSettings check;
+  String error;
+  if (!ParseSettings(settingsRx, end.length, check, error))
+  {
+    Log("Settings from the hub refused: %s - fix [gpsrtk] in config.ini", error.c_str());
+    return;
+  }
+  String text;
+  text.reserve(end.length);
+  for (size_t i = 0; i < end.length; i++)
+  {
+    text += settingsRx[i];
+  }
+  prefs.begin("hub", false);
+  prefs.putString("text", text);
+  prefs.end();
+  Log("Settings from the hub saved (%u bytes, CRC %04X) - restarting to use them", end.length, end.crc);
+  Serial.flush();
+  TEENSY_SERIAL.flush();
+  delay(100);
+  ESP.restart();
+}
+
+//
 // status frame to the Teensy, once a second
 //
 void SendLinkStatus()
@@ -746,14 +865,16 @@ void SendLinkStatus()
   }
   else
   {
-    s.ggaSource = settings.hasPosition ? RTK_GGA_SAVED : RTK_GGA_NONE;
+    s.ggaSource = HasFallbackPosition() ? RTK_GGA_SAVED : RTK_GGA_NONE;
   }
   s.rtcmBytesPerSec = (uint16_t)min(rtcmBytesThisSecond, (uint32_t)0xFFFF);
   uint32_t age = millis() - lastData;
   s.correctionAgeMs = (ntripState == NTRIP_STREAMING && age < RTK_AGE_NONE) ? (uint16_t)age : RTK_AGE_NONE;
   s.framesPerSec = (uint8_t)min(framesThisSecond, (uint16_t)255);
+  s.hubSettings = hubText.length() ? 1 : 0;
   s.f9pBytesPerSec = (uint16_t)min(f9pBytesThisSecond, (uint32_t)0xFFFF);
   s.badFrames = (uint16_t)min(badFrames, (uint32_t)0xFFFF);
+  s.settingsCrc = hubCrc;
   RtkLinkSend(TEENSY_SERIAL, RTK_LINK_STATUS, &s, sizeof(s));
 }
 
@@ -780,6 +901,7 @@ void PrintStatus()
   {
     snprintf(age, sizeof(age), "-");
   }
+  bool fallback = HasFallbackPosition();
   const char *gga;
   if (latestGga.length() && millis() - latestGgaMs < GGA_FRESH_MS)
   {
@@ -787,11 +909,11 @@ void PrintStatus()
   }
   else if (lastAnyGgaMs != 0 && millis() - lastAnyGgaMs < GGA_FRESH_MS)
   {
-    gga = settings.hasPosition ? "saved position (F9P no fix)" : "F9P no fix";
+    gga = fallback ? "saved position (F9P no fix)" : "F9P no fix";
   }
   else
   {
-    gga = settings.hasPosition ? "saved position (nothing from F9P)" : "nothing from F9P";
+    gga = fallback ? "saved position (nothing from F9P)" : "nothing from F9P";
   }
   Serial.printf("Status\twifi\t%s\tntrip\t%s\tRTCM\t%lu B/s\tframes\t%u\tage\t%s\tGGA\t%s\tF9P in\t%lu B/s\tbad frames\t%lu\n",
                 wifi, StateText(), (unsigned long)rtcmBytesThisSecond, framesThisSecond, age, gga,
@@ -832,164 +954,146 @@ void UpdateLed()
 }
 
 //
-// settings in NVS
+// settings
 //
 void LoadSettings()
 {
-  prefs.begin("ntrip", true);
-  for (int i = 0; i < MAX_WIFI; i++)
-  {
-    settings.ssid[i] = prefs.getString(("ssid" + String(i)).c_str(), "");
-    settings.pass[i] = prefs.getString(("pass" + String(i)).c_str(), "");
-  }
-  // new key names: builds before secrets.h held the caster saved the MDOT defaults under
-  // "host"/"port"/"mount" on every save, which would now hide a secrets.h change
-  settings.host = prefs.getString("casterHost", "");
-  settings.port = prefs.getUShort("casterPort", 0);
-  settings.mount = prefs.getString("casterMount", "");
-  settings.user = prefs.getString("user", "");
-  settings.password = prefs.getString("password", "");
-  settings.hasPosition = prefs.getBool("hasPos", false);
-  settings.lat = prefs.getDouble("lat", 0);
-  settings.lon = prefs.getDouble("lon", 0);
-  settings.height = prefs.getFloat("height", 0);
-  prefs.end();
-}
-
-void SaveSettings()
-{
+  // builds before v3 kept USB console settings in namespace "ntrip": there is no console now,
+  // so they must not linger unseen
   prefs.begin("ntrip", false);
-  for (int i = 0; i < MAX_WIFI; i++)
-  {
-    prefs.putString(("ssid" + String(i)).c_str(), settings.ssid[i]);
-    prefs.putString(("pass" + String(i)).c_str(), settings.pass[i]);
-  }
-  prefs.putString("casterHost", settings.host);
-  prefs.putUShort("casterPort", settings.port);
-  prefs.putString("casterMount", settings.mount);
-  prefs.putString("user", settings.user);
-  prefs.putString("password", settings.password);
-  prefs.putBool("hasPos", settings.hasPosition);
-  prefs.putDouble("lat", settings.lat);
-  prefs.putDouble("lon", settings.lon);
-  prefs.putFloat("height", settings.height);
+  prefs.clear();
   prefs.end();
-}
 
-//
-// USB serial console
-//
-// A command ends at CR or LF - or, for monitors that send a line with no line ending
-// (VS Code's Serial Monitor with "Line ending: None"), when the whole line arrived in one
-// burst and then nothing more for 300 ms. A terminal that sends each key as it's typed has
-// gaps between characters, so it still needs Enter and a pause mid-word doesn't cut it.
-#define CONSOLE_BURST_MS 50
-#define CONSOLE_IDLE_MS  300
-uint32_t consoleFirstMs = 0;
-uint32_t consoleLastMs = 0;
-
-static void RunConsoleLine()
-{
-  consoleLine[consoleLen] = 0;
-  consoleLen = 0;
-  RunCommand(consoleLine);
-}
-
-void ReadConsole()
-{
-  while (Serial.available())
+  prefs.begin("hub", true);
+  hubText = prefs.getString("text", "");
+  prefs.end();
+  hubCrc = RtkSettingsCrc(hubText.c_str(), hubText.length());
+  String error;
+  if (hubText.length() && !ParseSettings(hubText.c_str(), hubText.length(), hub, error))
   {
-    char c = Serial.read();
-    if (c == '\r' || c == '\n')
+    // only saved after a good parse, so this is a damaged NVS: run on secrets.h and report no
+    // hub settings, so the hub sends them again
+    Log("Saved hub settings unreadable (%s) - using secrets.h only", error.c_str());
+    hub = HubSettings();
+    hubText = "";
+    hubCrc = RtkSettingsCrc("", 0);
+  }
+}
+
+// "key=value" lines. Keys:
+//   wifi1_ssid, wifi1_password ... wifi3_ssid, wifi3_password
+//   caster_name, caster_host, caster_port, caster_mount, ntrip_user, ntrip_password
+//   position = lat, lon[, height]    (decimal degrees, m)
+// The value is everything after the first '=' (the hub has already trimmed it).
+bool ParseSettings(const char *text, size_t length, HubSettings &out, String &error)
+{
+  out = HubSettings();
+  size_t start = 0;
+  while (start < length)
+  {
+    size_t end = start;
+    while (end < length && text[end] != '\n')
     {
-      if (consoleLen > 0)
-      {
-        RunConsoleLine();
-      }
+      end++;
+    }
+    String line;
+    for (size_t i = start; i < end; i++)
+    {
+      line += text[i];
+    }
+    start = end + 1;
+    if (line.length() == 0)
+    {
       continue;
     }
-    uint32_t now = millis();
-    if (consoleLen == 0)
+    int eq = line.indexOf('=');
+    if (eq <= 0)
     {
-      consoleFirstMs = now;
+      error = "a line without key=value";
+      return false;
     }
-    consoleLastMs = now;
-    if (consoleLen < sizeof(consoleLine) - 1)
+    String key = line.substring(0, eq);
+    String val = line.substring(eq + 1);
+    if (key.length() == 11 && key.startsWith("wifi") && key.endsWith("_ssid") &&
+        key[4] >= '1' && key[4] < '1' + MAX_WIFI)
     {
-      consoleLine[consoleLen++] = c;
+      out.ssid[key[4] - '1'] = val;
     }
-  }
-  if (consoleLen > 0 && consoleLastMs - consoleFirstMs <= CONSOLE_BURST_MS && millis() - consoleLastMs >= CONSOLE_IDLE_MS)
-  {
-    RunConsoleLine();
-  }
-}
-
-// splits a line into words; "double quotes" keep spaces (SSIDs like "Pit Lane WiFi")
-static int Tokenize(char *line, char *words[], int maxWords)
-{
-  int count = 0;
-  char *p = line;
-  while (*p && count < maxWords)
-  {
-    while (*p == ' ' || *p == '\t')
+    else if (key.length() == 15 && key.startsWith("wifi") && key.endsWith("_password") &&
+             key[4] >= '1' && key[4] < '1' + MAX_WIFI)
     {
-      p++;
+      out.pass[key[4] - '1'] = val;
     }
-    if (!*p)
+    else if (key == "caster_name")    out.casterName = val;
+    else if (key == "caster_host")    out.host = val;
+    else if (key == "caster_mount")   out.mount = val;
+    else if (key == "ntrip_user")     out.user = val;
+    else if (key == "ntrip_password") out.password = val;
+    else if (key == "caster_port")
     {
-      break;
-    }
-    if (*p == '"')
-    {
-      p++;
-      words[count++] = p;
-      while (*p && *p != '"')
+      long port = val.toInt();
+      if (port < 1 || port > 65535)
       {
-        p++;
+        error = "caster_port not 1-65535";
+        return false;
       }
+      out.port = (uint16_t)port;
+    }
+    else if (key == "position")
+    {
+      double lat = 0, lon = 0;
+      float height = 0;
+      int fields = sscanf(val.c_str(), "%lf , %lf , %f", &lat, &lon, &height);
+      if (fields < 2 || lat < -90 || lat > 90 || lon < -180 || lon > 180)
+      {
+        error = "position is not lat, lon[, height] in decimal degrees";
+        return false;
+      }
+      out.hasPosition = true;
+      out.lat = lat;
+      out.lon = lon;
+      out.height = fields >= 3 ? height : 0;
     }
     else
     {
-      words[count++] = p;
-      while (*p && *p != ' ' && *p != '\t')
-      {
-        p++;
-      }
-    }
-    if (*p)
-    {
-      *p++ = 0;
+      error = "unknown key " + key;
+      return false;
     }
   }
-  return count;
+  for (int i = 0; i < MAX_WIFI; i++)
+  {
+    if (out.ssid[i].length() == 0 && out.pass[i].length())
+    {
+      error = "wifi" + String(i + 1) + "_password without wifi" + String(i + 1) + "_ssid";
+      return false;
+    }
+  }
+  if ((out.port || out.mount.length()) && out.host.length() == 0)
+  {
+    error = "caster_port / caster_mount without caster_host";
+    return false;
+  }
+  if (out.password.length() && out.user.length() == 0)
+  {
+    error = "ntrip_password without ntrip_user";
+    return false;
+  }
+  return true;
 }
 
-static void PrintHelp()
+// at start-up: where each setting comes from - never the passwords
+void PrintSettings()
 {
-  Serial.println(
-    "Commands (settings are saved in flash, on top of secrets.h; passwords are never shown):\n"
-    "  show                          settings and state\n"
-    "  wifi scan                     list networks in range, numbered\n"
-    "  wifi add #n <password>        save network n from the scan (best for iPhone names)\n"
-    "  wifi add \"<ssid>\" <password>  save a network by name (no password: open network)\n"
-    "  wifi remove \"<ssid>\"          forget a console network (secrets.h ones stay)\n"
-    "  wifi clear                    forget all console networks\n"
-    "  login <user> <password>       caster login (replaces the secrets.h one)\n"
-    "  login clear                   back to the secrets.h login\n"
-    "  caster <host> [port]          replaces the secrets.h caster (" SECRET_NTRIP_NAME ")\n"
-    "  mount <name>                  replaces the secrets.h mount point\n"
-    "  caster clear                  back to the secrets.h caster and mount point\n"
-    "  position <lat> <lon> [height] GGA to send while the F9P has no fix (bench indoors)\n"
-    "  position clear\n"
-    "  status on | off               the once-a-second status line\n"
-    "  restart                       restart (WiFi changes take effect)");
-}
-
-static void PrintSettings()
-{
-  Serial.printf("WiFi networks:\n");
+  Serial.println("WiFi networks:");
   int networks = 0;
+  for (int i = 0; i < MAX_WIFI; i++)
+  {
+    if (hub.ssid[i].length())
+    {
+      Serial.printf("  \"%s\" (%s, hub)\n", hub.ssid[i].c_str(), hub.pass[i].length() ? "password set" : "open");
+      networks++;
+    }
+  }
   for (int i = 0; i < MAX_WIFI; i++)
   {
     if (strlen(secretSsid[i]))
@@ -998,254 +1102,36 @@ static void PrintSettings()
       networks++;
     }
   }
-  for (int i = 0; i < MAX_WIFI; i++)
-  {
-    if (settings.ssid[i].length())
-    {
-      Serial.printf("  \"%s\" (%s, console)\n", settings.ssid[i].c_str(), settings.pass[i].length() ? "password set" : "open");
-      networks++;
-    }
-  }
   if (networks == 0)
   {
     Serial.println("  none");
   }
-  Serial.printf("Caster: %s:%u  mount %s  (%s)\n", CasterHost().c_str(), CasterPort(), CasterMount().c_str(),
-                settings.host.length() || settings.mount.length() ? "console" : "secrets.h - " SECRET_NTRIP_NAME);
-  if (settings.user.length())
+  Serial.printf("Caster: %s, %s:%u  mount %s  (%s)\n", CasterName().c_str(), CasterHost().c_str(), CasterPort(),
+                CasterMount().c_str(), hub.host.length() || hub.mount.length() ? "hub" : "secrets.h");
+  if (LoginUser().length())
   {
-    Serial.printf("Login: %s (password set, from the console)\n", settings.user.c_str());
-  }
-  else if (strlen(SECRET_NTRIP_USER))
-  {
-    Serial.printf("Login: %s (password set, from secrets.h)\n", SECRET_NTRIP_USER);
+    Serial.printf("Login: %s (password set, %s)\n", LoginUser().c_str(), hub.user.length() ? "hub" : "secrets.h");
   }
   else
   {
     Serial.println("Login: not set");
   }
-  if (settings.hasPosition)
+  double lat, lon;
+  float height;
+  if (FallbackPosition(lat, lon, height))
   {
-    Serial.printf("Fallback position: %.6f, %.6f, %.1f m\n", settings.lat, settings.lon, settings.height);
+    Serial.printf("Fallback position: %.6f, %.6f, %.1f m (%s)\n", lat, lon, height, hub.hasPosition ? "hub" : "secrets.h");
   }
   else
   {
     Serial.println("Fallback position: none (waits for an F9P fix)");
   }
-  Serial.printf("State: %s%s%s, %lu bytes since start, %lu bad frames\n", StateText(),
-                lastRefusal.length() ? " - last refusal: " : "", lastRefusal.c_str(),
-                (unsigned long)totalBytes, (unsigned long)badFrames);
-}
-
-// a caster change takes effect now: drop the connection and log in again
-static void Reconnect()
-{
-  client.stop();
-  failures = 0;
-  ntripState = NTRIP_RETRY;
-  retryAt = millis();
-}
-
-void RunCommand(char *line)
-{
-  char *w[6];
-  int n = Tokenize(line, w, 6);
-  if (n == 0)
+  if (hubText.length())
   {
-    return;
-  }
-  String cmd = String(w[0]);
-  cmd.toLowerCase();
-  // echo the command, so a monitor without local echo still shows it arrived - passwords
-  // (login's 3rd word, wifi add's 4th) as ****
-  int secret = cmd == "login" ? 2 : (cmd == "wifi" && n >= 2 && strcmp(w[1], "add") == 0) ? 3 : -1;
-  Serial.print(">");
-  for (int i = 0; i < n; i++)
-  {
-    Serial.print(' ');
-    Serial.print(i == secret ? "****" : w[i]);
-  }
-  Serial.println();
-  if (cmd == "help" || cmd == "?")
-  {
-    PrintHelp();
-  }
-  else if (cmd == "show")
-  {
-    PrintSettings();
-  }
-  else if (cmd == "wifi" && n >= 2 && strcmp(w[1], "scan") == 0)
-  {
-    Serial.println("Scanning (a few seconds)...");
-    // a background scan still running (WiFiMulti's) makes a new one fail: let it finish
-    uint32_t waitStart = millis();
-    while (WiFi.scanComplete() == WIFI_SCAN_RUNNING && millis() - waitStart < 10000)
-    {
-      delay(50);
-    }
-    WiFi.scanDelete();
-    if (WiFi.getMode() != WIFI_STA)
-    {
-      WiFi.mode(WIFI_STA);
-    }
-    int found = WiFi.scanNetworks();
-    if (found < 0)
-    {
-      Serial.printf("  scan failed (%d) - try again\n", found);
-      return;
-    }
-    scanCount = 0;
-    for (int i = 0; i < found && scanCount < MAX_SCAN; i++)
-    {
-      scanNames[scanCount] = WiFi.SSID(i);
-      Serial.printf("  #%d  %-32s %4d dBm  %s\n", scanCount + 1, WiFi.SSID(i).c_str(), WiFi.RSSI(i),
-                    WiFi.encryptionType(i) == WIFI_AUTH_OPEN ? "open" : "");
-      scanCount++;
-    }
-    if (found == 0)
-    {
-      Serial.println("  none found (an iPhone hotspot only shows while its Personal Hotspot screen is open)");
-    }
-    WiFi.scanDelete();
-  }
-  else if (cmd == "wifi" && n >= 3 && strcmp(w[1], "add") == 0)
-  {
-    String ssid = String(w[2]);
-    if (ssid.startsWith("#"))
-    {
-      int index = ssid.substring(1).toInt();
-      if (index < 1 || index > scanCount)
-      {
-        Serial.println("No such network - run \"wifi scan\" first");
-        return;
-      }
-      ssid = scanNames[index - 1];
-    }
-    String pass = n >= 4 ? String(w[3]) : String("");
-    int slot = -1;
-    for (int i = 0; i < MAX_WIFI && slot < 0; i++)
-    {
-      if (settings.ssid[i] == ssid)
-      {
-        slot = i;
-      }
-    }
-    for (int i = 0; i < MAX_WIFI && slot < 0; i++)
-    {
-      if (settings.ssid[i].length() == 0)
-      {
-        slot = i;
-      }
-    }
-    if (slot < 0)
-    {
-      Serial.printf("Already %d networks saved - \"wifi remove\" one first\n", MAX_WIFI);
-      return;
-    }
-    settings.ssid[slot] = ssid;
-    settings.pass[slot] = pass;
-    SaveSettings();
-    Serial.printf("Saved \"%s\" - \"restart\" to use it\n", ssid.c_str());
-  }
-  else if (cmd == "wifi" && n >= 3 && strcmp(w[1], "remove") == 0)
-  {
-    bool removed = false;
-    for (int i = 0; i < MAX_WIFI; i++)
-    {
-      if (settings.ssid[i] == w[2])
-      {
-        settings.ssid[i] = "";
-        settings.pass[i] = "";
-        removed = true;
-      }
-    }
-    SaveSettings();
-    Serial.println(removed ? "Removed - \"restart\" to apply" : "Not saved");
-  }
-  else if (cmd == "wifi" && n >= 2 && strcmp(w[1], "clear") == 0)
-  {
-    for (int i = 0; i < MAX_WIFI; i++)
-    {
-      settings.ssid[i] = "";
-      settings.pass[i] = "";
-    }
-    SaveSettings();
-    Serial.println("All networks forgotten - \"restart\" to apply");
-  }
-  else if (cmd == "login" && n == 2 && strcmp(w[1], "clear") == 0)
-  {
-    settings.user = "";
-    settings.password = "";
-    SaveSettings();
-    Serial.println(strlen(SECRET_NTRIP_USER) ? "Console login cleared - using the secrets.h login" : "Login cleared (none in secrets.h)");
-    Reconnect();
-  }
-  else if (cmd == "login" && n >= 3)
-  {
-    settings.user = w[1];
-    settings.password = w[2];
-    SaveSettings();
-    Serial.printf("Login saved for %s\n", settings.user.c_str());
-    Reconnect();
-  }
-  else if (cmd == "caster" && n == 2 && strcmp(w[1], "clear") == 0)
-  {
-    settings.host = "";
-    settings.port = 0;
-    settings.mount = "";
-    SaveSettings();
-    Serial.printf("Using the secrets.h caster: %s, %s:%u/%s\n", SECRET_NTRIP_NAME, CasterHost().c_str(), CasterPort(), CasterMount().c_str());
-    Reconnect();
-  }
-  else if (cmd == "caster" && n >= 2)
-  {
-    settings.host = w[1];
-    settings.port = n >= 3 ? (uint16_t)atoi(w[2]) : (uint16_t)SECRET_NTRIP_PORT;
-    SaveSettings();
-    Serial.printf("Caster %s:%u\n", CasterHost().c_str(), CasterPort());
-    Reconnect();
-  }
-  else if (cmd == "mount" && n >= 2)
-  {
-    settings.mount = w[1];
-    SaveSettings();
-    Serial.printf("Mount %s\n", CasterMount().c_str());
-    Reconnect();
-  }
-  else if (cmd == "position" && n >= 2 && strcmp(w[1], "clear") == 0)
-  {
-    settings.hasPosition = false;
-    SaveSettings();
-    Serial.println("Fallback position cleared");
-  }
-  else if (cmd == "position" && n >= 3)
-  {
-    double lat = atof(w[1]);
-    double lon = atof(w[2]);
-    if (lat < -90 || lat > 90 || lon < -180 || lon > 180)
-    {
-      Serial.println("Latitude -90..90, longitude -180..180, decimal degrees");
-      return;
-    }
-    settings.hasPosition = true;
-    settings.lat = lat;
-    settings.lon = lon;
-    settings.height = n >= 4 ? atof(w[3]) : 0;
-    SaveSettings();
-    Serial.printf("Fallback position %.6f, %.6f\n", lat, lon);
-  }
-  else if (cmd == "status" && n >= 2)
-  {
-    statusLines = strcmp(w[1], "off") != 0;
-  }
-  else if (cmd == "restart")
-  {
-    Serial.println("Restarting");
-    delay(100);
-    ESP.restart();
+    Serial.printf("Hub settings: %u bytes, CRC %04X\n", (unsigned)hubText.length(), hubCrc);
   }
   else
   {
-    Serial.println("Unknown command - \"help\" lists them");
+    Serial.println("Hub settings: none (secrets.h only)");
   }
 }

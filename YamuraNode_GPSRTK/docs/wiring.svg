@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 770" width="1000" height="770" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 960" width="1000" height="960" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
   <defs>
     <marker id="arGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a8f3a"/></marker>
     <marker id="arPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b3fb5"/></marker>
     <marker id="arOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e07000"/></marker>
+    <marker id="arTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f8b8d"/></marker>
+    <marker id="arBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b5d8f"/></marker>
   </defs>
-  <rect width="1000" height="770" fill="#ffffff"/>
+  <rect width="1000" height="960" fill="#ffffff"/>
 
   <!-- title -->
   <text x="500" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#222">YamuraNode_GPSRTK: bench wiring</text>
-  <text x="500" y="60" text-anchor="middle" font-size="14" fill="#555">Teensy 4.0 + SparkFun GPS-RTK-SMA (ZED-F9P) + ESP32 NTRIP bridge. All signals 3.3 V logic.</text>
+  <text x="500" y="60" text-anchor="middle" font-size="14" fill="#555">Teensy 4.0 + SparkFun GPS-RTK-SMA (ZED-F9P) + ESP32 NTRIP bridge + CAN FD transceiver. All signals 3.3 V logic.</text>
 
   <!-- ===== boards ===== -->
   <!-- Teensy 4.0 -->
-  <rect x="60" y="110" width="220" height="470" rx="10" fill="#eef4fb" stroke="#2b5d8f" stroke-width="2"/>
+  <rect x="60" y="110" width="220" height="550" rx="10" fill="#eef4fb" stroke="#2b5d8f" stroke-width="2"/>
   <text x="170" y="138" text-anchor="middle" font-size="17" font-weight="600" fill="#2b5d8f">Teensy 4.0</text>
   <text x="170" y="156" text-anchor="middle" font-size="12" fill="#555">USB: power + serial 115200</text>
   <g font-size="14" fill="#222" text-anchor="end">
@@ -21,12 +23,18 @@
     <text x="270" y="255">18 (SDA)</text>
     <text x="270" y="295">19 (SCL)</text>
     <text x="270" y="375">7 (RX2)</text>
-    <text x="270" y="415" fill="#999">8 (TX2) - not connected</text>
+    <text x="270" y="415">8 (TX2)</text>
     <text x="270" y="455">22</text>
     <text x="270" y="525">GND</text>
   </g>
+  <g font-size="14" fill="#222">
+    <text x="72" y="610">30 (CRX3)</text>
+    <text x="72" y="640">31 (CTX3)</text>
+  </g>
   <text x="76" y="560" font-size="12" fill="#555">13 (on-board LED): RTK - off none,</text>
   <text x="76" y="574" font-size="12" fill="#555">blink float, on fixed</text>
+  <text x="270" y="625" text-anchor="end" font-size="11" fill="#555">pads under</text>
+  <text x="270" y="638" text-anchor="end" font-size="11" fill="#555">the board</text>
 
   <!-- ZED-F9P breakout -->
   <rect x="640" y="80" width="240" height="300" rx="10" fill="#f2f9ef" stroke="#3d7a2a" stroke-width="2"/>
@@ -49,11 +57,24 @@
     <text x="652" y="485">GPIO16 (RX2)</text>
     <text x="652" y="525">GPIO17 (TX2)</text>
     <text x="652" y="575">GPIO26 (TX1)</text>
-    <text x="652" y="605" fill="#999">GPIO25 - not connected</text>
+    <text x="652" y="610">GPIO25 (RX1)</text>
     <text x="652" y="645">GND</text>
   </g>
   <text x="868" y="625" text-anchor="end" font-size="12" fill="#999">EN - not connected</text>
-  <text x="868" y="662" text-anchor="end" font-size="12" fill="#555">USB: power + console 115200</text>
+  <text x="868" y="662" text-anchor="end" font-size="12" fill="#555">USB: power + status 115200</text>
+
+  <!-- CAN FD transceiver -->
+  <rect x="60" y="700" width="220" height="106" rx="10" fill="#f4f0fa" stroke="#5a3f8f" stroke-width="2"/>
+  <text x="170" y="722" text-anchor="middle" font-size="15" font-weight="600" fill="#5a3f8f">CAN FD transceiver</text>
+  <g font-size="14" fill="#222">
+    <text x="72" y="745">TXD</text>
+    <text x="72" y="775">RXD</text>
+  </g>
+  <g font-size="14" fill="#222" text-anchor="end">
+    <text x="270" y="745">CANH</text>
+    <text x="270" y="775">CANL</text>
+  </g>
+  <text x="170" y="798" text-anchor="middle" font-size="11" fill="#555">3.3 V + GND from the node</text>
 
   <!-- ===== Teensy <-> F9P: power + I2C ===== -->
   <text x="520" y="122" text-anchor="middle" font-size="13" fill="#555">power + I²C (400 kHz)</text>
@@ -69,16 +90,22 @@
   <polyline points="640,340 600,340 600,480 638,480" fill="none" stroke="#7b3fb5" stroke-width="2.5" marker-end="url(#arPurple)"/>
   <text x="572" y="398" text-anchor="end" font-size="13" fill="#1a8f3a">RTCM3 57600</text>
   <text x="572" y="416" text-anchor="end" font-size="13" fill="#1a8f3a">corrections</text>
-  <text x="612" y="398" font-size="13" fill="#7b3fb5"></text>
   <text x="572" y="440" text-anchor="end" font-size="13" fill="#7b3fb5">GGA 1 Hz</text>
   <text x="572" y="458" text-anchor="end" font-size="13" fill="#7b3fb5">position</text>
 
-  <!-- ===== ESP32 -> Teensy link, through 1k ===== -->
+  <!-- ===== ESP32 -> Teensy link, through 1k at the Teensy end ===== -->
   <polyline points="640,570 470,570 470,370 390,370" fill="none" stroke="#e07000" stroke-width="2.5"/>
   <path d="M390,370 l-5,-8 l-10,16 l-10,-16 l-10,16 l-10,-16 l-10,16 l-5,-8" fill="none" stroke="#e07000" stroke-width="2.5"/>
   <line x1="330" y1="370" x2="282" y2="370" stroke="#e07000" stroke-width="2.5" marker-end="url(#arOrange)"/>
   <text x="360" y="352" text-anchor="middle" font-size="13" font-weight="600" fill="#e07000">1 kΩ</text>
   <text x="555" y="562" text-anchor="middle" font-size="13" fill="#e07000">status / events 115200</text>
+
+  <!-- ===== Teensy -> ESP32 link, through 1k at the ESP32 end ===== -->
+  <polyline points="280,410 455,410 455,605 590,605" fill="none" stroke="#0f8b8d" stroke-width="2.5"/>
+  <path d="M590,605 l3,-8 l6,16 l6,-16 l6,16 l6,-16 l6,16 l3,-8" fill="none" stroke="#0f8b8d" stroke-width="2.5"/>
+  <line x1="626" y1="605" x2="638" y2="605" stroke="#0f8b8d" stroke-width="2.5" marker-end="url(#arTeal)"/>
+  <text x="608" y="592" text-anchor="middle" font-size="13" font-weight="600" fill="#0f8b8d">1 kΩ</text>
+  <text x="520" y="595" text-anchor="middle" font-size="13" fill="#0f8b8d">settings 115200</text>
 
   <!-- ===== grounds: ESP32 GND -> Teensy GND ===== -->
   <polyline points="640,640 440,640 440,520 280,520" fill="none" stroke="#222" stroke-width="2.5"/>
@@ -95,7 +122,19 @@
   <line x1="403" y1="475" x2="417" y2="475" stroke="#555" stroke-width="2"/>
   <line x1="406" y1="480" x2="414" y2="480" stroke="#555" stroke-width="2"/>
   <text x="324" y="436" text-anchor="middle" font-size="12" fill="#555">330 Ω</text>
-  <text x="300" y="498" font-size="12" fill="#555">GPS LED (optional): on with a 3D fix</text>
+  <text x="292" y="498" font-size="12" fill="#555">GPS LED (optional):</text>
+  <text x="292" y="512" font-size="12" fill="#555">on with a 3D fix</text>
+
+  <!-- ===== CAN: Teensy 31 -> TXD (inner lane), RXD -> Teensy 30 (outer lane) ===== -->
+  <polyline points="60,635 46,635 46,740 58,740" fill="none" stroke="#2b5d8f" stroke-width="2.5" marker-end="url(#arBlue)"/>
+  <polyline points="60,770 32,770 32,605 58,605" fill="none" stroke="#2b5d8f" stroke-width="2.5" marker-end="url(#arBlue)"/>
+  <!-- CANH / CANL to the hub's bus -->
+  <line x1="280" y1="740" x2="420" y2="740" stroke="#d62728" stroke-width="2.5"/>
+  <line x1="280" y1="770" x2="420" y2="770" stroke="#222" stroke-width="2.5"/>
+  <text x="430" y="745" font-size="13" fill="#222">CANH</text>
+  <text x="430" y="775" font-size="13" fill="#222">CANL</text>
+  <text x="480" y="752" font-size="13" fill="#555">to the hub's CAN FD bus, 500k / 500k</text>
+  <text x="480" y="770" font-size="12" fill="#555">twisted pair, 120 Ω at each end of the bus</text>
 
   <!-- ===== antenna ===== -->
   <line x1="880" y1="222" x2="935" y2="222" stroke="#555" stroke-width="2.5"/>
@@ -107,14 +146,18 @@
   <text x="935" y="264" text-anchor="middle" font-size="11" fill="#555">ground plane</text>
 
   <!-- ===== notes ===== -->
-  <rect x="40" y="610" width="380" height="145" rx="8" fill="#fafafa" stroke="#ccc"/>
+  <rect x="40" y="815" width="920" height="130" rx="8" fill="#fafafa" stroke="#ccc"/>
   <g font-size="12.5" fill="#333">
-    <text x="54" y="632">• Grounds: all three boards share one ground.</text>
-    <text x="54" y="652">• Don't join the Teensy's and ESP32's 3.3 V pins.</text>
-    <text x="54" y="672">• 1 kΩ at the Teensy end: limits current into pin 7</text>
-    <text x="66" y="689">if the ESP32 is powered first. Bench: power the Teensy first.</text>
-    <text x="54" y="709">• Take the LoRa radio's TX off the F9P's RX2.</text>
-    <text x="54" y="729">• No ESP32 reset line: it has its own 30 s watchdog.</text>
-    <text x="54" y="746">• Flash the ESP32 over its own USB.</text>
+    <text x="54" y="838">• Grounds: all boards (and the transceiver) share one ground.</text>
+    <text x="54" y="858">• Don't join the Teensy's and ESP32's 3.3 V pins.</text>
+    <text x="54" y="878">• Each 1 kΩ sits at the receiving end: it limits current into</text>
+    <text x="66" y="895">an unpowered board's pin when the other is powered first.</text>
+    <text x="54" y="915">• Take the LoRa radio's TX off the F9P's RX2.</text>
+    <text x="510" y="838">• No ESP32 reset line: it has its own 30 s watchdog.</text>
+    <text x="510" y="858">• Flash the ESP32 over its own USB.</text>
+    <text x="510" y="878">• CAN3 is only on pads 30/31 under a Teensy 4.0: keep the</text>
+    <text x="522" y="895">transceiver close to them.</text>
+    <text x="510" y="915">• WiFi and caster settings: secrets.h, or [gpsrtk] in the hub's</text>
+    <text x="522" y="932">config.ini (over CAN). Nothing is set on the ESP32 itself.</text>
   </g>
 </svg>
