@@ -48,11 +48,13 @@ int led = 13;
 char buffer512[512];
 
 bool timeValid = true;
-// 0 unused,1 A/D,2 IMU,3 GPS,4 tire,5 wheel,6 shock,7 RPM,8 CAN,9 hub,10 IMU ext,11 GPS ext,12 node config
-#define DISPLAY_COUNT 13
+// 0 unused,1 A/D,2 IMU,3 GPS,4 tire,5 wheel,6 shock,7 RPM,8 CAN,9 hub,10 IMU ext,11 GPS ext,12 node config,
+// 13 GPS-RTK status
+#define DISPLAY_COUNT 14
 #define DISPLAY_IMU_EX 10
 #define DISPLAY_GPS_EX 11
 #define DISPLAY_CONFIG 12
+#define DISPLAY_RTK 13
 bool displayMessages[DISPLAY_COUNT] = {false};
 // unformatted mode - print id, length and raw bytes of every message received, any id
 bool displayRaw = false;
@@ -87,6 +89,7 @@ void DisplayMenu();
 void CAN_A2DMessage(const CANFD_message_t &msg);
 void CAN_AccelMessage(const CANFD_message_t &msg);
 void CAN_GPSMessage(const CANFD_message_t &msg);
+void CAN_RtkStatusMessage(const CANFD_message_t &msg);
 void CAN_TireIRMessage(const CANFD_message_t &msg);
 void CAN_WheelSpeedMessage(const CANFD_message_t &msg);
 void CAN_ShockMessage(const CANFD_message_t &msg);
@@ -271,8 +274,13 @@ void loop()
         displayMessages[3] = true;
         break;
       case 'G':
-        Serial.println("GPS extended messages (id 0x50 38 bytes, or id 0x51) ON");
+        Serial.println("GPS extended messages (id 0x50, 38 bytes) ON");
         displayMessages[DISPLAY_GPS_EX] = true;
+        break;
+      case 'n':
+      case 'N':
+        Serial.println("GPS-RTK NTRIP bridge status (id 0x51) ON");
+        displayMessages[DISPLAY_RTK] = true;
         break;
       case 't': 
       case 'T':
@@ -383,7 +391,8 @@ void DisplayMenu()
   Serial.println("\ti - Show IMU accel-only messages (id 0x40, 16 bytes)");
   Serial.println("\tI - Show IMU accel+gyro messages (id 0x40 28 bytes, or 0x41)");
   Serial.println("\tg - Show GPS basic messages      (id 0x50, 28 bytes)");
-  Serial.println("\tG - Show GPS extended messages   (id 0x50 38 bytes, or 0x51)");
+  Serial.println("\tG - Show GPS extended messages   (id 0x50, 38 bytes)");
+  Serial.println("\tN - Show GPS-RTK NTRIP status    (id 0x51)");
   Serial.println("\tT - Show IR Tire messages        (ids 0x60-0x6F)");
   Serial.println("\tW - Show Wheel Speed messages    (ids 0x80-0x8F)");
   Serial.println("\tS - Show Shock Position messages (ids 0x70-0x7F)");
@@ -486,14 +495,20 @@ void CAN_AccelMessage(const CANFD_message_t &msg)
 //
 // GPS node message
 //
-void CAN_GPSMessage(const CANFD_message_t &msg) 
+void CAN_GPSMessage(const CANFD_message_t &msg)
 {
+  if (msg.id == RTK_STATUS_ID)
+  {
+    CAN_RtkStatusMessage(msg);
+    return;
+  }
   if(PrintRaw(msg))
   {
     return;
   }
-  // extended: 38 bytes on 0x50 (CAN FD sends it as 48), or id 0x51
-  bool extended = (msg.id == 0x51) || (msg.len >= 38);
+  // extended: 38 bytes on 0x50 (CAN FD sends it as 48). (0x51 is the hub's log record type for
+  // it - on the bus, 0x51 is the GPS-RTK node's status.)
+  bool extended = (msg.len >= 38);
   if(!displayMessages[extended ? DISPLAY_GPS_EX : 3])
   {
     return;
@@ -528,6 +543,65 @@ void CAN_GPSMessage(const CANFD_message_t &msg)
     Serial.print(buffer512);
   }
   Serial.println();
+}
+//
+// GPS-RTK node status (0x51): its ESP32 NTRIP bridge, once a second (RTK_Status_Structure)
+//
+void CAN_RtkStatusMessage(const CANFD_message_t &msg)
+{
+  if(PrintRaw(msg))
+  {
+    return;
+  }
+  if(!displayMessages[DISPLAY_RTK])
+  {
+    return;
+  }
+  if (msg.len < RTK_STATUS_SIZE)
+  {
+    sprintf(buffer512, "%lu\t0x%02X\tRTK\tshort message: len %d, expected %d", (unsigned long)millis(),
+            (unsigned int)msg.id, msg.len, RTK_STATUS_SIZE);
+    Serial.println(buffer512);
+    return;
+  }
+  RTK_Status_Structure status;
+  memcpy(&status, msg.buf, sizeof(status));
+  int pos = sprintf(buffer512, "%08lu\t0x%02X\tRTK", (unsigned long)status.timestamp, (unsigned int)msg.id);
+  if (!status.bridgeAlive)
+  {
+    sprintf(&buffer512[pos], "\tbridge\tnot answering");
+    Serial.println(buffer512);
+    return;
+  }
+  static const char *const ntripStates[] = { "no wifi", "no login", "waiting for position", "logging in",
+                                             "streaming", "retrying", "refused" };
+  static const char *const wifiStates[] = { "no network", "searching", "connected" };
+  static const char *const ggaSources[] = { "none", "F9P", "fallback" };
+  const char *ntrip = status.ntripState < 7 ? ntripStates[status.ntripState] : "?";
+  const char *gga = status.ggaSource < 3 ? ggaSources[status.ggaSource] : "?";
+  char wifi[24];
+  if (status.wifiState == 2)
+  {
+    sprintf(wifi, "%d dBm", status.rssi);
+  }
+  else
+  {
+    strcpy(wifi, status.wifiState < 3 ? wifiStates[status.wifiState] : "?");
+  }
+  char age[16];
+  if (status.correctionAgeMs == RTK_STATUS_AGE_NONE)
+  {
+    strcpy(age, "-");
+  }
+  else
+  {
+    sprintf(age, "%.1f s", status.correctionAgeMs / 1000.0);
+  }
+  sprintf(&buffer512[pos], "\tNTRIP\t%s\tcaster\t%u B/s\t%u frames/s\tcorr age\t%s\tWiFi\t%s\tGGA\t%s\tF9P in\t%u B/s"
+                           "\tbad frames\t%u\tsettings\t%s",
+          ntrip, status.rtcmBytesPerSec, status.framesPerSec, age, wifi, gga, status.f9pBytesPerSec,
+          status.badFrames, status.hubSettings ? "hub" : "secrets.h");
+  Serial.println(buffer512);
 }
 //
 // IR tire temp node message

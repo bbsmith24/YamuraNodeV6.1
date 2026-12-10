@@ -18,9 +18,22 @@ platformio run -e teensy41 --target upload
 platformio device monitor
 ```
 
-Serial menu: H hub, D A/D, i/I IMU, g/G GPS, T IR tire, W wheel speed, S shock, R RPM, X CAN,
-C node configuration, A all, U unformatted, E bus status, L listen-only on/off, B send a heartbeat,
-M menu (all off).
+Serial menu: H hub, D A/D, i/I IMU, g/G GPS, N GPS-RTK NTRIP status, T IR tire, W wheel speed,
+S shock, R RPM, X CAN, C node configuration, A all, U unformatted, E bus status, L listen-only
+on/off, B send a heartbeat, M menu (all off).
+
+## GPS-RTK NTRIP status (N)
+
+The GPS-RTK node sends its ESP32 NTRIP bridge's state on id 0x51 once a second
+(`RTK_Status_Structure` in YamuraLog_Common):
+
+```
+00123456	0x51	RTK	NTRIP	streaming	caster	357 B/s	3 frames/s	corr age	0.4 s	WiFi	-46 dBm	GGA	F9P	F9P in	83 B/s	bad frames	0	settings	hub
+00124456	0x51	RTK	bridge	not answering
+```
+
+On the bus, 0x51 is this status message. The extended GPS fix travels on 0x50 (38 bytes); 0x51 is
+only the record type the hub gives the fix in its log file.
 
 ## Bus status (E)
 
