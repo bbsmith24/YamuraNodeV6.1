@@ -59,6 +59,11 @@ bool displayRaw = false;
 // bus status mode (E) - once a second: frames received, error state, error counters, error types
 bool displayStatus = false;
 volatile uint32_t framesReceived = 0;   // counted in PrintRaw, which every handler calls once per frame
+// bus time of those frames (us), summed in PrintRaw: without stuff bits, and with the most a frame
+// could have - the real figure is between the two (see FrameBusTime)
+float busTimeUs = 0.0f;
+float busTimeWorstUs = 0.0f;
+void FrameBusTime(const CANFD_message_t &msg, float &nominalUs, float &worstUs);
 uint32_t esr1Seen = 0;                  // ESR1 error flags clear when read - collected between reports
 uint32_t lastStatusMs = 0;
 // error counts since the last report, one per ESR1 error flag (see PrintBusStatus for the bits).
@@ -301,9 +306,11 @@ void loop()
         break;
       case 'e':
       case 'E':
-        Serial.println("Bus status ON - once a second: frames, error state, error counters, error types");
+        Serial.println("Bus status ON - once a second: frames, bus load, error state, error counters, error types");
         displayStatus = true;
         framesReceived = 0;
+        busTimeUs = 0.0f;
+        busTimeWorstUs = 0.0f;
         esr1Seen = FLEXCANb_ESR1(CAN3);   // also clears old error flags
         esr1Seen = 0;
         for (uint32_t idx = 0; idx < ERROR_TYPE_COUNT; idx++)
@@ -385,7 +392,7 @@ void DisplayMenu()
   Serial.println("\tC - Show node configuration      (hello 0x700+node, config 0x600+node)");
   Serial.println("\tA - Show All messages            (ids 0x10-0xA0, node configuration)");
   Serial.println("\tU - Show all messages unformatted (id, length, raw bytes)");
-  Serial.println("\tE - Bus status once a second     (frames, error state, error counts)");
+  Serial.println("\tE - Bus status once a second     (frames, bus load, error state, error counts)");
   Serial.println(listenOnly ? "\tL - Listen-only is ON  (press to turn off)"
                             : "\tL - Listen-only is OFF (press to turn on)");
   Serial.println("\tB - Send Heartbeat               (listen-only must be off)");
@@ -817,6 +824,10 @@ void CAN_ConfigMessage(const CANFD_message_t &msg)
 bool PrintRaw(const CANFD_message_t &msg)
 {
   framesReceived++;
+  float nominalUs, worstUs;
+  FrameBusTime(msg, nominalUs, worstUs);
+  busTimeUs += nominalUs;
+  busTimeWorstUs += worstUs;
   if(!displayRaw)
   {
     return false;
@@ -828,6 +839,40 @@ bool PrintRaw(const CANFD_message_t &msg)
   }
   Serial.println(buffer512);
   return true;
+}
+//
+// how long a received frame held the bus, from its format (classic or FD, bit rate switch, 11 or 29
+// bit id) and length, at the configured rates. Counted from SOF through the 3-bit intermission.
+//   classic: SOF, id, RTR/SRR, IDE (+18 id bits, RTR), reserved, DLC, data, CRC 15 - all stuffable -
+//            then CRC delimiter, ACK slot + delimiter, EOF 7, intermission 3
+//   FD:      SOF, id, RRS/SRR, IDE (+18 id bits, RRS), FDF, res, BRS at the arbitration rate; ESI,
+//            DLC, data (stuffable), stuff count 4, CRC 17 (up to 16 bytes) or 21, its fixed stuff
+//            bits (6 or 7) and the CRC delimiter at the data rate when BRS is set; then ACK slot +
+//            delimiter, EOF 7, intermission 3 at the arbitration rate
+// Stuff bits depend on the data, so nominalUs has none and worstUs the most possible (one per 4
+// bits). Error frames, overload frames and frames this controller lost aren't counted.
+//
+void FrameBusTime(const CANFD_message_t &msg, float &nominalUs, float &worstUs)
+{
+  const float arbBitUs = 1e6f / (float)config.baudrate;
+  const uint32_t dataBits = 8 * (uint32_t)msg.len;
+  const bool extended = msg.flags.extended;
+  if (!msg.edl)
+  {
+    uint32_t stuffable = (extended ? 39 : 19) + dataBits + 15;
+    uint32_t bits = stuffable + 13;
+    nominalUs = bits * arbBitUs;
+    worstUs = (bits + (stuffable - 1) / 4) * arbBitUs;
+    return;
+  }
+  const float dataBitUs = msg.brs ? 1e6f / (float)config.baudrateFD : arbBitUs;
+  uint32_t header = extended ? 36 : 17;                    // arbitration rate
+  uint32_t dataStuffable = 5 + dataBits;                    // ESI, DLC, data
+  uint32_t crcField = (msg.len <= 16) ? 4 + 17 + 6 + 1      // stuff count, CRC, fixed stuff, delimiter
+                                      : 4 + 21 + 7 + 1;
+  uint32_t tail = 12;                                       // ACK slot + delimiter, EOF, intermission
+  nominalUs = (header + tail) * arbBitUs + (dataStuffable + crcField) * dataBitUs;
+  worstUs = nominalUs + ((header - 1) / 4) * arbBitUs + (dataStuffable / 4) * dataBitUs;
 }
 //
 // bus status (E): frames received in the last second, the controller's error state and counters
@@ -861,6 +906,12 @@ void PrintBusStatus()
   uint32_t ecr = FLEXCANb_ECR(CAN3);
   uint32_t frames = framesReceived;
   framesReceived = 0;
+  // share of the time since the last report the bus carried frames
+  float elapsedUs = (now - lastStatusMs) * 1000.0f;
+  float load = elapsedUs > 0 ? 100.0f * busTimeUs / elapsedUs : 0.0f;
+  float loadWorst = elapsedUs > 0 ? 100.0f * busTimeWorstUs / elapsedUs : 0.0f;
+  busTimeUs = 0.0f;
+  busTimeWorstUs = 0.0f;
   lastStatusMs = now;
 
   // fault confinement state, ESR1 bits 4-5
@@ -871,8 +922,8 @@ void PrintBusStatus()
     case 1:  state = "ERROR PASSIVE";     break;
     default: state = "BUS OFF";           break;
   }
-  int pos = sprintf(buffer512, "%lu\tBus\t%lu frames/s\t%s\t%s\t%s\tRX err %lu\tTX err %lu\tFD RX err %lu\tFD TX err %lu\terrors/s:",
-                    (unsigned long)now, (unsigned long)frames,
+  int pos = sprintf(buffer512, "%lu\tBus\t%lu frames/s\tload %.1f%% (%.1f%% max stuffing)\t%s\t%s\t%s\tRX err %lu\tTX err %lu\tFD RX err %lu\tFD TX err %lu\terrors/s:",
+                    (unsigned long)now, (unsigned long)frames, load, loadWorst,
                     listenOnly ? "listen-only" : "normal",
                     state,
                     (esr1 & (1UL << 18)) ? "synced" : "NOT SYNCED",
