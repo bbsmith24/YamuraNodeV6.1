@@ -1,6 +1,6 @@
-# YamuraNode_GPSRTK — Teensy 4.0 + ZED-F9P
+# YamuraNode_GPSRTK — Teensy 4.1 + ZED-F9P
 
-PlatformIO project for an RTK GPS node: a Teensy 4.0 with a SparkFun
+PlatformIO project for an RTK GPS node: a Teensy 4.1 with a SparkFun
 GPS-RTK-SMA Breakout (u-blox ZED-F9P).
 
 Each fix is packed into the same 38-byte extended GPS record that YamuraNode_GPS
@@ -16,12 +16,12 @@ status on 0x51 once a second (see *Status in the log* below).
 Build and upload:
 
 ```bash
-platformio run -e teensy40 --target upload
+platformio run -e teensy41 --target upload
 ```
 
 ## Wiring
 
-| Teensy 4.0 | ZED-F9P breakout |
+| Teensy 4.1 | ZED-F9P breakout |
 |---|---|
 | 3.3V | 3V3 |
 | GND | GND |
@@ -52,8 +52,10 @@ FIX 0-5 in that order, RTK 0 none, 1 float, 2 fixed.)
 Once a second a status line follows:
 
 ```
-Status	rate	10 Hz	fix	3	RTK	fixed	SIV	22	hAcc	14 mm	USB RTCM	512 B/s
+Status	rate	10 Hz	fix	3	RTK	fixed	SIV	22	hAcc	14 mm	F9P corr age	<1 s	USB RTCM	512 B/s
 ```
+
+`F9P corr age` is how old the F9P's latest correction is, from its own NAV-PVT (`none`: never had one since power-up). The F9P keeps an RTK solution going on its last corrections until they are 60 s old (its DGNSS timeout), so `RTK float` can last up to a minute after the corrections stop: this field shows when that's happening.
 
 If a setting isn't acknowledged at boot, the F9P line names it, for example
 `ZED-F9P setting failed: navigation rate`. The first boot after a constellation
@@ -67,7 +69,7 @@ Uncomment `#define SAT_DIAGNOSTICS` in `src/main.cpp` (or build with
 satellites per constellation, used in the solution / tracked, to the status line:
 
 ```
-Status	rate	1 Hz	fix	3	RTK	none	SIV	16	hAcc	4572 mm	USB RTCM	0 B/s	GPS	7/8	GLO	4/5	GAL	5/6	BDS	0/0	L1	16/18	L1 C/N0	20 dBHz	L2	12/14	L2 C/N0	19 dBHz	CORR	0
+Status	rate	1 Hz	fix	3	RTK	none	SIV	16	hAcc	4572 mm	F9P corr age	none	USB RTCM	0 B/s	GPS	7/8	GLO	4/5	GAL	5/6	BDS	0/0	L1	16/18	L1 C/N0	20 dBHz	L2	12/14	L2 C/N0	19 dBHz	CORR	0
 ```
 
 - `GPS` / `GLO` / `GAL` / `BDS`: satellites used in the solution / tracked (NAV-SAT).
@@ -163,7 +165,7 @@ Wiring (all 3.3 V logic). Take the LoRa radio's TX off RX2 first: two outputs
 on one input garble both. The whole bench setup (Teensy, F9P breakout and ESP32)
 is drawn in [docs/wiring.svg](docs/wiring.svg):
 
-![Bench wiring: Teensy 4.0, ZED-F9P breakout and ESP32](docs/wiring.svg)
+![Bench wiring: Teensy 4.1, ZED-F9P breakout and ESP32](docs/wiring.svg)
 
 | ESP32 DevKit | Connects to | |
 |---|---|---|
@@ -288,7 +290,7 @@ caster connected, refused, retrying), and its status is added to the Teensy's
 status line once the bridge has been heard from:
 
 ```
-Status	rate	10 Hz	fix	3	RTK	float	SIV	23	hAcc	412 mm	USB RTCM	0 B/s	NTRIP	streaming	caster	392 B/s	corr age	0.2 s	WiFi	-58 dBm	GGA	F9P	settings	hub
+Status	rate	10 Hz	fix	3	RTK	float	SIV	23	hAcc	412 mm	F9P corr age	<1 s	USB RTCM	0 B/s	NTRIP	streaming	caster	392 B/s	corr age	0.2 s	WiFi	-58 dBm	GGA	F9P	settings	hub
 ```
 
 `settings` is `hub` when the ESP32 runs `[gpsrtk]` from the hub, `secrets.h`

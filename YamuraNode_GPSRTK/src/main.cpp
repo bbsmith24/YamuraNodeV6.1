@@ -1,5 +1,5 @@
-// YamuraLog V6.1 (Teensy 4.0 GPS-RTK node)
-// Teensy 4.0 + SparkFun GPS-RTK-SMA Breakout (u-blox ZED-F9P)
+// YamuraLog V6.1 (Teensy 4.1 GPS-RTK node)
+// Teensy 4.1 + SparkFun GPS-RTK-SMA Breakout (u-blox ZED-F9P)
 //
 // Brian B. Smith
 // brianbsmith.com
@@ -17,7 +17,7 @@
 // differ (and never while it's logging). This node passes them to the ESP32 and never prints
 // them: they hold passwords.
 //
-// Wiring (Teensy 4.0 <-> ZED-F9P breakout):
+// Wiring (Teensy 4.1 <-> ZED-F9P breakout):
 //   3.3V -> 3V3, GND -> GND, pin 18 (SDA) -> SDA, pin 19 (SCL) -> SCL
 //   (or a Qwiic cable to the breakout's Qwiic connector)
 //   Correction radio TX -> breakout RX2 (UART2, RTCM3 in at RTCM_UART2_BAUD)
@@ -96,6 +96,10 @@ bool hubSettingsBad = false;
 uint32_t settingsSentMs = 0;   // when settings were passed to the ESP32 (0: none pending)
 uint16_t settingsSentCrc = 0;
 
+// NAV-PVT lastCorrectionAge: 0 none received, else a range code (F9pCorrectionAgeText). The F9P
+// keeps an RTK solution going on its last corrections until they are older than its DGNSS
+// timeout (60 s by default), so RTK float can outlast the corrections by up to a minute
+uint8_t f9pCorrectionAge = 0;
 // once-a-second status
 uint32_t lastStatus = 0;
 uint16_t fixesThisSecond = 0;
@@ -140,6 +144,7 @@ void PrintStatus();
 const char* CarrSolnText(uint8_t carrSoln);
 const char* FixTypeName(uint8_t fixType);
 const char* RtkName(uint8_t carrSoln);
+const char* F9pCorrectionAgeText(uint8_t code);
 void ServiceEspLink();
 void HandleEspFrame();
 void SetupCan();
@@ -157,14 +162,23 @@ void EspSettingsReport(uint8_t hubSettings, uint16_t crc);
 void setup(void)
 {
   pinMode(STATUS_LED, OUTPUT);
-  digitalWrite(STATUS_LED, HIGH);
   pinMode(GPS_AQ_LED, OUTPUT);
+  digitalWrite(STATUS_LED, LOW);
   digitalWrite(GPS_AQ_LED, HIGH);
-  Serial.begin(115200);
-  delay(1000);
-  Serial.println("YamuraLog GPS-RTK Node/Teensy 4.0 (ZED-F9P)");
+  for(int cnt = 0; cnt < 10; cnt++)
+  {
+    digitalWrite(GPS_AQ_LED, LOW);
+    digitalWrite(STATUS_LED, HIGH);
+    delay(100);
+    digitalWrite(GPS_AQ_LED, HIGH);
+    digitalWrite(STATUS_LED, LOW);
+    delay(100);
+  }
   digitalWrite(STATUS_LED, LOW);
   digitalWrite(GPS_AQ_LED, LOW);
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("YamuraLog GPS-RTK Node/Teensy 4.1 (ZED-F9P)");
 
   // ESP32 NTRIP bridge link: listen from the start, so the frames it sends while the F9P is
   // configured below are kept
@@ -302,6 +316,8 @@ void ReadFix()
   gpsExData.dataStructure.hAcc =     gnssDevice.getHorizontalAccEst();
   gpsExData.dataStructure.fixType =  gnssDevice.getFixType();
   gpsExData.dataStructure.carrSoln = gnssDevice.getCarrierSolutionType();
+  // the same NAV-PVT: how old the F9P's latest correction is, as it sees it
+  f9pCorrectionAge = gnssDevice.packetUBXNAVPVT->data.flags3.bits.lastCorrectionAge;
 }
 //
 // bytes arriving on USB serial are RTCM3 corrections - push them to the F9P over I2C
@@ -376,12 +392,13 @@ void PrintFix()
 //
 void PrintStatus()
 {
-  sprintf(buffer512, "Status\trate\t%u Hz\tfix\t%d\tRTK\t%s\tSIV\t%d\thAcc\t%lu mm\tUSB RTCM\t%lu B/s",
+  sprintf(buffer512, "Status\trate\t%u Hz\tfix\t%d\tRTK\t%s\tSIV\t%d\thAcc\t%lu mm\tF9P corr age\t%s\tUSB RTCM\t%lu B/s",
           fixesThisSecond,
           gpsExData.dataStructure.fixType,
           CarrSolnText(gpsExData.dataStructure.carrSoln),
           gpsExData.dataStructure.base.SIV,
           (unsigned long)gpsExData.dataStructure.hAcc,
+          F9pCorrectionAgeText(f9pCorrectionAge),
           (unsigned long)rtcmBytesThisSecond);
 #ifdef SAT_DIAGNOSTICS
   // more name/value pairs: readers that look fields up by name (GPS_Reader) ignore them
@@ -815,4 +832,13 @@ const char* CarrSolnText(uint8_t carrSoln)
     case 2:  return "fixed";
     default: return "none";
   }
+}
+
+// NAV-PVT lastCorrectionAge code as text
+const char* F9pCorrectionAgeText(uint8_t code)
+{
+  static const char* const text[] = { "none", "<1 s", "1-2 s", "2-5 s", "5-10 s", "10-15 s",
+                                      "15-20 s", "20-30 s", "30-45 s", "45-60 s", "60-90 s",
+                                      "90-120 s", ">120 s" };
+  return code < sizeof(text) / sizeof(text[0]) ? text[code] : "?";
 }

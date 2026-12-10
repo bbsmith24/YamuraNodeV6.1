@@ -1,7 +1,7 @@
 #ifndef RTK_LINK_H
 #define RTK_LINK_H
 //
-// YamuraNode_GPSRTK - serial link between the Teensy 4.0 (GPS-RTK node) and the ESP32 NTRIP bridge
+// YamuraNode_GPSRTK - serial link between the Teensy 4.1 (GPS-RTK node) and the ESP32 NTRIP bridge
 // shared by both projects: YamuraNode_GPSRTK (Teensy) and YamuraNode_GPSRTK/esp32
 //
 // Same frame as the BT node's link (YamuraNode_BT/common/BT_Link.h):
