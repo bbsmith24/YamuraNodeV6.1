@@ -49,8 +49,8 @@
 #include "../../YamuraLog_Common/src/YamuraLog_Structures.h"
 #include "RTK_Link.h"
 
-#define STATUS_LED 13         // off: no RTK, blinking: RTK float, on: RTK fixed
-#define GPS_AQ_LED 22         // on when there is a 3D (or better) fix
+#define STATUS_LED 22         // off: no RTK, blinking: RTK float, on: RTK fixed
+#define GPS_AQ_LED 13         // on when there is a 3D (or better) fix
 #ifdef SAT_DIAGNOSTICS
 #define NAV_RATE_HZ 1         // solutions per second (NAV-SAT needs 1 Hz)
 #else
