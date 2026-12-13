@@ -319,7 +319,7 @@ void loop()
         framesReceived = 0;
         busTimeUs = 0.0f;
         busTimeWorstUs = 0.0f;
-        esr1Seen = FLEXCANb_ESR1(CAN3);   // also clears old error flags
+        CollectErrors();   // clears old error flags (counts are zeroed just below)
         esr1Seen = 0;
         for (uint32_t idx = 0; idx < ERROR_TYPE_COUNT; idx++)
         {
@@ -958,10 +958,17 @@ void FrameBusTime(const CANFD_message_t &msg, float &nominalUs, float &worstUs)
 // In listen-only mode the controller freezes its error counters and never sends, so the RX/TX
 // counters stay put and BIT0/BIT1 can't happen - watch the per-second error counts instead.
 //
-// read ESR1 (which clears its error flags) and count each error type that was flagged
+// read ESR1 (which clears its error flags) and count each error type that was flagged.
+// The overrun flag (ERROVR, bit 21) is the exception: it stays set until a 1 is written to it,
+// so it's cleared here - left set, it was counted on every poll (millions a second)
+#define ESR1_ERROVR (1UL << 21)
 uint32_t CollectErrors()
 {
   uint32_t esr1 = FLEXCANb_ESR1(CAN3);
+  if (esr1 & ESR1_ERROVR)
+  {
+    FLEXCANb_ESR1(CAN3) = ESR1_ERROVR;
+  }
   esr1Seen |= esr1;
   for (uint32_t idx = 0; idx < ERROR_TYPE_COUNT; idx++)
   {
