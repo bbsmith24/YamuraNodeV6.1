@@ -100,6 +100,12 @@ void CAN_OtherMessage(const CANFD_message_t &msg);
 void CAN_ConfigMessage(const CANFD_message_t &msg);
 bool PrintRaw(const CANFD_message_t &msg);
 void sendHeartbeat();
+// sample rate per id, from the time since the previous sample (the node's own timestamps) - shown as
+// "Hz" on each formatted line. Cleared whenever a menu key is pressed, so the first line after shows "- Hz".
+// An odd rate (or "- Hz") right after a heartbeat is the node realigning its clock to the hub's.
+uint32_t lastSampleMs[256];
+bool haveLastSample[256] = {false};
+const char *SampleDelta(uint32_t id, uint32_t timestamp, char *out);
 
 //
 //
@@ -234,6 +240,7 @@ void loop()
     }
     displayRaw = false;
     displayStatus = false;
+    memset(haveLastSample, 0, sizeof(haveLastSample));
 
     menuChoice = Serial.read();
     switch (menuChoice) 
@@ -428,7 +435,9 @@ void CAN_A2DMessage(const CANFD_message_t &msg)
   memset(adMaskData.dataBuffer, 0, sizeof(adMaskData.dataBuffer));
   memcpy(adMaskData.dataBuffer, msg.buf, min((int)msg.len, AD_MASK_MAX_SIZE));
   const AD_Mask_Structure &ad = adMaskData.dataStructure;
-  int pos = sprintf(buffer512, "%08lu\t0x%02X\tA+D", (unsigned long)ad.timestamp, (unsigned int)msg.id);
+  char dt[16];
+  int pos = sprintf(buffer512, "%08lu\t0x%02X\tA+D\t%s", (unsigned long)ad.timestamp, (unsigned int)msg.id,
+                    SampleDelta(msg.id, ad.timestamp, dt));
   // the frame must hold every analog value the mask says is there
   if (msg.len < AD_MASK_LEN(ad.analogMask))
   {
@@ -475,8 +484,10 @@ void CAN_AccelMessage(const CANFD_message_t &msg)
   {
     imuData.dataBuffer[idx] = msg.buf[idx];
   }
-  sprintf(buffer512, "%08d\t0x%02X\tIMU\tlen %d\tXYZ\t%0.4f\t%0.4f\t%0.4f", imuData.dataStructure.timestamp,
+  char dt[16];
+  sprintf(buffer512, "%08d\t0x%02X\tIMU\t%s\tlen %d\tXYZ\t%0.4f\t%0.4f\t%0.4f", imuData.dataStructure.timestamp,
                                                                  msg.id,
+                                                                 SampleDelta(msg.id, imuData.dataStructure.timestamp, dt),
                                                                  msg.len,
                                                                  imuData.dataStructure.accel[0],
                                                                  imuData.dataStructure.accel[1],
@@ -518,8 +529,10 @@ void CAN_GPSMessage(const CANFD_message_t &msg)
   //  gpsData.dataBuffer[idx] = msg.buf[idx];
   //}
   memcpy(gpsData.dataBuffer, msg.buf, GPS_SIZE);
-  sprintf(buffer512, "%08d\t0x%02X\tGPS\t%02d/%02d/%04d %02d:%02d:%02d\tLAT\t%d\tLONG\t%d\tCOURSE\t%d\tSPEED\t%d\tSIV\t%d", gpsData.dataStructure.timestamp,
+  char dt[16];
+  sprintf(buffer512, "%08d\t0x%02X\tGPS\t%s\t%02d/%02d/%04d %02d:%02d:%02d\tLAT\t%d\tLONG\t%d\tCOURSE\t%d\tSPEED\t%d\tSIV\t%d", gpsData.dataStructure.timestamp,
                                                                                                                  msg.id,
+                                                                                                                 SampleDelta(msg.id, gpsData.dataStructure.timestamp, dt),
                                                                                                                  gpsData.dataStructure.gpsDay,
                                                                                                                  gpsData.dataStructure.gpsMonth,
                                                                                                                  gpsData.dataStructure.gpsYear,
@@ -566,7 +579,9 @@ void CAN_RtkStatusMessage(const CANFD_message_t &msg)
   }
   RTK_Status_Structure status;
   memcpy(&status, msg.buf, sizeof(status));
-  int pos = sprintf(buffer512, "%08lu\t0x%02X\tRTK", (unsigned long)status.timestamp, (unsigned int)msg.id);
+  char dt[16];
+  int pos = sprintf(buffer512, "%08lu\t0x%02X\tRTK\t%s", (unsigned long)status.timestamp, (unsigned int)msg.id,
+                    SampleDelta(msg.id, status.timestamp, dt));
   if (!status.bridgeAlive)
   {
     sprintf(&buffer512[pos], "\tbridge\tnot answering");
@@ -620,8 +635,10 @@ void CAN_TireIRMessage(const CANFD_message_t &msg)
   {
     irData.dataBuffer[idx] = msg.buf[idx];
   }
-  sprintf(buffer512, "%08d\t0x%02X\tTireIR\t", irData.dataStructure.timestamp,
-                                               msg.id);
+  char dt[16];
+  sprintf(buffer512, "%08d\t0x%02X\tTireIR\t%s\t", irData.dataStructure.timestamp,
+                                               msg.id,
+                                               SampleDelta(msg.id, irData.dataStructure.timestamp, dt));
   Serial.print(buffer512);
   for(int bufIdx = 0; bufIdx < 60; bufIdx++)
   {
@@ -648,8 +665,10 @@ void CAN_WheelSpeedMessage(const CANFD_message_t &msg)
   {
     speedData.dataBuffer[idx] = msg.buf[idx];
   }
-  sprintf(buffer512, "%08d\t0x%02X\tSpeed\t%05d", speedData.dataStructure.timestamp,
+  char dt[16];
+  sprintf(buffer512, "%08d\t0x%02X\tSpeed\t%s\t%05d", speedData.dataStructure.timestamp,
                                                   msg.id,
+                                                  SampleDelta(msg.id, speedData.dataStructure.timestamp, dt),
                                                   speedData.dataStructure.speedVal);
   Serial.println(buffer512);
 }
@@ -763,8 +782,10 @@ void CAN_HubMessage(const CANFD_message_t &msg)
     timeStampData.byteBuffer[1] = msg.buf[2];
     timeStampData.byteBuffer[2] = msg.buf[3];
     timeStampData.byteBuffer[3] = msg.buf[4];
-    sprintf(buffer512, "%08d\t0x%02X\tHub\tHeartbeat message\tLocal %d\tSource %d", timeStampData.timestamp,
+    char dt[16];
+    sprintf(buffer512, "%08d\t0x%02X\tHub\t%s\tHeartbeat message\tLocal %d\tSource %d", timeStampData.timestamp,
                                                                                   msg.id,
+                                                                                  SampleDelta(msg.id, timeStampData.timestamp, dt),
                                                                                   millis(),
                                                                                   timeStampData.timestamp);
   }
@@ -891,6 +912,30 @@ void CAN_ConfigMessage(const CANFD_message_t &msg)
     }
   }
   Serial.println(buffer512);
+}
+//
+// sample rate from the time since this id's previous sample (node timestamps, ms resolution):
+// "100.0 Hz", or "- Hz" for the first one, a repeated timestamp or a clock step back
+//
+const char *SampleDelta(uint32_t id, uint32_t timestamp, char *out)
+{
+  if (id > 0xFF)
+  {
+    strcpy(out, "- Hz");
+    return out;
+  }
+  int32_t dtMs = (int32_t)(timestamp - lastSampleMs[id]);
+  if (haveLastSample[id] && dtMs > 0)
+  {
+    sprintf(out, "%.1f Hz", 1000.0f / dtMs);
+  }
+  else
+  {
+    strcpy(out, "- Hz");
+  }
+  lastSampleMs[id] = timestamp;
+  haveLastSample[id] = true;
+  return out;
 }
 //
 // unformatted mode: print local time, id, length and raw bytes, return true if printed
