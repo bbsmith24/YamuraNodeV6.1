@@ -4,13 +4,14 @@
 // Brian B. Smith
 // Part of the YamuraLog project
 //
-// Flash this to both Teensys, connect each one's CAN3 pins through its transceiver, join the two
-// transceivers' CANH-CANH and CANL-CANL (120 ohm termination at each end), and open a serial
-// monitor on each. Each board sends a 64 byte CAN FD frame every SEND_INTERVAL_MS and checks every
-// frame it receives from the other one. Once a second each prints a status line (counts are for
-// that second):
+// Set NODE_ID below to a different number for each board, flash both, connect each one's CAN3 pins
+// through its transceiver, join the two transceivers' CANH-CANH and CANL-CANL (120 ohm termination
+// at each end), and open a serial monitor on each. Each board sends a 64 byte CAN FD frame every
+// SEND_INTERVAL_MS and checks every frame it receives from the other one. Once a second each prints
+// a status line (counts are for that second):
 //
-//   1000  id 0x6A3 FD  sent 100  TX busy 0  recv 100  lost 0  bad 0  error active (OK)  TX err 0  RX err 0  errors: none
+//   1000  node 1  id 0x601 FD  send on  print off  sent 100  TX busy 0  recv 100 from node 2  lost 0  bad 0
+//         error active (OK)  TX err 0  RX err 0  errors: none
 //
 // What the numbers say:
 //   sent ~100 here, recv ~100 on the other board, no errors       - the link works in that direction
@@ -24,12 +25,15 @@
 //   lost > 0                                                      - frames went missing between two good ones
 //   bad > 0                                                       - frame arrived with the wrong contents
 //
-// Serial keys:
+// Serial keys (each key the board receives is echoed, so you can tell whether keys get through):
 //   S  start/stop sending            C  CAN FD 64 bytes <-> classic CAN 8 bytes
-//   V  print every received frame    R  reset the counters
-//   0-9  set this board's id to 0x600 + n (needed only if both boards picked the same id)
+//   V  print every frame sent, failed and received
+//   R  reset the counters            H  help
 //
 #include <FlexCAN_T4.h>
+
+// ===== change for each board =====
+#define NODE_ID 1                  // 0-255, different on each board - shown on every line, sets the CAN id
 
 // bus settings - match the hub and nodes (YamuraHubV6.1 main.h)
 #define ARB_BAUD 500000
@@ -41,11 +45,15 @@
 #define STANDBY_PIN -1
 #define LED_PIN 13
 
+#if (NODE_ID < 0) || (NODE_ID > 255)
+  #error "NODE_ID must be 0-255"
+#endif
+
 FlexCAN_T4FD<CAN3, RX_SIZE_256, TX_SIZE_16> canFD;  // can3 port
 CANFD_timings_t config;
 
-uint32_t myId = 0;            // this board's CAN id
-uint32_t mySerial = 0;        // this board's unique number (from its MAC address) - sent in every frame
+const uint32_t myId = TEST_ID_BASE + NODE_ID;   // this board's CAN id
+uint32_t myBoard = 0;         // low 24 bits of this board's MAC address - tells two boards apart even with the same NODE_ID
 bool sending = true;
 bool fdMode = true;           // true = 64 byte CAN FD frames with bit rate switch, false = classic 8 byte frames
 bool verbose = false;
@@ -57,9 +65,11 @@ uint32_t received = 0;        // frames received from the other board
 uint32_t lost = 0;            // gaps in the other board's sequence numbers
 uint32_t bad = 0;             // frames with the wrong contents
 uint32_t sendSeq = 0;         // never cleared
-uint32_t peerSerial = 0;      // last board heard from, and its next expected sequence number
-uint32_t peerNextSeq = 0;
+// last board heard from (never cleared, except by R) and its next expected sequence number
 bool havePeer = false;
+uint8_t peerNode = 0;
+uint32_t peerBoard = 0;
+uint32_t peerNextSeq = 0;
 uint32_t lastSendMs = 0;
 uint32_t lastStatusMs = 0;
 
@@ -77,6 +87,7 @@ uint32_t errorCounts[ERROR_TYPE_COUNT] = {0};
 
 void SendFrame();
 void CheckFrame(const CANFD_message_t &msg);
+void HandleKey(char c);
 uint32_t CollectErrors();
 void PrintStatus();
 void PrintHelp();
@@ -95,9 +106,7 @@ void setup()
   uint32_t waitStart = millis();
   while (!Serial && (millis() - waitStart < 3000)) {}   // give the serial monitor a moment, don't need it
 
-  // unique per board - picks the default id so two boards with the same firmware don't clash
-  mySerial = HW_OCOTP_MAC0;
-  myId = TEST_ID_BASE + (mySerial & 0xFF);
+  myBoard = HW_OCOTP_MAC0 & 0xFFFFFF;
 
   canFD.begin();
   config.clock = CLK_24MHz;
@@ -117,8 +126,8 @@ void setup()
   canFD.setMBFilter(ACCEPT_ALL);
 
   Serial.println("CANFD_Test - CAN FD send/receive test (CAN3, pins 30 RX / 31 TX)");
-  Serial.printf("board 0x%08lX, id 0x%03lX, %lu / %lu bit/s\n",
-                (unsigned long)mySerial, (unsigned long)myId, (unsigned long)ARB_BAUD, (unsigned long)FD_BAUD);
+  Serial.printf("%lu\tnode %d\tboard 0x%06lX, id 0x%03lX, %lu / %lu bit/s\n", (unsigned long)millis(), NODE_ID,
+                (unsigned long)myBoard, (unsigned long)myId, (unsigned long)ARB_BAUD, (unsigned long)FD_BAUD);
   PrintHelp();
   lastSendMs = millis();
   lastStatusMs = millis();
@@ -151,49 +160,53 @@ void loop()
     PrintStatus();
   }
 
-  if (Serial.available())
+  while (Serial.available())
   {
-    char c = toupper(Serial.read());
-    switch (c)
-    {
-      case 'S':
-        sending = !sending;
-        Serial.println(sending ? "sending on" : "sending off");
-        break;
-      case 'C':
-        fdMode = !fdMode;
-        Serial.println(fdMode ? "CAN FD 64 byte frames" : "classic CAN 8 byte frames");
-        break;
-      case 'V':
-        verbose = !verbose;
-        Serial.println(verbose ? "printing every frame" : "status only");
-        break;
-      case 'R':
-        sentOk = txBusy = received = lost = bad = 0;
-        memset(errorCounts, 0, sizeof(errorCounts));
-        havePeer = false;
-        Serial.println("counters reset");
-        break;
-      case '\r':
-      case '\n':
-        break;
-      default:
-        if (c >= '0' && c <= '9')
-        {
-          myId = TEST_ID_BASE + (c - '0');
-          Serial.printf("id now 0x%03lX\n", (unsigned long)myId);
-        }
-        else
-        {
-          PrintHelp();
-        }
-        break;
-    }
+    HandleKey((char)Serial.read());
   }
 }
 //
-// frame contents: bytes 0-3 sender's board number, 4-7 sequence number, 8-11 sender's millis(),
-// the rest a pattern computed from the sequence number so the receiver can check every byte
+// serial keys - every key is echoed first, so a key that seems to do nothing can be told apart
+// from one that never arrived (no "key" line)
+//
+void HandleKey(char c)
+{
+  if (c == '\r' || c == '\n' || c == ' ')
+  {
+    return;   // line endings from monitors that send a line at a time
+  }
+  Serial.printf("%lu\tnode %d\tkey '%c': ", (unsigned long)millis(), NODE_ID, c);
+  switch (toupper(c))
+  {
+    case 'S':
+      sending = !sending;
+      lastSendMs = millis();
+      Serial.println(sending ? "sending ON" : "sending OFF");
+      break;
+    case 'C':
+      fdMode = !fdMode;
+      Serial.println(fdMode ? "CAN FD 64 byte frames" : "classic CAN 8 byte frames");
+      break;
+    case 'V':
+      verbose = !verbose;
+      Serial.println(verbose ? "printing every frame ON" : "printing every frame OFF");
+      break;
+    case 'R':
+      sentOk = txBusy = received = lost = bad = 0;
+      memset(errorCounts, 0, sizeof(errorCounts));
+      havePeer = false;
+      Serial.println("counters reset");
+      break;
+    default:
+      Serial.println("not a command");
+      PrintHelp();
+      break;
+  }
+}
+//
+// frame contents: byte 0 sender's NODE_ID, 1-3 sender's board number, 4-7 sequence number,
+// FD only: 8-11 sender's millis(), the rest a pattern computed from the sequence number so the
+// receiver can check every byte
 //
 void SendFrame()
 {
@@ -203,7 +216,7 @@ void SendFrame()
   msg.edl = fdMode;
   msg.brs = fdMode;
   msg.len = fdMode ? 64 : 8;
-  PutU32(&msg.buf[0], mySerial);
+  PutU32(&msg.buf[0], ((uint32_t)myBoard << 8) | NODE_ID);
   PutU32(&msg.buf[4], sendSeq);
   if (fdMode)
   {
@@ -216,11 +229,21 @@ void SendFrame()
   if (canFD.write(msg))
   {
     sentOk++;
+    if (verbose)
+    {
+      Serial.printf("%lu\tnode %d\tTX id 0x%03lX %s len %d seq %lu\n", (unsigned long)millis(), NODE_ID,
+                    (unsigned long)myId, fdMode ? "FD+BRS" : "classic", msg.len, (unsigned long)sendSeq);
+    }
     sendSeq++;
   }
   else
   {
     txBusy++;
+    if (verbose)
+    {
+      Serial.printf("%lu\tnode %d\tTX FAILED seq %lu - both TX mailboxes still waiting for an ACK\n",
+                    (unsigned long)millis(), NODE_ID, (unsigned long)sendSeq);
+    }
   }
 }
 //
@@ -234,15 +257,19 @@ void CheckFrame(const CANFD_message_t &msg)
     bad++;
     if (verbose)
     {
-      Serial.printf("RX id 0x%03lX len %d - too short for a test frame\n", (unsigned long)msg.id, msg.len);
+      Serial.printf("%lu\tnode %d\tRX id 0x%03lX len %d - too short for a test frame\n", (unsigned long)millis(),
+                    NODE_ID, (unsigned long)msg.id, msg.len);
     }
     return;
   }
-  uint32_t serial = GetU32(&msg.buf[0]);
+  uint32_t word0 = GetU32(&msg.buf[0]);
+  uint8_t node = word0 & 0xFF;
+  uint32_t board = word0 >> 8;
   uint32_t seq = GetU32(&msg.buf[4]);
-  if (msg.id == myId && serial != mySerial)
+  if (msg.id == myId)
   {
-    Serial.printf("the other board is also using id 0x%03lX - press a digit 0-9 on one of them\n", (unsigned long)myId);
+    Serial.printf("%lu\tnode %d\tthe other board also has NODE_ID %d (CAN id 0x%03lX) - give it a different NODE_ID\n",
+                  (unsigned long)millis(), NODE_ID, node, (unsigned long)myId);
   }
   bool ok = true;
   for (int idx = 12; idx < msg.len; idx++)
@@ -258,10 +285,11 @@ void CheckFrame(const CANFD_message_t &msg)
     bad++;
   }
   // a new board, or the other board restarted/reset - start following its sequence again
-  if (!havePeer || serial != peerSerial || seq < peerNextSeq)
+  if (!havePeer || node != peerNode || board != peerBoard || seq < peerNextSeq)
   {
     havePeer = true;
-    peerSerial = serial;
+    peerNode = node;
+    peerBoard = board;
   }
   else if (seq > peerNextSeq)
   {
@@ -271,9 +299,9 @@ void CheckFrame(const CANFD_message_t &msg)
   received++;
   if (verbose)
   {
-    Serial.printf("RX id 0x%03lX %s len %d seq %lu from 0x%08lX%s\n", (unsigned long)msg.id,
-                  msg.edl ? (msg.brs ? "FD+BRS" : "FD") : "classic", msg.len,
-                  (unsigned long)seq, (unsigned long)serial, ok ? "" : "  BAD CONTENTS");
+    Serial.printf("%lu\tnode %d\tRX id 0x%03lX %s len %d seq %lu from node %d%s\n", (unsigned long)millis(), NODE_ID,
+                  (unsigned long)msg.id, msg.edl ? (msg.brs ? "FD+BRS" : "FD") : "classic", msg.len,
+                  (unsigned long)seq, node, ok ? "" : "  BAD CONTENTS");
   }
 }
 //
@@ -308,11 +336,17 @@ void PrintStatus()
     case 1:  state = "ERROR PASSIVE";     break;
     default: state = "BUS OFF";           break;
   }
-  char line[320];
+  char peer[16] = "";
+  if (havePeer)
+  {
+    snprintf(peer, sizeof(peer), " from node %d", peerNode);
+  }
+  char line[384];
   int pos = snprintf(line, sizeof(line),
-                     "%lu\tid 0x%03lX %s\tsent %lu\tTX busy %lu\trecv %lu\tlost %lu\tbad %lu\t%s\tTX err %lu\tRX err %lu\terrors:",
-                     (unsigned long)millis(), (unsigned long)myId, fdMode ? "FD" : "classic",
-                     (unsigned long)sentOk, (unsigned long)txBusy, (unsigned long)received,
+                     "%lu\tnode %d\tid 0x%03lX %s\tsend %s\tprint %s\tsent %lu\tTX busy %lu\trecv %lu%s\tlost %lu\tbad %lu\t%s\tTX err %lu\tRX err %lu\terrors:",
+                     (unsigned long)millis(), NODE_ID, (unsigned long)myId, fdMode ? "FD" : "classic",
+                     sending ? "on" : "OFF", verbose ? "ON" : "off",
+                     (unsigned long)sentOk, (unsigned long)txBusy, (unsigned long)received, peer,
                      (unsigned long)lost, (unsigned long)bad, state,
                      (unsigned long)(ecr & 0xFF), (unsigned long)((ecr >> 8) & 0xFF));
   uint32_t total = 0;
@@ -335,5 +369,6 @@ void PrintStatus()
 
 void PrintHelp()
 {
-  Serial.println("keys: S send on/off, C FD/classic, V print frames, R reset, 0-9 set id 0x600+n");
+  Serial.printf("%lu\tnode %d\tkeys: S send on/off, C FD/classic, V print every frame, R reset, H help\n",
+                (unsigned long)millis(), NODE_ID);
 }
