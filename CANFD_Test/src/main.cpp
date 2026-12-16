@@ -28,12 +28,12 @@
 // Serial keys (each key the board receives is echoed, so you can tell whether keys get through):
 //   S  start/stop sending            C  CAN FD 64 bytes <-> classic CAN 8 bytes
 //   V  print every frame sent, failed and received
-//   R  reset the counters            H  help
+//   R  reset the counters            M  mailbox status          H  help
 //
 #include <FlexCAN_T4.h>
 
 // ===== change for each board =====
-#define NODE_ID 1                  // 0-255, different on each board - shown on every line, sets the CAN id
+#define NODE_ID 2                  // 0-255, different on each board - shown on every line, sets the CAN id
 
 // bus settings - match the hub and nodes (YamuraHubV6.1 main.h)
 #define ARB_BAUD 500000
@@ -190,6 +190,11 @@ void HandleKey(char c)
     case 'V':
       verbose = !verbose;
       Serial.println(verbose ? "printing every frame ON" : "printing every frame OFF");
+      break;
+    case 'M':
+      // every mailbox's state - shows whether received frames are sitting in RX mailboxes unread
+      Serial.println("mailbox status:");
+      canFD.mailboxStatus();
       break;
     case 'R':
       sentOk = txBusy = received = lost = bad = 0;
@@ -369,6 +374,6 @@ void PrintStatus()
 
 void PrintHelp()
 {
-  Serial.printf("%lu\tnode %d\tkeys: S send on/off, C FD/classic, V print every frame, R reset, H help\n",
+  Serial.printf("%lu\tnode %d\tkeys: S send on/off, C FD/classic, V print every frame, R reset, M mailboxes, H help\n",
                 (unsigned long)millis(), NODE_ID);
 }
