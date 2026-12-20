@@ -44,7 +44,7 @@ scripted flow (`gen/design.py` → schematic → netlist → board → grid rout
 | CAN bus | J3, J4 Molex Mini-Fit Jr 2x2 headers (5566-04A), in parallel (pass-through) | **replaces the DB9s** (see CAN bus connectors below); each wired by a short pigtail to a Mini-Fit Jr panel-mount connector |
 | Power LED | 3 mm LED + 1 k on +5V | optional, shows the box is powered |
 | Daughter header | J5 2x25, 2.54 mm | see the pinout table below |
-| Mounting | 4 × M3 at the corners | shared by the box standoffs (below) and the daughter standoffs (above) |
+| Mounting | 4 × M3 on a 102 × 54.88 mm pattern (the hub display's holes); board 109 × 68 mm | shared by the box standoffs (below), the daughter standoffs (above) and, on the hub, the display standoffs: one set of screw axes |
 
 All through-hole, 2 layers, like the hub carrier. Every Teensy pin except CAN3 (30/31) goes to the header,
 so a new box never needs a base-board change.
@@ -195,4 +195,6 @@ Totals: 40 signals (every Teensy 4.1 edge pin except CAN3), 8 UARTs (Serial1-8),
    part still to choose: Deutsch DT, Powerpole, GX12 or XT60); bus power diode-ORed in; JP1 feeds the bus on the hub.
 6. **CAN bus connectors:** Molex Mini-Fit Jr 4-pin panel connectors on pigtails, replacing the DB9s.
 7. **OBD-II second transceiver** on the OBD daughter, not the base.
-8. **Location:** `YamuraNodeV6.1/hardware/YamuraBase_T41` (not confirmed; easy to move).
+8. **Holes (2026-12-20, from the hub daughter layout):** on the display's 102 × 54.88 mm pattern, base 109 mm wide.
+   The first layout (93 × 61 at the corners of a 100 mm board) put the stack hardware within 5.4 mm of the display's.
+9. **Location:** `YamuraNodeV6.1/hardware/YamuraBase_T41` (not confirmed; easy to move).

@@ -5,7 +5,7 @@ box-specific parts go on a **daughter board** plugged into the 2x25 header J5. S
 [DESIGN.md](DESIGN.md) for the survey of the existing boards, the full J5 pin table (which box uses
 which pin) and the decisions behind the design.
 
-A 2-layer, all through-hole board, 100 × 68 mm, built in KiCad 10 with the same scripted flow as
+A 2-layer, all through-hole board, 109 × 68 mm, built in KiCad 10 with the same scripted flow as
 the hub carrier (`YamuraHubV6.1/hardware/YamuraHub_T41`).
 
 | File | Contents |
@@ -19,7 +19,8 @@ the hub carrier (`YamuraHubV6.1/hardware/YamuraHub_T41`).
 ## What's on it
 
 **Layout:** every part is on the **back**; the front carries only J5 (2x25 female socket) and the four
-corner M3 holes. A daughter board plugs into J5 from the front and stacks **11 mm** above the base on
+M3 holes. The holes are on the hub display's pattern (**102 × 54.88 mm**, MSP4031), so base,
+daughter and display share four screw axes. A daughter board plugs into J5 from the front and stacks **11 mm** above the base on
 M3 × 11 mm standoffs in the same four holes (8.5 mm socket + 2.5 mm pin header). The same holes take
 the box standoffs underneath.
 
