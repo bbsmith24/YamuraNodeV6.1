@@ -84,9 +84,13 @@ _hx0, _hy0 = (BOARD_W - HOLE_PITCH_X) / 2, (BOARD_H - HOLE_PITCH_Y) / 2
 CORNER_HOLES = [(_hx0, _hy0), (_hx0 + HOLE_PITCH_X, _hy0), (_hx0, _hy0 + HOLE_PITCH_Y), (_hx0 + HOLE_PITCH_X, _hy0 + HOLE_PITCH_Y)]
 TEENSY_X, TEENSY_Y = 83.0, 34.29
 J5_POS = (TEENSY_X + 1.27, TEENSY_Y - 30.48)      # pin 1; header centred between the Teensy rows
-CANMOD_ZONE = (27.0, 30.5, 45.5, 50.0)             # x0, y0, x1, y1: where the CAN module body sits
-MINIFIT2 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical"
-MINIFIT4 = "Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical"
+CANMOD_ZONE = (28.0, 30.5, 46.5, 50.0)             # x0, y0, x1, y1: where the CAN module body sits
+# Right-angle Mini-Fit Jr (snap-in peg lock), mating face flush with the left board edge, so the
+# mated plugs lie flat beside the board instead of standing ~25 mm off its back. rot 270 on the
+# back puts the face at x = pos.x - 13.9 (silk outline - 14.0) and the second pin row at pos.x + 5.5.
+MINIFIT2 = "Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal"
+MINIFIT4 = "Connector_Molex:Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal"
+MINIFIT_X = 14.4                  # face 0.5 mm in from the edge (its silk outline overhangs the face)
 BUS_PINS = {"1": "CANH", "2": "CANL", "3": "+12V_BUS", "4": "GND"}
 BUS_NAMES = ["CANH", "CANL", "+12V", "GND"]
 DO201 = "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
@@ -101,17 +105,17 @@ PARTS = [
          fp="Connector_PinSocket_2.54mm:PinSocket_2x25_P2.54mm_Vertical", pos=J5_POS, rot=0, side="F",
          ref_pos=(TEENSY_X, 66.9), sym="local:DaughterHeader", pins=HDR_NETS),
     dict(ref="A2", value="SN65HVD230 CAN breakout (VP230), R2 removed",
-         fp="Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical", pos=(26.0, 33.0), rot=0, side="B",
-         ref_pos=(26.0, 30.0), sym="local:CANModule",
+         fp="Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical", pos=(27.0, 33.0), rot=0, side="B",
+         ref_pos=(27.0, 30.0), sym="local:CANModule",
          pins={"1": "+3V3", "2": "GND", "3": "CAN_TX", "4": "CAN_RX", "5": "CANH", "6": "CANL"},
          pinnames=["3V3", "GND", "CTX", "CRX", "CANH", "CANL"], label_side="left"),
-    dict(ref="J1", value="12V in (Mini-Fit Jr 2)", fp=MINIFIT2, pos=(12.0, 12.0), rot=0, side="B",
-         ref_pos=(12.0, 7.6), sym="Connector_Generic:Conn_01x02",
-         pins={"1": "+12V_IN", "2": "GND"}, silk=[("+12V", 17.8, 12.0), ("GND", 17.8, 17.5)]),
-    dict(ref="J3", value="CAN bus A (Mini-Fit Jr 2x2)", fp=MINIFIT4, pos=(16.0, 26.5), rot=0, side="B",
-         ref_pos=(13.9, 22.6), sym="Connector_Generic:Conn_02x02_Odd_Even", pins=BUS_PINS),
-    dict(ref="J4", value="CAN bus B (Mini-Fit Jr 2x2)", fp=MINIFIT4, pos=(16.0, 42.0), rot=0, side="B",
-         ref_pos=(13.9, 38.1), sym="Connector_Generic:Conn_02x02_Odd_Even", pins=BUS_PINS),
+    dict(ref="J1", value="12V in (Mini-Fit Jr 2)", fp=MINIFIT2, pos=(MINIFIT_X, 15.0), rot=270, side="B",
+         ref_pos=(3.2, 15.0), sym="Connector_Generic:Conn_01x02",
+         pins={"1": "+12V_IN", "2": "GND"}, silk=[("+12V", 14.4, 11.0), ("GND", 19.9, 11.0)]),
+    dict(ref="J3", value="CAN bus A (Mini-Fit Jr 2x2)", fp=MINIFIT4, pos=(MINIFIT_X, 25.0), rot=270, side="B",
+         ref_pos=(3.2, 27.1), sym="Connector_Generic:Conn_02x02_Odd_Even", pins=BUS_PINS),
+    dict(ref="J4", value="CAN bus B (Mini-Fit Jr 2x2)", fp=MINIFIT4, pos=(MINIFIT_X, 39.0), rot=270, side="B",
+         ref_pos=(3.2, 41.1), sym="Connector_Generic:Conn_02x02_Odd_Even", pins=BUS_PINS),
     dict(ref="D1", value="1N5822", fp=DO201, pos=(40.0, 10.0), rot=0, side="B", sym="Device:D_Schottky",
          pins={"1": "+12V", "2": "+12V_IN"}),                     # pad1 = cathode
     dict(ref="D2", value="1N5822", fp=DO201, pos=(40.0, 18.0), rot=0, side="B", sym="Device:D_Schottky",

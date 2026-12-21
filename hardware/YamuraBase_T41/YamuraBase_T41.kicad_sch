@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "YamuraLog base board - Teensy 4.1")
-		(date "2026-12-20")
+		(date "2026-12-21")
 		(rev "A")
 		(company "Yamura Motors LLC")
 		(comment 1 "2-layer through-hole base: Teensy 4.1, 5V/3V3 switchers, SN65HVD230 CAN breakout, Mini-Fit Jr bus, 2x25 daughter header")
@@ -8107,7 +8107,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical"
+			"Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal"
 			(at 30.48 203.2 0)
 			(hide yes)
 			(effects
@@ -8225,7 +8225,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical"
+			"Connector_Molex:Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal"
 			(at 30.48 228.6 0)
 			(hide yes)
 			(effects
@@ -8399,7 +8399,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical"
+			"Connector_Molex:Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal"
 			(at 30.48 251.46 0)
 			(hide yes)
 			(effects

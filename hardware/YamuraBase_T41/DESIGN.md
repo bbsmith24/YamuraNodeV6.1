@@ -32,7 +32,7 @@ scripted flow (`gen/design.py` → schematic → netlist → board → grid rout
 | Block | Parts | Notes |
 |---|---|---|
 | Teensy 4.1 | 2 × 1x24 female sockets | USB at one board edge, microSD slot at the opposite edge (hub card swap) |
-| 12 V in | J1 Molex Mini-Fit Jr 2-pin header (5566-02A), D1 1N5822 | for the hub, or a node powered on its own; a pigtail runs to a panel quick-connect |
+| 12 V in | J1 Molex Mini-Fit Jr 2-pin right-angle header (5569-02A2), D1 1N5822 | for the hub, or a node powered on its own; a pigtail runs to a panel quick-connect |
 | Bus power in | D2 1N5822 from the bus +12V pin | nodes are powered from the bus; D1/D2 diode-OR onto +12V |
 | Bus power out | F1 1.1 A PTC + **JP1 "FEED BUS"** | close on the hub only: +12V → F1 → bus +12V |
 | Transient clamp | D3 1.5KE20A on +12V, C 47 µF 35 V + 100 nF | same as the hub |
@@ -41,7 +41,7 @@ scripted flow (`gen/design.py` → schematic → netlist → board → grid rout
 | Teensy 3V3 hold-up | 220 µF low-ESR + 10 µF on the Teensy's 3V3 pin | hub rev C fix for SD hot-insert; this rail is NOT on the header |
 | CAN3 | 1x6 socket for the generic SN65HVD230 "VP230" breakout: **3V3, GND, CTX, CRX, CANH, CANL** (2.54 mm) | the user's modules (photo 2026-12-20); CANH/CANL go straight through the socket, no flying wires. The module's **R2 (next to CANH/CANL) is its 120 Ω terminator: remove it** |
 | Termination | **none on the board**: external DB9 terminator plug | see Termination below |
-| CAN bus | J3, J4 Molex Mini-Fit Jr 2x2 headers (5566-04A), in parallel (pass-through) | **replaces the DB9s** (see CAN bus connectors below); each wired by a short pigtail to a Mini-Fit Jr panel-mount connector |
+| CAN bus | J3, J4 Molex Mini-Fit Jr 2x2 right-angle headers (5569-04A2), in parallel (pass-through) | **replaces the DB9s** (see CAN bus connectors below); each wired by a short pigtail to a Mini-Fit Jr panel-mount connector |
 | Power LED | 3 mm LED + 1 k on +5V | optional, shows the box is powered |
 | Daughter header | J5 2x25, 2.54 mm | see the pinout table below |
 | Mounting | 4 × M3 on a 102 × 54.88 mm pattern (the hub display's holes); board 109 × 68 mm | shared by the box standoffs (below), the daughter standoffs (above) and, on the hub, the display standoffs: one set of screw axes |
@@ -197,4 +197,8 @@ Totals: 40 signals (every Teensy 4.1 edge pin except CAN3), 8 UARTs (Serial1-8),
 7. **OBD-II second transceiver** on the OBD daughter, not the base.
 8. **Holes (2026-12-20, from the hub daughter layout):** on the display's 102 × 54.88 mm pattern, base 109 mm wide.
    The first layout (93 × 61 at the corners of a 100 mm board) put the stack hardware within 5.4 mm of the display's.
-9. **Location:** `YamuraNodeV6.1/hardware/YamuraBase_T41` (not confirmed; easy to move).
+9. **Right-angle Mini-Fit headers (2026-12-21):** J1, J3, J4 are 5569-xxA2 (peg lock) at the left edge, facing
+   out, instead of vertical 5566s. The mated vertical plugs stood about 25 mm off the back and set the
+   box height. Right-angle headers bring that down to the socketed Teensy, about 12 mm, which takes the hub
+   box from about 60 mm to about 48 mm tall. The flanged 5569-xxA1 are too wide for all three to fit between the holes.
+10. **Location:** `YamuraNodeV6.1/hardware/YamuraBase_T41` (not confirmed; easy to move).

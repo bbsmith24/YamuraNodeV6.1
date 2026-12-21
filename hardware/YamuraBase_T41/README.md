@@ -26,7 +26,7 @@ the box standoffs underneath.
 
 - **Teensy 4.1 (A1)** on female headers, USB at the top edge, microSD slot at the bottom edge.
   J5 sits between the Teensy's two rows: its pin tails go into the gap under the socketed Teensy.
-- **12 V in (J1):** Molex Mini-Fit Jr 2-pin (5566-02A), pin 1 +12V, pin 2 GND. A pigtail runs to
+- **12 V in (J1):** Molex Mini-Fit Jr 2-pin right-angle (5569-02A2, peg lock), pin 1 +12V, pin 2 GND. A pigtail runs to
   the box's panel quick-connect. D1 (1N5822) gives reverse-polarity protection.
 - **Bus power in:** D2 (1N5822) from the bus +12V pin, so a node runs from the bus alone. D1 and D2 diode-OR onto +12V.
 - **Bus power out:** F1 (1.1 A PTC) and **JP1 "FEED BUS"**. Close JP1 on the **hub only**: it feeds
@@ -39,8 +39,8 @@ the box standoffs underneath.
 - **CAN FD (A2):** 1x6 socket for the generic SN65HVD230 "VP230" breakout, pin order **3V3, GND,
   CTX, CRX, CANH, CANL**. FlexCAN_T4FD<CAN3> on Teensy pins 30 (CRX3) and 31 (CTX3).
   The module's body sits over the zone marked on the back fab layer, beside the socket; nothing tall is placed there.
-- **CAN bus (J3, J4):** two Molex Mini-Fit Jr 2x2 (5566-04A) in parallel (bus in / bus out), each on
-  a pigtail to a Mini-Fit Jr panel connector:
+- **CAN bus (J3, J4):** two Molex Mini-Fit Jr 2x2 right-angle (5569-04A2, peg lock) in parallel (bus in / bus
+  out), each on a pigtail to a Mini-Fit Jr panel connector:
 
   | Pin | Signal |
   |---|---|
@@ -48,6 +48,12 @@ the box standoffs underneath.
   | 2 | CAN_L |
   | 3 | +12V bus |
   | 4 | GND |
+
+- **Connector edge:** J1, J3 and J4 are right-angle headers in a row on the left edge (seen from
+  the top), mating faces 0.5 mm in from the edge. The plugs go in sideways, so nothing on the back stands
+  taller than the socketed Teensy (about 12 mm). Leave about 25 mm in the box beside that edge
+  for the mated plugs and the pigtail bends. The peg-lock versions are used because the flanged ones
+  (5569-xxA1) are too wide for all three to fit between the mounting holes.
 
 - **Power LED (D4, R1)** on +5V.
 - **J5 daughter header:** header pin = **Teensy pin + 7** for Teensy pins 0-29, **+ 5** for 32-41.

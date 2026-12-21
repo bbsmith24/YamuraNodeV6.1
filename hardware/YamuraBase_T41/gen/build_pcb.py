@@ -216,7 +216,7 @@ def main():
     text(board, "1", D.J5_POS[0], 1.7, 0.8, F)
     # back: title and assembly notes (mirrored so they read correctly from the back)
     text(board, D.TITLE + "  rev " + D.REV, 40.0, 66.0, 1.2, B)
-    text(board, "Remove module R2 (120R)", 36.25, 47.5, 0.8, B)
+    text(board, "Remove module R2 (120R)", 37.25, 47.5, 0.8, B)
     text(board, "1 CANH  2 CANL", 11.5, 54.0, 0.8, B)
     text(board, "3 +12V  4 GND", 11.5, 55.6, 0.8, B)
     text(board, "JP1: hub only", 22.5, 57.2, 0.8, B, just=pcbnew.GR_TEXT_H_ALIGN_LEFT)
