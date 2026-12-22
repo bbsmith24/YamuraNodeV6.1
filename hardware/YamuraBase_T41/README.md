@@ -29,7 +29,7 @@ the box standoffs underneath.
 - **12 V in (J1):** Molex Mini-Fit Jr 2-pin right-angle (5569-02A2, peg lock), pin 1 +12V, pin 2 GND. A pigtail runs to
   the box's panel quick-connect. D1 (1N5822) gives reverse-polarity protection.
 - **Bus power in:** D2 (1N5822) from the bus +12V pin, so a node runs from the bus alone. D1 and D2 diode-OR onto +12V.
-- **Bus power out:** F1 (1.1 A PTC) and **JP1 "FEED BUS"**. Close JP1 on the **hub only**: it feeds
+- **Bus power out:** F1 (Bourns MF-R110, 1.1 A PTC; its footprint is KiCad's MF-RG1100, which has the same lead spacing) and **JP1 "FEED BUS"**. Close JP1 on the **hub only**: it feeds
   +12V to the bus. Leave it open on nodes.
 - **Clamp and filtering:** D3 (1.5KE20A TVS), C1 47 µF + C6 100 nF on +12V.
 - **5 V:** U1 R-78E5.0-1.0 (1 A switcher), C2 47 µF + C3 100 nF. Feeds the Teensy VIN and J5.

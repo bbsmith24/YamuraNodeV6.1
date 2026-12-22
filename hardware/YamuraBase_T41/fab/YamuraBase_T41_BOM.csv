@@ -9,7 +9,7 @@
 "D1,D2","1N5822","Diode_THT:D_DO-201AD_P15.24mm_Horizontal","2"
 "D3","1.5KE20A (TVS)","Diode_THT:D_DO-201AE_P5.08mm_Vertical_CathodeUp","1"
 "D4","LED 3mm (power)","LED_THT:LED_D3.0mm","1"
-"F1","MF-RG110 (1.1A PTC)","Fuse:Fuse_Bourns_MF-RG1100","1"
+"F1","MF-R110 (1.1A PTC)","Fuse:Fuse_Bourns_MF-RG1100","1"
 "J1","12V in (Mini-Fit Jr 2)","Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal","1"
 "J3","CAN bus A (Mini-Fit Jr 2x2)","Connector_Molex:Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal","1"
 "J4","CAN bus B (Mini-Fit Jr 2x2)","Connector_Molex:Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal","1"

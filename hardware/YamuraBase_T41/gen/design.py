@@ -122,7 +122,7 @@ PARTS = [
          pins={"1": "+12V", "2": "+12V_BUS"}),                    # bus power in
     dict(ref="D3", value="1.5KE20A (TVS)", fp="Diode_THT:D_DO-201AE_P5.08mm_Vertical_CathodeUp",
          pos=(52.0, 24.0), rot=0, side="B", sym="Device:D_TVS", pins={"1": "+12V", "2": "GND"}),
-    dict(ref="F1", value="MF-RG110 (1.1A PTC)", fp="Fuse:Fuse_Bourns_MF-RG1100", pos=(30.0, 62.0), rot=0,
+    dict(ref="F1", value="MF-R110 (1.1A PTC)", fp="Fuse:Fuse_Bourns_MF-RG1100", pos=(30.0, 62.0), rot=0,
          side="B", sym="Device:Polyfuse", pins={"1": "+12V", "2": "+12V_F"}),
     dict(ref="JP1", value="FEED BUS (hub only)", fp="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
          pos=(20.0, 55.0), rot=0, side="B", ref_pos=(20.0, 52.3), sym="Connector_Generic:Conn_01x02",
