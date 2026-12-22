@@ -226,6 +226,10 @@ def main():
         ol.Append(MM(x), MM(y))
     z.SetZoneName("antenna_keepout")
     board.Add(z)
+    # box-shaped 3D stand-ins for parts without a KiCad model (for STEP export)
+    sys.path.insert(0, os.path.join(os.path.dirname(PROJ), "3dmodels"))
+    import export_step
+    export_step.attach(board, D.NAME)
     pcbnew.SaveBoard(PCB, board)
     print("saved", PCB)
 

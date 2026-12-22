@@ -63,6 +63,9 @@ Height: header spacer 2.5 mm + module about 4.8 mm leaves about 3.7 mm above the
 - Solder J2 and C3 on the front; everything else on the underside.
 - The buttons and LEDs are panel-mounted: wire them to J3/J4 (buttons to GND; LED anodes to REC/GPS, cathodes to GND).
 
+## 3D models
+STEP files of this board and the whole hub stack are in `../step/`; see [3dmodels](../3dmodels/README.md).
+
 ## Regenerating
 From this folder:
 ```

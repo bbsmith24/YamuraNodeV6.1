@@ -199,6 +199,6 @@ Totals: 40 signals (every Teensy 4.1 edge pin except CAN3), 8 UARTs (Serial1-8),
    The first layout (93 × 61 at the corners of a 100 mm board) put the stack hardware within 5.4 mm of the display's.
 9. **Right-angle Mini-Fit headers (2026-12-21):** J1, J3, J4 are 5569-xxA2 (peg lock) at the left edge, facing
    out, instead of vertical 5566s. The mated vertical plugs stood about 25 mm off the back and set the
-   box height. Right-angle headers bring that down to the socketed Teensy, about 12 mm, which takes the hub
-   box from about 60 mm to about 48 mm tall. The flanged 5569-xxA1 are too wide for all three to fit between the holes.
+   box height. Right-angle headers bring that down to the socketed Teensy, about 16 mm, which makes the hub
+   box about 52 mm tall. The flanged 5569-xxA1 are too wide for all three to fit between the holes.
 10. **Location:** `YamuraNodeV6.1/hardware/YamuraBase_T41` (not confirmed; easy to move).

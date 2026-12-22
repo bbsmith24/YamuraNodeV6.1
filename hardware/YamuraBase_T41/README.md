@@ -51,7 +51,7 @@ the box standoffs underneath.
 
 - **Connector edge:** J1, J3 and J4 are right-angle headers in a row on the left edge (seen from
   the top), mating faces 0.5 mm in from the edge. The plugs go in sideways, so nothing on the back stands
-  taller than the socketed Teensy (about 12 mm). Leave about 25 mm in the box beside that edge
+  taller than the socketed Teensy (about 16 mm: socket 8.5, pin strip 2.5, board 1.6, USB 3). Leave about 25 mm in the box beside that edge
   for the mated plugs and the pigtail bends. The peg-lock versions are used because the flanged ones
   (5569-xxA1) are too wide for all three to fit between the mounting holes.
 
@@ -98,6 +98,9 @@ Daughter design notes:
   works; the pin order on the socket is what matters).
 - **Close JP1 on the hub only.**
 - **Solder J5 on the front,** everything else on the back.
+
+## 3D models
+STEP files for box design are in `../step/`; see [3dmodels](../3dmodels/README.md).
 
 ## Regenerating
 Everything here is generated from `gen/design.py`. Run from this folder:

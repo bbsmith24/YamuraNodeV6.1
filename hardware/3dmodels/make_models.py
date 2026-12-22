@@ -1,0 +1,167 @@
+"""Write simple box-shaped STEP stand-ins for the parts KiCad has no 3D model for, so the boards can
+be exported for box design (Fusion). Plain python, no CAD library needed.
+
+These are envelopes, not accurate models. Sizes marked (approx) are estimates to measure.
+
+Coordinates are the footprint's, front view: x right, y DOWN (as in KiCad's PCB editor), z up from
+the board surface the part is mounted on. The writer flips y for the 3D model.
+"""
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+PCB_GREEN, BLACK, GREY, SILVER = (0.05, 0.35, 0.2), (0.1, 0.1, 0.1), (0.35, 0.35, 0.38), (0.75, 0.75, 0.78)
+YELLOW, WHITE, RED, BLUE = (0.95, 0.75, 0.1), (0.9, 0.9, 0.85), (0.8, 0.2, 0.15), (0.05, 0.15, 0.45)
+
+SOCKET_H = 8.5      # 2.54 mm female header
+SPACER_H = 2.5      # plastic of the male header plugged into it
+SEAT = SOCKET_H + SPACER_H     # board surface to the plugged-in module's PCB = 11 mm
+T = 1.6             # PCB thickness
+
+# name -> list of (solid name, x0, y0, z0, x1, y1, z1, colour)
+MODELS = {
+    # Teensy 4.1, 61 x 17.8 mm, on two 1x24 sockets (the sockets are KiCad library models)
+    "Teensy41_board": [
+        ("Pin strip L", -8.89, -30.48, SOCKET_H, -6.35, 30.48, SEAT, BLACK),
+        ("Pin strip R", 6.35, -30.48, SOCKET_H, 8.89, 30.48, SEAT, BLACK),
+        ("Teensy 4.1 PCB", -8.89, -30.48, SEAT, 8.89, 30.48, SEAT + T, PCB_GREEN),
+        ("MCU", -6.0, -14.0, SEAT + T, 6.0, -2.0, SEAT + T + 1.4, BLACK),
+        ("Micro USB", -3.8, -31.5, SEAT + T, 3.8, -25.8, SEAT + T + 3.0, SILVER),
+        ("microSD slot", -6.0, 16.5, SEAT + T, 6.0, 30.9, SEAT + T + 1.6, SILVER),
+    ],
+    # SN65HVD230 "VP230" breakout on the 1x6 socket A2, which is on the back: local +x = board -x.
+    # Outline = CANMOD_ZONE in the base design.py (approx: measure the module).
+    "CANModule_VP230": [
+        ("Pin strip", -1.27, -1.27, SOCKET_H, 1.27, 13.97, SEAT, BLACK),
+        ("CAN module PCB", -19.5, -2.5, SEAT, 1.5, 17.0, SEAT + T, BLUE),
+        ("Module parts", -14.0, 2.0, SEAT + T, -5.0, 12.0, SEAT + T + 1.8, BLACK),
+    ],
+    # Mini-Fit Jr 5569 right-angle headers: outline from the KiCad footprint, height approx
+    "MiniFit_5569_2": [("Mini-Fit Jr 2-pin header", -2.7, -13.9, 0, 2.7, -1.1, 10.0, WHITE)],
+    "MiniFit_5569_4": [("Mini-Fit Jr 4-pin header", -2.7, -13.9, 0, 6.9, -1.1, 10.0, WHITE)],
+    # Mated plug and the room its wires need to turn: 25 mm from the header face in all (approx).
+    # Only added to the stack STEP.
+    "MiniFit_plug_2": [
+        ("2-pin plug (mated)", -2.7, -25.9, 0.2, 2.7, -13.9, 9.8, GREY),
+        ("2-pin wire bend room", -2.2, -38.9, 1.0, 2.2, -25.9, 9.0, RED)],
+    "MiniFit_plug_4": [
+        ("4-pin plug (mated)", -2.7, -25.9, 0.2, 6.9, -13.9, 9.8, GREY),
+        ("4-pin wire bend room", -2.2, -38.9, 1.0, 6.4, -25.9, 9.0, RED)],
+    # Bourns MF-R110 (1.1 A hold): 8.9 mm wide, 14.0 mm tall, 3.0 mm thick max
+    "PTC_MF-R110": [("PTC 1.1 A", -1.9, -0.9, 0, 7.0, 2.1, 14.0, YELLOW)],
+    # AirLift 4201, 33.0 x 31.8 mm, flat on the daughter's underside: local +x = board -x
+    "AirLift_4201": [
+        ("AirLift PCB", -1.3, -2.53, SPACER_H, 30.5, 30.47, SPACER_H + T, BLACK),
+        ("ESP32 module", 5.0, 5.0, SPACER_H + T, 30.5, 23.0, SPACER_H + 4.8, SILVER),
+    ],
+    # MSP4031 display in J2 (footprint rotated 180, so local = J2 - board). PCB 108 x 60.88, LCD
+    # 94.57 x 60.88 x 2.5 + touch glass 1.35 (LCD wiki); glass assumed centred along the length.
+    "Display_MSP4031": [
+        ("Display pin strip", -1.27, -1.27, SOCKET_H, 1.27, 34.29, SEAT, BLACK),
+        ("Display PCB", -106.0, -13.93, SEAT, 2.0, 46.95, SEAT + T, PCB_GREEN),
+        ("LCD", -99.285, -13.93, SEAT + T, -4.715, 46.95, SEAT + T + 2.5, SILVER),
+        ("Touch glass", -99.285, -13.93, SEAT + T + 2.5, -4.715, 46.95, SEAT + T + 3.85, BLACK),
+        ("Active area", -93.76, -11.33, SEAT + T + 3.85, -10.24, 44.35, SEAT + T + 3.9, BLUE),
+    ],
+    # 11 mm M3 standoff, 5.5 mm across flats, shown square. Origin = screw axis. Stack STEP only.
+    "Standoff_11mm": [("M3 standoff 11 mm", -2.75, -2.75, 0, 2.75, 2.75, 11.0, SILVER)],
+}
+
+
+class Step:
+    def __init__(self): self.e = []
+
+    def add(self, s):
+        self.e.append(s); return "#%d" % len(self.e)
+
+    def pt(self, p): return self.add("CARTESIAN_POINT('',(%.5f,%.5f,%.5f))" % p)
+    def dr(self, d): return self.add("DIRECTION('',(%.1f,%.1f,%.1f))" % d)
+
+    def axis(self, p, z, x):
+        return self.add("AXIS2_PLACEMENT_3D('',%s,%s,%s)" % (self.pt(p), self.dr(z), self.dr(x)))
+
+    def box(self, name, lo, hi):
+        """Closed box solid with shared edges and outward faces."""
+        P = {(i, j, k): ((lo, hi)[i][0], (lo, hi)[j][1], (lo, hi)[k][2])
+             for i in (0, 1) for j in (0, 1) for k in (0, 1)}
+        vert = {c: self.add("VERTEX_POINT('',%s)" % self.pt(p)) for c, p in P.items()}
+        edge = {}
+        for c in P:
+            for ax in range(3):
+                if c[ax] == 0:
+                    c2 = tuple(1 if a == ax else c[a] for a in range(3))
+                    d = tuple(1.0 if a == ax else 0.0 for a in range(3))
+                    vec = self.add("VECTOR('',%s,1.)" % self.dr(d))
+                    line = self.add("LINE('',%s,%s)" % (self.pt(P[c]), vec))
+                    edge[(c, c2)] = self.add("EDGE_CURVE('',%s,%s,%s,.T.)" % (vert[c], vert[c2], line))
+        faces = []
+        for ax in range(3):
+            u, v = (ax + 1) % 3, (ax + 2) % 3        # u x v = +ax
+            for s in (0, 1):
+                def corner(a, b):
+                    c = [0, 0, 0]; c[ax], c[u], c[v] = s, a, b
+                    return tuple(c)
+                loop = [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)]
+                if s == 0: loop.reverse()            # counter-clockwise seen from outside
+                oe = []
+                for a, b in zip(loop, loop[1:] + loop[:1]):
+                    fwd = (a, b) in edge
+                    oe.append(self.add("ORIENTED_EDGE('',*,*,%s,%s)" % (edge[(a, b) if fwd else (b, a)],
+                                                                      ".T." if fwd else ".F.")))
+                el = self.add("EDGE_LOOP('',(%s))" % ",".join(oe))
+                bound = self.add("FACE_OUTER_BOUND('',%s,.T.)" % el)
+                n = tuple((1.0 if s else -1.0) if a == ax else 0.0 for a in range(3))
+                x = tuple(1.0 if a == u else 0.0 for a in range(3))
+                plane = self.add("PLANE('',%s)" % self.axis(P[loop[0]], n, x))
+                faces.append(self.add("ADVANCED_FACE('',(%s),%s,.T.)" % (bound, plane)))
+        shell = self.add("CLOSED_SHELL('',(%s))" % ",".join(faces))
+        return self.add("MANIFOLD_SOLID_BREP('%s',%s)" % (name, shell))
+
+    def colour(self, solid, rgb):
+        c = self.add("COLOUR_RGB('',%.3f,%.3f,%.3f)" % rgb)
+        f = self.add("FILL_AREA_STYLE_COLOUR('',%s)" % c)
+        f = self.add("FILL_AREA_STYLE('',(%s))" % f)
+        f = self.add("SURFACE_STYLE_FILL_AREA(%s)" % f)
+        f = self.add("SURFACE_SIDE_STYLE('',(%s))" % f)
+        f = self.add("SURFACE_STYLE_USAGE(.BOTH.,%s)" % f)
+        f = self.add("PRESENTATION_STYLE_ASSIGNMENT((%s))" % f)
+        return self.add("STYLED_ITEM('color',(%s),%s)" % (f, solid))
+
+
+def write(name, solids):
+    s = Step()
+    app = s.add("APPLICATION_CONTEXT('core data for automotive mechanical design processes')")
+    s.add("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,%s)" % app)
+    pc = s.add("PRODUCT_CONTEXT('',%s,'mechanical')" % app)
+    prod = s.add("PRODUCT('%s','%s','',(%s))" % (name, name, pc))
+    s.add("PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(%s))" % prod)
+    form = s.add("PRODUCT_DEFINITION_FORMATION('','',%s)" % prod)
+    pdc = s.add("PRODUCT_DEFINITION_CONTEXT('part definition',%s,'design')" % app)
+    pdef = s.add("PRODUCT_DEFINITION('design','',%s,%s)" % (form, pdc))
+    shape = s.add("PRODUCT_DEFINITION_SHAPE('','',%s)" % pdef)
+    mm = s.add("(LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.))")
+    rad = s.add("(NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.))")
+    sr = s.add("(NAMED_UNIT(*) SI_UNIT($,.STERADIAN.) SOLID_ANGLE_UNIT())")
+    unc = s.add("UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-05),%s,'distance_accuracy_value','')" % mm)
+    ctx = s.add("(GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((%s)) "
+                "GLOBAL_UNIT_ASSIGNED_CONTEXT((%s,%s,%s)) REPRESENTATION_CONTEXT('',''))" % (unc, mm, rad, sr))
+    items, styles = [s.axis((0., 0., 0.), (0., 0., 1.), (1., 0., 0.))], []
+    for nm, x0, y0, z0, x1, y1, z1, rgb in solids:
+        assert x0 < x1 and y0 < y1 and z0 < z1, (name, nm)
+        b = s.box(nm, (x0, -y1, z0), (x1, -y0, z1))
+        items.append(b); styles.append(s.colour(b, rgb))
+    rep = s.add("ADVANCED_BREP_SHAPE_REPRESENTATION('%s',(%s),%s)" % (name, ",".join(items), ctx))
+    s.add("SHAPE_DEFINITION_REPRESENTATION(%s,%s)" % (shape, rep))
+    s.add("MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(%s),%s)" % (",".join(styles), ctx))
+    out = ["ISO-10303-21;", "HEADER;", "FILE_DESCRIPTION(('box stand-in, not an accurate model'),'2;1');",
+           "FILE_NAME('%s.step','2026-12-22T00:00:00',(''),(''),'make_models.py','','');" % name,
+           "FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));", "ENDSEC;", "DATA;"]
+    out += ["#%d=%s;" % (i + 1, e) for i, e in enumerate(s.e)] + ["ENDSEC;", "END-ISO-10303-21;", ""]
+    with open(os.path.join(HERE, name + ".step"), "w", encoding="ascii", newline="\n") as f:
+        f.write("\n".join(out))
+
+
+if __name__ == "__main__":
+    for n, solids in MODELS.items():
+        write(n, solids)
+    print("wrote", len(MODELS), "models")

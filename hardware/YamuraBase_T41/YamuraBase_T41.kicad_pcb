@@ -1489,7 +1489,7 @@
 			(uuid "a7a17c24-bd75-42b1-8938-c50bea381117")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal.step"
+		(model "${KIPRJMOD}/../3dmodels/MiniFit_5569_2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1990,6 +1990,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/../3dmodels/CANModule_VP230.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Fuse:Fuse_Bourns_MF-RG1100"
 		(layer "B.Cu")
@@ -2174,7 +2185,7 @@
 			(uuid "dcd036f1-66b6-4c65-ba97-c08024e6aa27")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_Bourns_MF-RG1100.step"
+		(model "${KIPRJMOD}/../3dmodels/PTC_MF-R110.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2690,7 +2701,7 @@
 			(uuid "5cf9a7b9-3f34-413c-b741-085985d36013")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal.step"
+		(model "${KIPRJMOD}/../3dmodels/MiniFit_5569_4.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7801,7 +7812,7 @@
 			(uuid "a4f6866e-978e-4dc6-84b1-e616d97435d7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal.step"
+		(model "${KIPRJMOD}/../3dmodels/MiniFit_5569_4.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13248,6 +13259,39 @@
 			(uuid "6f0a9c0f-92dd-44e3-81ed-80f05f51a050")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x24_P2.54mm_Vertical.step"
+			(offset
+				(xyz -7.62 29.21 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x24_P2.54mm_Vertical.step"
+			(offset
+				(xyz 7.62 29.21 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/../3dmodels/Teensy41_board.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(gr_line
 		(start 0.5 0.5)

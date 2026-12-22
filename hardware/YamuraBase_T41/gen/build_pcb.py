@@ -221,6 +221,10 @@ def main():
     text(board, "3 +12V  4 GND", 11.5, 55.6, 0.8, B)
     text(board, "JP1: hub only", 22.5, 57.2, 0.8, B, just=pcbnew.GR_TEXT_H_ALIGN_LEFT)
     text(board, "Cut Teensy VUSB-VIN pad", D.TEENSY_X, 66.7, 0.8, B)
+    # box-shaped 3D stand-ins for parts without a KiCad model (for STEP export)
+    sys.path.insert(0, os.path.join(os.path.dirname(PROJ), "3dmodels"))
+    import export_step
+    export_step.attach(board, D.NAME)
     pcbnew.SaveBoard(PCB, board)
     print("saved", PCB)
 
