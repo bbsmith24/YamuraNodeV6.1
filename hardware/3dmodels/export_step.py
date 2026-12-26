@@ -5,6 +5,7 @@ Run with KiCad's python, after make_models.py:
 Writes, in hardware/step/:
     YamuraBase_T41.step, YamuraHubDaughter_T41.step   each board with its parts
     YamuraHub_stack.step                              base + daughter + display + standoffs + plugs
+    YamuraADDaughter_T41.step                         the A/D node's daughter with its parts
     YamuraHubSB_T41.step                              the single-board hub with its parts and display
     YamuraHubSB_box.step                              the same + display standoffs and plugs (for the box)
 Origin of all: the board's top-left corner (the stack: the daughter's), z = 0 at the board's back.
@@ -40,6 +41,9 @@ MODELS = {
         "J1": (False, [(HEADER50, (84.27, -3.81, -1.6), (0, 180, 0))]),
         "J2": (True, [(OURS % "Display_MSP4031", (0, 0, 0), (0, 0, 0))]),
         "A1": (True, [(OURS % "AirLift_4201", (0, 0, 0), (0, 0, 0))]),
+    },
+    "YamuraADDaughter_T41": {
+        "J1": (False, [(HEADER50, (84.27, -3.81, -1.6), (0, 180, 0))]),
     },
     "YamuraHubSB_T41": {
         "A1": (False, [(OURS % "Teensy41_LP", (0, 0, 0), (0, 0, 0))]),

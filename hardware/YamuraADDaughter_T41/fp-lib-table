@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "YamuraADD")(type "KiCad")(uri "${KIPRJMOD}/YamuraADD.pretty")(options "")(descr "YamuraLog A/D daughter project footprints"))
+)

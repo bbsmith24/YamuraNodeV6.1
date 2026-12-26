@@ -182,6 +182,29 @@ Totals: 40 signals (every Teensy 4.1 edge pin except CAN3), 8 UARTs (Serial1-8),
 - Current budget: +5V and +3V3 are 1 A each from separate switchers; the Teensy takes
   ~100 mA of the 5 V.
 
+## Node boxes (decided 2026-12-26: base + daughter)
+
+Every node uses this base board with a daughter on J5. The hub has its own single board instead
+(`YamuraHubSB_T41`), to keep its box low. On nodes leave **JP1 open**: they're powered from the bus.
+
+Ten node types need four daughter designs, each fitted only with the parts its node uses:
+
+| Daughter (proposed) | Nodes | On the daughter | Teensy pins |
+|---|---|---|---|
+| **Sensor** | Accel, GPS, GPSRTK, IRTire, BT | I2C connector + pull-ups, sensor mounting, ESP32 socket (GPSRTK, BT) with 1 k in series on the data lines, status LED outputs | I2C 18/19, Serial2 7/8, ESP32 EN 2, LEDs 13/22 |
+| **A/D** ([YamuraADDaughter_T41](../YamuraADDaughter_T41/README.md), designed) | AD | 8 analog/digital inputs; jumpers per port for sensor supply (3.3/5/12 V), range and pull-up | 14-21, LED 13 |
+| **Pulse** | Speed, RPM | 4 wheel-speed inputs, node ID jumpers, H11L1 tach opto, shift-light transistor | 5-8, 1/2/3, 9 |
+| **OBD-II** | OBDII | second SN65HVD230 module (terminator removed), connector to the car's CAN | CAN1 22/23 |
+| none | Analyze | base board alone | - |
+
+- **Pin 5 is wheel input 0 on Speed and the tach input on RPM.** Fit the parts for one or the other, or add a jumper.
+- **Firmware:** pin numbers don't change, but AD, Accel, GPS, IRTire, Speed, RPM, OBDII and BT still build for
+  `teensy40`. Each must be built for `teensy41` when it moves to this base.
+- **On hold (2026-12-26):** the Sensor daughter, until the GPS and RTK modules are chosen. The IMU's LSM9DS1 breakout is
+  discontinued; proposed replacement: Adafruit 4502 (ISM330DHCX, 6-axis). The firmware never used the magnetometer.
+- **Still needed before layout:** the sensor and ESP32 modules' sizes and pin orders; the wheel-speed sensors'
+  supply and output voltages (Teensy inputs are 3.3 V only); the panel connectors for the sensor cables.
+
 ## Decisions (agreed with the user 2026-12-20)
 
 1. **Header:** 2x25 with every Teensy pin except CAN3.
