@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "YamuraHubSB")(type "KiCad")(uri "${KIPRJMOD}/YamuraHubSB.kicad_sym")(options "")(descr "YamuraLog single-board hub project symbols"))
+)

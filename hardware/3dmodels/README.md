@@ -4,6 +4,9 @@
 the mated Mini-Fit plugs with their wire-bend room (red). Insert it into Fusion and draw the box
 around it. `../step/YamuraBase_T41.step` and `../step/YamuraHubDaughter_T41.step` are the boards alone.
 
+`../step/YamuraHubSB_box.step` is the same for the single-board hub (`YamuraHubSB_T41`), on 5 mm sockets.
+The `_LP` and `_flat` stand-ins are its low-profile versions.
+
 KiCad has no 3D models for some parts, so `make_models.py` draws them as plain boxes. They're
 envelopes, not accurate models.
 

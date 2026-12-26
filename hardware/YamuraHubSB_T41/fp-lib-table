@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "YamuraHubSB")(type "KiCad")(uri "${KIPRJMOD}/YamuraHubSB.pretty")(options "")(descr "YamuraLog single-board hub project footprints"))
+)

@@ -68,6 +68,30 @@ MODELS = {
 }
 
 
+# ---- low-profile versions for the single-board hub (YamuraHubSB_T41): 5 mm sockets, seat at 7.5 mm.
+# These include their sockets (KiCad's library sockets are 8.5 mm).
+LP_SOCKET_H = 5.0
+
+
+def low_profile(name, sockets, lift):
+    """Copy of a stand-in moved up by `lift` (negative = down) onto 5 mm sockets."""
+    return ([("Socket %d" % (i + 1), x0, y0, 0, x1, y1, LP_SOCKET_H, BLACK) for i, (x0, y0, x1, y1) in enumerate(sockets)]
+            + [(n, x0, y0, z0 + lift, x1, y1, z1 + lift, c) for n, x0, y0, z0, x1, y1, z1, c in MODELS[name]])
+
+
+_down = LP_SOCKET_H - SOCKET_H
+MODELS.update({
+    "Teensy41_LP": low_profile("Teensy41_board", [(-8.89, -30.48, -6.35, 30.48), (6.35, -30.48, 8.89, 30.48)], _down),
+    "CANModule_VP230_LP": low_profile("CANModule_VP230", [(-1.27, -1.27, 1.27, 13.97)], _down),
+    "Display_MSP4031_LP": low_profile("Display_MSP4031", [(-1.27, -1.27, 1.27, 34.29)], _down),
+    "AirLift_4201_LP": low_profile("AirLift_4201", [(-1.27, -1.27, 1.27, 29.21)], LP_SOCKET_H)
+                       + [("Pin strip", -1.27, -1.27, LP_SOCKET_H, 1.27, 29.21, LP_SOCKET_H + SPACER_H, BLACK)],
+    # leads bent so the body lies flat
+    "PTC_MF-R110_flat": [("PTC 1.1 A", -1.9, -15.4, 0.5, 7.0, -1.4, 3.5, YELLOW)],
+    "Standoff_7mm5": [("M3 standoff 7.5 mm", -2.75, -2.75, 0, 2.75, 2.75, LP_SOCKET_H + SPACER_H, SILVER)],
+})
+
+
 class Step:
     def __init__(self): self.e = []
 

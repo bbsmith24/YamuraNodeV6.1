@@ -1,11 +1,13 @@
-"""Attach the stand-in 3D models to both boards and export STEP files for box design.
+"""Attach the stand-in 3D models to the boards and export STEP files for box design.
 Run with KiCad's python, after make_models.py:
-    "C:/Program Files/KiCad/10.0/bin/python.exe" 3dmodels/export_step.py
+    "C:/Program Files/KiCad/10.0/bin/python.exe" 3dmodels/export_step.py [board name ...]   (default: all)
 
 Writes, in hardware/step/:
     YamuraBase_T41.step, YamuraHubDaughter_T41.step   each board with its parts
     YamuraHub_stack.step                              base + daughter + display + standoffs + plugs
-Origin of all three: the board's top-left corner (the stack: the daughter's), z = 0 at the board's back.
+    YamuraHubSB_T41.step                              the single-board hub with its parts and display
+    YamuraHubSB_box.step                              the same + display standoffs and plugs (for the box)
+Origin of all: the board's top-left corner (the stack: the daughter's), z = 0 at the board's back.
 
 Only the 3D model links in the .kicad_pcb files change; copper, holes and silkscreen don't. Each
 board's build_pcb.py calls attach() too, so a rebuild keeps the models.
@@ -38,6 +40,16 @@ MODELS = {
         "J1": (False, [(HEADER50, (84.27, -3.81, -1.6), (0, 180, 0))]),
         "J2": (True, [(OURS % "Display_MSP4031", (0, 0, 0), (0, 0, 0))]),
         "A1": (True, [(OURS % "AirLift_4201", (0, 0, 0), (0, 0, 0))]),
+    },
+    "YamuraHubSB_T41": {
+        "A1": (False, [(OURS % "Teensy41_LP", (0, 0, 0), (0, 0, 0))]),
+        "A2": (False, [(OURS % "CANModule_VP230_LP", (0, 0, 0), (0, 0, 0))]),
+        "A3": (False, [(OURS % "AirLift_4201_LP", (0, 0, 0), (0, 0, 0))]),
+        "J1": (False, [(OURS % "MiniFit_5569_2", (0, 0, 0), (0, 0, 0))]),
+        "J2": (False, [(OURS % "Display_MSP4031_LP", (0, 0, 0), (0, 0, 0))]),
+        "J3": (False, [(OURS % "MiniFit_5569_4", (0, 0, 0), (0, 0, 0))]),
+        "J4": (False, [(OURS % "MiniFit_5569_4", (0, 0, 0), (0, 0, 0))]),
+        "F1": (False, [(OURS % "PTC_MF-R110_flat", (0, 0, 0), (0, 0, 0))]),
     },
 }
 
@@ -87,7 +99,8 @@ def temp_copy(name, extra):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name in MODELS:
+    names = sys.argv[1:] or list(MODELS)
+    for name in names:
         pcb = os.path.join(HW, name, name + ".kicad_pcb")
         board = pcbnew.LoadBoard(pcb)
         attach(board, name)
@@ -97,6 +110,14 @@ def main():
     def plugs(board):
         for ref, n in (("J1", 2), ("J3", 4), ("J4", 4)):
             add_model(board.FindFootprintByReference(ref), OURS % ("MiniFit_plug_%d" % n), (0, 0, 0), (0, 0, 0))
+
+    def display_standoffs(board):
+        plugs(board)
+        for i in range(4):
+            add_model(board.FindFootprintByReference("H%d" % (i + 1)), OURS % "Standoff_7mm5", (0, 0, 0), (0, 0, 0))
+    if "YamuraHubSB_T41" in names:
+        export(temp_copy("YamuraHubSB_T41", display_standoffs), os.path.join(OUT, "YamuraHubSB_box.step"))
+    if not {"YamuraBase_T41", "YamuraHubDaughter_T41"} & set(names): return
     base = os.path.join(HW, "YamuraBase_T41", "gen", "out", "base_for_stack.step")
     export(temp_copy("YamuraBase_T41", plugs), base)
 

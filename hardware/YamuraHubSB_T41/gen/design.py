@@ -1,0 +1,168 @@
+"""YamuraLog hub - single board: Teensy 4.1 + AirLift + 5 V / 3.3 V + CAN transceiver + display socket.
+
+Single source of truth for parts, placement and connectivity (same scripted flow as YamuraBase_T41).
+Replaces the base + hub daughter stack where box height matters. Pins from YamuraHubV6.1 src/main.h
+(teensy41 branch), so the hub firmware runs unchanged.
+
+Layout (coordinates are the top view, display side):
+  * FRONT: only the display socket J2. The MSP4031 display covers the whole board on 4 shared M3 holes.
+  * BACK: everything else, no taller than about 12.5 mm (low-profile 5 mm sockets, fuse folded flat).
+  * BOTTOM long edge: 12 V and CAN connectors, and the panel button / LED headers, all right-angle,
+    so the wires go into the lid strip below the display, where the buttons and LEDs are.
+  * microSD slot at the top edge, USB at the bottom edge.
+"""
+
+BOARD_W, BOARD_H = 122.0, 68.0          # display 108 x 60.88 + margins (as the hub daughter)
+TITLE = "YamuraLog hub - single board"
+REV = "A"
+NAME = "YamuraHubSB_T41"
+LIB = "YamuraHubSB"
+
+KLIB = "C:/Program Files/KiCad/10.0/share/kicad/footprints/"
+
+# Net classes: (track width mm, nets)
+NETCLASS = {
+    "Power12": (1.0, ["+12V_IN", "+12V", "+12V_BUS"]),
+    "Power5":  (0.8, ["+5V"]),
+    "Power3":  (0.5, ["+3V3", "+3V3_T"]),
+    "Gnd":     (0.6, ["GND"]),
+}
+SIGNAL_W = 0.3
+CLEARANCE = 0.2
+POWER_NETS = ["+12V_IN", "+12V", "+12V_BUS", "+5V", "+3V3", "+3V3_T"]
+
+# ---------------------------------------------------------------------------
+# Teensy 4.1 pinout, DIP-style numbering of the 48 edge pins (top view, USB up):
+# left row top->bottom = 1..24, right row bottom->top = 25..48
+TEENSY_LEFT = ["GND", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12",
+               "3V3", "24", "25", "26", "27", "28", "29", "30", "31", "32"]
+TEENSY_RIGHT_TOP_DOWN = ["VIN", "GND", "3V3", "23", "22", "21", "20", "19", "18", "17", "16",
+                         "15", "14", "13", "GND", "41", "40", "39", "38", "37", "36", "35", "34", "33"]
+TEENSY_PINS = {}            # pad number -> name
+for i, n in enumerate(TEENSY_LEFT):
+    TEENSY_PINS[str(i + 1)] = n
+for k, n in enumerate(TEENSY_RIGHT_TOP_DOWN):
+    TEENSY_PINS[str(48 - k)] = n
+
+TEENSY_NETS = {"VIN": "+5V", "3V3": "+3V3_T", "GND": "GND",      # +3V3_T: the Teensy's own 3.3 V, local
+    "2": "TFT_DC", "4": "TFT_RST", "15": "TFT_CS",
+    "5": "WIFI_CS", "6": "WIFI_RST", "9": "WIFI_BUSY",
+    "11": "MOSI", "12": "MISO", "13": "SCK",
+    "16": "BTN_SELECT", "17": "BTN_UP", "18": "BTN_DOWN",
+    "21": "LED_REC_DRV", "22": "LED_GPS_DRV",
+    "30": "CAN_RX", "31": "CAN_TX"}               # FlexCAN_T4FD<CAN3>
+teensy_pinnets = {num: TEENSY_NETS[n] for num, n in TEENSY_PINS.items() if n in TEENSY_NETS}
+
+# ---------------------------------------------------------------------------
+# Display MSP4031: PCB 108 x 60.88, M3 holes 3.0 mm in from each edge, 14-pin header 2.0 mm in from
+# the left short edge, centred, pin 1 (VCC) nearest the bottom edge (front view)
+DISP_W, DISP_H = 108.0, 60.88
+DISP_X0, DISP_Y0 = (BOARD_W - DISP_W) / 2, (BOARD_H - DISP_H) / 2
+DISP_HOLES = [(DISP_X0 + 3.0, DISP_Y0 + 3.0), (DISP_X0 + 105.0, DISP_Y0 + 3.0),
+              (DISP_X0 + 3.0, DISP_Y0 + 57.88), (DISP_X0 + 105.0, DISP_Y0 + 57.88)]
+DISP_HDR_X, DISP_HDR_PIN1_Y = DISP_X0 + 2.0, DISP_Y0 + 13.93 + 33.02
+SUPPORT_HOLE = (65.4, 62.0)              # fifth M3 hole between the connectors: takes the plug-in force
+
+# AirLift 33.0 x 31.8 mm, socketed on the back; header assumed along the edge opposite the antenna.
+# Antenna end at the left board edge, no copper under it.
+AIRLIFT_X, AIRLIFT_PIN1_Y = 33.02, 20.32
+_ay = AIRLIFT_PIN1_Y + 13.97
+AIRLIFT_BODY = (AIRLIFT_X - 31.8 + 1.3, _ay - 16.5, AIRLIFT_X + 1.3, _ay + 16.5)
+KEEPOUTS = [(0.0, AIRLIFT_BODY[1], 7.3, AIRLIFT_BODY[3])]
+
+TEENSY_X, TEENSY_Y = 96.52, 31.75
+CANMOD_X, CANMOD_Y = 39.37, 25.4
+CANMOD_ZONE = (CANMOD_X + 1.8, CANMOD_Y - 2.5, CANMOD_X + 19.5, CANMOD_Y + 17.0)
+
+# Side "B" parts are flipped (mirrored in x) after rotating. A pad at local (lx, ly) lands at
+# rot 0: (-lx, ly); rot 180: (lx, -ly); rot 270: (ly, lx), relative to pos.
+MINIFIT2 = "Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal"
+MINIFIT4 = "Connector_Molex:Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal"
+MINIFIT_Y = BOARD_H - 14.4               # mating face 0.5 mm in from the bottom edge
+BUS_PINS = {"1": "CANH", "2": "CANL", "3": "+12V_BUS", "4": "GND"}
+CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+CP6 = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+DISC = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+R78 = "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT"
+R_AX = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+SOCK = "Connector_PinSocket_2.54mm:PinSocket_1x%02d_P2.54mm_Vertical"
+HDR_H = "Connector_PinHeader_2.54mm:PinHeader_1x%02d_P2.54mm_Horizontal"
+
+def cap(ref, value, fp, pos, net, rot=0, **k):
+    return dict(ref=ref, value=value, fp=fp, pos=pos, rot=rot, side="B",
+                sym="Device:C" if fp == DISC else "Device:C_Polarized", pins={"1": net, "2": "GND"}, **k)
+
+PARTS = [
+    dict(ref="A1", value="Teensy 4.1", fp=LIB + ":Teensy41", pos=(TEENSY_X, TEENSY_Y), rot=180, side="B",
+         ref_pos=(TEENSY_X, 20.0), sym="local:Teensy41", pins=teensy_pinnets),
+    dict(ref="A2", value="SN65HVD230 CAN breakout (VP230), R2 removed", fp=SOCK % 6, pos=(CANMOD_X, CANMOD_Y),
+         rot=0, side="B", ref_pos=(CANMOD_X, CANMOD_Y - 2.9), sym="local:CANModule",
+         pins={"1": "+3V3", "2": "GND", "3": "CAN_TX", "4": "CAN_RX", "5": "CANH", "6": "CANL"},
+         pinnames=["3V3", "GND", "CTX", "CRX", "CANH", "CANL"], label_side="right"),
+    dict(ref="A3", value="Adafruit AirLift (4201)", fp=SOCK % 12, pos=(AIRLIFT_X, AIRLIFT_PIN1_Y), rot=0, side="B",
+         ref_pos=(AIRLIFT_X, AIRLIFT_PIN1_Y - 3.5), sym="local:AirLift",
+         pins={"1": "+5V", "3": "GND", "4": "SCK", "5": "MISO", "6": "MOSI", "7": "WIFI_CS",
+               "8": "WIFI_BUSY", "9": "WIFI_RST"},
+         pinnames=["VIN", "3Vo", "GND", "SCK", "MISO", "MOSI", "CS", "BUSY", "~RST", "GP0", "RXI", "TXO"],
+         label_side="left"),
+    dict(ref="J1", value="12V in (Mini-Fit Jr 2)", fp=MINIFIT2, pos=(72.39, MINIFIT_Y), rot=180, side="B",
+         ref_pos=(72.39, 65.6), sym="Connector_Generic:Conn_01x02", pins={"1": "+12V_IN", "2": "GND"}),
+    dict(ref="J2", value="Display socket (MSP4031 14-pin)", fp=SOCK % 14,
+         pos=(DISP_HDR_X, DISP_HDR_PIN1_Y), rot=180, side="F", sym="Connector_Generic:Conn_01x14",
+         ref_pos=(12.6, 15.0), pins={"1": "+5V", "2": "GND", "3": "TFT_CS", "4": "TFT_RST", "5": "TFT_DC", "6": "MOSI",
+               "7": "SCK", "8": "+5V"},
+         pinnames=["VCC", "GND", "LCD_CS", "LCD_RST", "LCD_RS", "SDI", "SCK", "LED", "SDO",
+                   "CTP_SCL", "CTP_RST", "CTP_SDA", "CTP_INT", "SD_CS"], label_side="right"),
+    dict(ref="J3", value="CAN bus A (Mini-Fit Jr 2x2)", fp=MINIFIT4, pos=(40.64, MINIFIT_Y), rot=180, side="B",
+         ref_pos=(42.74, 65.6), sym="Connector_Generic:Conn_02x02_Odd_Even", pins=BUS_PINS),
+    dict(ref="J4", value="CAN bus B (Mini-Fit Jr 2x2)", fp=MINIFIT4, pos=(53.975, MINIFIT_Y), rot=180, side="B",
+         ref_pos=(56.07, 65.6), sym="Connector_Generic:Conn_02x02_Odd_Even", pins=BUS_PINS),
+    dict(ref="J5", value="Panel buttons (right-angle)", fp=HDR_H % 4, pos=(17.78, 57.785), rot=270, side="B",
+         ref_pos=(21.6, 52.4), sym="Connector_Generic:Conn_01x04",
+         pins={"1": "BTN_SELECT", "2": "BTN_UP", "3": "BTN_DOWN", "4": "GND"},
+         pinnames=["SEL", "UP", "DN", "GND"], label_side="above"),
+    dict(ref="J6", value="Panel LEDs (REC red, GPS green)", fp=HDR_H % 3, pos=(29.21, 57.785), rot=270, side="B",
+         ref_pos=(31.75, 52.4), sym="Connector_Generic:Conn_01x03",
+         pins={"1": "LED_REC", "2": "LED_GPS", "3": "GND"}, pinnames=["REC", "GPS", "GND"], label_side="above"),
+    # 12 V: J1 -> D1 (reverse polarity) -> +12V; F1 feeds the bus for the nodes
+    dict(ref="D1", value="1N5822", fp="Diode_THT:D_DO-201AD_P15.24mm_Horizontal", pos=(81.28, 44.45), rot=270,
+         side="B", sym="Device:D_Schottky", pins={"1": "+12V", "2": "+12V_IN"}),        # pad1 = cathode
+    dict(ref="D2", value="1.5KE20A (TVS)", fp="Diode_THT:D_DO-201AE_P5.08mm_Vertical_CathodeUp",
+         pos=(73.66, 41.275), rot=0, side="B", sym="Device:D_TVS", pins={"1": "+12V", "2": "GND"}),
+    dict(ref="F1", value="MF-R110 (1.1A PTC)", fp=LIB + ":PTC_MF-R110_FoldedFlat", pos=(70.485, 35.56), rot=0,
+         side="B", ref_pos=(68.0, 30.0), sym="Device:Polyfuse", pins={"1": "+12V", "2": "+12V_BUS"}),
+    dict(ref="U1", value="R-78E5.0-1.0", fp=R78, pos=(82.55, 35.56), rot=0, side="B",
+         sym="Converter_DCDC:R-78E5.0-1.0", ref_pos=(80.0, 32.0), pins={"1": "+12V", "2": "GND", "3": "+5V"}),
+    dict(ref="U2", value="R-78E3.3-1.0", fp=R78, pos=(82.55, 24.13), rot=0, side="B",
+         sym="Converter_DCDC:R-78E3.3-1.0", ref_pos=(80.0, 20.5), pins={"1": "+12V", "2": "GND", "3": "+3V3"}),
+    cap("C1", "47uF 35V", CP8, (83.82, 12.065), "+12V", ref_pos=(83.9, 9.8)),
+    cap("C6", "100nF", DISC, (84.455, 5.08), "+12V"),
+    cap("C2", "47uF 16V", CP6, (66.04, 12.065), "+5V"),
+    cap("C3", "100nF", DISC, (66.04, 5.08), "+5V"),
+    cap("C4", "47uF 16V", CP6, (74.295, 12.065), "+3V3"),
+    cap("C5", "100nF", DISC, (74.93, 5.08), "+3V3"),
+    # Teensy 3V3 hold-up for microSD hot-insert, next to its 3V3 pad 46 at (104.14, 55.88)
+    cap("C7", "220uF 10V low-ESR", CP6, (109.22, 51.435), "+3V3_T", rot=180),
+    cap("C8", "10uF X7R", DISC, (109.22, 45.085), "+3V3_T", rot=180),
+    # +5V at the AirLift (transmit bursts) and at the display (backlight)
+    cap("C9", "47uF 16V", CP6, (30.48, 12.7), "+5V"),
+    cap("C10", "100nF", DISC, (22.86, 12.7), "+5V"),
+    cap("C11", "100nF", DISC, (14.605, 53.34), "+5V"),
+    dict(ref="R1", value="330", fp=R_AX, pos=(62.23, 43.815), rot=0, side="B", sym="Device:R",
+         pins={"1": "LED_REC_DRV", "2": "LED_REC"}),
+    dict(ref="R2", value="330", fp=R_AX, pos=(49.53, 43.815), rot=0, side="B", sym="Device:R",
+         pins={"1": "LED_GPS_DRV", "2": "LED_GPS"}),
+] + [dict(ref=f"H{i+1}", value="M3", hide_ref=True, fp="MountingHole:MountingHole_3.2mm_M3", pos=xy, rot=0,
+          side="F", sym="Mechanical:MountingHole", pins={}) for i, xy in enumerate(DISP_HOLES + [SUPPORT_HOLE])]
+
+def all_nets():
+    s = set()
+    for p in PARTS:
+        s.update(p["pins"].values())
+    return sorted(s)
+
+def net_width(net):
+    for _, (w, nets) in NETCLASS.items():
+        if net in nets:
+            return w
+    return SIGNAL_W
