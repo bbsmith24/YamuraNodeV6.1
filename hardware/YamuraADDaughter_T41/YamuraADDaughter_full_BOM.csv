@@ -1,0 +1,23 @@
+Group,Qty,Part,Part number / spec,Board refs,Where / notes
+Semiconductors,2,"MCP6004-I/P quad op-amp, DIP-14",Microchip MCP6004-I/P,"U1, U2","Rail-to-rail, 3.3 V supply. Don't substitute an LM324"
+Semiconductors,1,"LED 3 mm, green",,D1,Status
+Resistors,8,100 k 1% 1/4 W axial,,"R101, R111, R121, R131, R141, R151, R161, R171",Must be 1%
+Resistors,8,150 k 1% 1/4 W axial,,"R102, R112, R122, R132, R142, R152, R162, R172",Must be 1%
+Resistors,8,24 k 1% 1/4 W axial,,"R103, R113, R123, R133, R143, R153, R163, R173",Must be 1%
+Resistors,9,1 k 1/4 W axial,,"R104, R114, R124, R134, R144, R154, R164, R174, R1",1% or 5%
+Resistors,8,4.7 k 1/4 W axial,,"R105, R115, R125, R135, R145, R155, R165, R175",1% or 5%
+Capacitors,8,"10 nF ceramic disc, 50 V, 5 mm lead spacing",,"C101, C111, C121, C131, C141, C151, C161, C171",
+Capacitors,2,"100 nF ceramic disc, 50 V, 5 mm lead spacing",,"C1, C2",
+Fuses,8,"Resettable fuse (PTC), 0.25 A hold, 60 V",Bourns MF-R025,"F0, F1, F2, F3, F4, F5, F6, F7",One per sensor supply
+Board connectors,1,"Male pin header 2x25, 2.54 mm",,J1,"On the underside, into the base board's J5"
+Board connectors,2,"DIP-14 socket, 7.62 mm",,"U1, U2",
+Board connectors,8,"KK 254 header, 3-pin, vertical, friction lock",Molex 22-27-2031,"J10, J11, J12, J13, J14, J15, J16, J17",Sensor connectors
+Board connectors,2,"Male pin strip 1x40, 2.54 mm, breakaway",,"JP10, JP11, JP12, JP13, JP14, JP15, JP16, JP17, JP20, JP21, JP22, JP23, JP24, JP25, JP26, JP27, JP30, JP31, JP32, JP33, JP34, JP35, JP36, JP37","72 pins used: per port 1x3 + single pin (supply), 1x3 (range), 1x2 (pull-up)"
+Board connectors,24,"Jumper cap, 2.54 mm",,,3 per port at most
+Sensor pigtails,8,"KK 254 housing, 3-pin",Molex 22-01-3037,,One per port used
+Sensor pigtails,30,"KK 254 crimp terminal, 22-30 AWG",Molex 08-50-0114,,24 used + spares
+Sensor pigtails,8,3-pin panel connector and mating cable plug,,,Not chosen yet; one pair per port used
+Sensor pigtails,1,"Hookup wire, 22-24 AWG, 3 colors",,,Lengths to suit
+Hardware,4,"M3 standoff, 11 mm, female-female",,,Base board to this board
+Hardware,4,"M3 screw, 6 mm",,,Top of the standoffs. The base board's box standoffs hold the bottom
+PCB,1,"A/D daughter board, 127 x 68 mm, 2 layers, 1.6 mm",fab/YamuraADDaughter_T41_gerbers.zip,,Fabricators usually sell 5 or more
