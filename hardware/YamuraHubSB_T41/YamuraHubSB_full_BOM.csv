@@ -1,0 +1,45 @@
+Group,Qty,Part,Part number / spec,Board refs,Where / notes
+Board and modules,1,Hub PCB,fab/YamuraHubSB_T41_gerbers.zip,,"2-layer, 122 x 68 mm"
+Board and modules,1,Teensy 4.1,PJRC Teensy 4.1,A1,Cut the VUSB-VIN pad
+Board and modules,1,SN65HVD230 CAN breakout (VP230),"Generic 6-pin: 3V3, GND, CTX, CRX, CANH, CANL",A2,Remove R2 (120 ohm)
+Board and modules,1,Adafruit AirLift breakout,Adafruit 4201,A3,Check pin order before ordering the PCB
+Board and modules,1,"4.0 in 320x480 SPI display, ST7796S",Hosyond / LCDwiki MSP4031,,Plugs into J2; check header position before ordering the PCB
+Board and modules,1,microSD card,,,Teensy's slot
+Semiconductors and power,1,"5 V 1 A switching regulator, SIP3",Recom R-78E5.0-1.0,U1,
+Semiconductors and power,1,"3.3 V 1 A switching regulator, SIP3",Recom R-78E3.3-1.0,U2,
+Semiconductors and power,1,"Schottky diode 3 A 40 V, DO-201AD",1N5822,D1,
+Semiconductors and power,1,"TVS diode, unidirectional, DO-201",1.5KE20A,D2,
+Semiconductors and power,1,"Resettable fuse, 1.1 A hold",Bourns MF-R110,F1,Fold flat on the board
+Capacitors,1,"47 uF 35 V electrolytic, radial","8 mm dia, 3.5 mm pitch, 12 mm tall max",C1,
+Capacitors,3,"47 uF 16 V electrolytic, radial","6.3 mm dia, 2.5 mm pitch, 12 mm tall max","C2, C4, C9",
+Capacitors,1,"220 uF 10 V low-ESR electrolytic, radial","6.3 mm dia, 2.5 mm pitch, 12 mm tall max",C7,
+Capacitors,1,"10 uF X7R ceramic, radial, 10 V or more",5 mm pitch,C8,
+Capacitors,5,"100 nF ceramic, radial, 50 V",5 mm pitch,"C3, C5, C6, C10, C11",
+Resistors,2,330 ohm 1/4 W axial,,"R1, R2",LED resistors
+Board connectors,1,"Mini-Fit Jr right-angle header, 2 circuit, peg lock",Molex 39-30-0020 (5569-02A2),J1,12 V in
+Board connectors,2,"Mini-Fit Jr right-angle header, 4 circuit, peg lock",Molex 39-30-0040 (5569-04A2),"J3, J4",CAN bus
+Board connectors,1,"Right-angle male pin strip 2.54 mm, breakable 1x40",,"J5, J6",Cut one 1x4 and one 1x3
+Board connectors,2,"Low-profile female header 1x24, 2.54 mm, about 5 mm tall",Candidate: Samtec SLW-124-01-T-S,A1,Teensy sockets; confirm height and pin depth
+Board connectors,1,"Low-profile female header 1x6, 2.54 mm, about 5 mm tall",Candidate: Samtec SLW-106-01-T-S,A2,CAN module socket; same series as the Teensy's
+Board connectors,1,"Low-profile female header 1x12, 2.54 mm, about 5 mm tall",Candidate: Samtec SLW-112-01-T-S,A3,AirLift socket; same series
+Board connectors,1,"Low-profile female header 1x14, 2.54 mm, about 5 mm tall",Candidate: Samtec SLW-114-01-T-S,J2,Display socket (front); same series
+Board connectors,2,"Male pin strip 1x24, 2.54 mm",,,For the Teensy; skip if it comes with pins
+Board connectors,1,"Male pin strip 1x12, 2.54 mm",,,For the AirLift; it may come with one
+"Pigtails, power and bus",1,"Mini-Fit Jr plug housing with panel ears, 2 circuit",Molex 39-01-2021,,Panel: 12 V in
+"Pigtails, power and bus",2,"Mini-Fit Jr plug housing with panel ears, 4 circuit",Molex 39-01-2041,,Panel: CAN in / CAN out
+"Pigtails, power and bus",2,"Mini-Fit Jr receptacle housing, 2 circuit",Molex 39-01-2020,,1 on the J1 pigtail; 1 on the 12 V supply cable
+"Pigtails, power and bus",3,"Mini-Fit Jr receptacle housing, 4 circuit",Molex 39-01-2040,,2 on the J3 / J4 pigtails; 1 terminator plug
+"Pigtails, power and bus",20,"Mini-Fit female crimp terminal, 18-24 AWG",Molex 39-00-0039,,14 used + spares
+"Pigtails, power and bus",15,"Mini-Fit male crimp terminal, 18-24 AWG",Molex 39-00-0041,,10 used + spares
+"Pigtails, power and bus",1,"120 ohm 1/4 W 1% resistor",,,"Terminator plug, pins 1-2. Only if the hub is at an end of the bus; a bus needs 2"
+"Pigtails, power and bus",1,"Hookup wire, 18-20 AWG power, 22-24 AWG CAN and panel wiring",,,Lengths to suit; twist CANH with CANL
+Panel parts,3,"Momentary push button, normally open, panel mount",14 mm maximum depth behind the lid,,"SEL, UP, DOWN: J5"
+Panel parts,1,"Red LED, 5 mm, with panel holder",,,REC: J6
+Panel parts,1,"Green LED, 5 mm, with panel holder",,,GPS fix: J6
+Panel parts,2,"Female crimp housing 2.54 mm (Dupont): one 1x4, one 1x3",,,Plug onto J5 and J6
+Panel parts,10,"Female crimp contact for the Dupont housings",,,7 used + spares
+Mounting,4,"M3 male-female standoff, 7-7.5 mm",Height = socket + 2.5 mm,,Board to display; choose after measuring the sockets
+Mounting,5,"M3 female-female standoff, 15 mm",,,Box floor to board; fifth one under H5
+Mounting,5,M3 x 6 screw,,,Box floor
+Mounting,4,M3 x 6 screw,,,Display
+Mounting,1,"M3 x 6 button-head screw, head 2 mm or lower",,,H5: under the display
