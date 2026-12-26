@@ -33,6 +33,8 @@ Board connectors,1,"Male pin strip 1x12, 2.54 mm",,,For the AirLift; it may come
 "Pigtails, power and bus",15,"Mini-Fit male crimp terminal, 18-24 AWG",Molex 39-00-0041,,10 used + spares
 "Pigtails, power and bus",1,"120 ohm 1/4 W 1% resistor",,,"Terminator plug, pins 1-2. Only if the hub is at an end of the bus; a bus needs 2"
 "Pigtails, power and bus",1,"Hookup wire, 18-20 AWG power, 22-24 AWG CAN and panel wiring",,,Lengths to suit; twist CANH with CANL
+"Pigtails, power and bus",1,"Inline fuse holder with 3 A fuse, 12 V automotive",Blade type (ATO/ATC or mini),,"In the 12 V supply wire, close to the battery or fuse box"
+Panel parts,1,"Power switch, on/off (SPST), panel mount","3 A or more at 12 V DC; guarded or locking preferred",,"In the +12V wire of the J1 pigtail; side wall, near the 12 V connector"
 Panel parts,3,"Momentary push button, normally open, panel mount",14 mm maximum depth behind the lid,,"SEL, UP, DOWN: J5"
 Panel parts,1,"Red LED, 5 mm, with panel holder",,,REC: J6
 Panel parts,1,"Green LED, 5 mm, with panel holder",,,GPS fix: J6

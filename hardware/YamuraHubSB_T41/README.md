@@ -45,6 +45,12 @@ the display, so use a low-profile (button) head.
 
 - **12 V:** J1 → D1 (reverse polarity) → +12V, clamped by D2. F1 (1.1 A PTC) always feeds the bus for the
   nodes. Unlike the base board there's no bus-power input or feed jumper: the hub is always the source.
+- **Power switch (off the board):** the board has none; it runs whenever J1 has 12 V. Fit an on/off panel switch (3 A or
+  more at 12 V **DC**) in the +12V wire between the panel connector and J1 pin 1. It switches the hub and every node
+  powered from the bus. Most toggles are deeper than the 14 mm free over the plugs, so mount it on a side wall.
+  **Stop logging before switching off**, or the end of the log can be lost.
+- **Inline fuse (off the board):** 3 A, in the supply wire close to the battery or fuse box. F1 protects only the bus
+  feed, not the hub's own supply wire.
 - **5 V:** U1, for the Teensy, AirLift and display. **3.3 V:** U2, for the CAN module only. The Teensy's own 3.3 V
   (+3V3_T) stays local, with C7/C8 hold-up for microSD hot-insert.
 - **CAN:** FlexCAN_T4FD<CAN3>, pins 30/31. No termination on the board: use external 120 Ω plugs.
@@ -61,6 +67,8 @@ the display, so use a low-profile (button) head.
 | 1 | 1x12 female header, **5 mm tall** | AirLift |
 | 1 | 1x14 female header, **5 mm tall** (the J2 line) | display |
 | 2, 1 | 1x24 and 1x12 male pin strips | Teensy, AirLift |
+| 1 | On/off panel switch, 3 A or more at 12 V DC | +12V wire to J1 |
+| 1 | Inline fuse holder with 3 A fuse | 12 V supply wire |
 | 4 | M3 standoff, 7.5 mm | board to display |
 | 4-5 | M3 standoff, 14 mm or longer | box floor to board |
 
