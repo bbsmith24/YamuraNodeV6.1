@@ -134,7 +134,7 @@ def build_local_lib():
 SCH_POS = {
     "A1": (160.02, 127.0), "A2": (264.16, 78.74), "A3": (264.16, 127.0), "J2": (350.52, 96.52),
     "J5": (350.52, 154.94), "J6": (350.52, 185.42), "R1": (297.18, 165.1), "R2": (312.42, 165.1),
-    "D1": (63.5, 200.66), "D2": (81.28, 238.76), "F1": (101.6, 195.58),
+    "D1": (63.5, 200.66), "D2": (81.28, 238.76), "F1": (101.6, 195.58), "J7": (81.28, 175.26),
     "J3": (284.48, 226.06), "J4": (317.5, 226.06), "C1": (101.6, 238.76), "C6": (116.84, 238.76),
     "U1": (147.32, 200.66), "U2": (147.32, 233.68), "C2": (185.42, 205.74), "C3": (200.66, 205.74),
     "C4": (185.42, 238.76), "C5": (200.66, 238.76), "C9": (220.98, 205.74), "C10": (236.22, 205.74), "C11": (251.46, 205.74),
@@ -202,7 +202,7 @@ def main():
     notes = [
         (25.4, 269.24, "Single-board hub. Pins from YamuraHubV6.1 src/main.h (teensy41). Display (MSP4031, ST7796S) on J2: SD_CS, touch and SDO not connected (SDO doesn't tri-state and would fight the AirLift on MISO)."),
         (25.4, 274.32, "CAN FD = FlexCAN_T4FD<CAN3> on pins 30 (CRX3) / 31 (CTX3) -> A2 SN65HVD230 breakout. Remove A2's R2 (120R): the bus is terminated by external plugs at its two ends."),
-        (25.4, 279.4, "Bus connectors J3/J4 (DB9 female, parallel): 2 CANL, 7 CANH, 3/6/shell GND, 9 +12V bus. Power comes in on pin 9: bus -> F1 -> D1 -> +12V."),
+        (25.4, 279.4, "Bus connectors J3/J4 (DB9 female, parallel): 2 CANL, 7 CANH, 3/6/shell GND, 9 +12V bus. Power comes in on pin 9: bus -> F1 -> J7 (panel power switch, hub only) -> D1 -> +12V."),
         (25.4, 284.48, "Teensy 4.1: cut the VUSB-VIN pad. +3V3_T (Teensy's own 3.3 V) is local, with C7/C8 hold-up for microSD hot-insert; +3V3 for the CAN module comes from U2."),
     ]
     for x, y, t in notes:

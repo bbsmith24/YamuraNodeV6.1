@@ -16,7 +16,7 @@ Layout (coordinates are the top view, display side):
 BOARD_W, MAIN_H = 122.0, 68.0           # display 108 x 60.88 + margins (as the hub daughter)
 BOARD_H = MAIN_H + 25.0                 # + the strip under the buttons, for the DB9s
 TITLE = "YamuraLog hub - single board"
-REV = "C"                               # C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
+REV = "D"                               # D: power switch connector J7. C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
 NAME = "YamuraHubSB_T41"
 LIB = "YamuraHubSB"
 
@@ -24,14 +24,14 @@ KLIB = "C:/Program Files/KiCad/10.0/share/kicad/footprints/"
 
 # Net classes: (track width mm, nets)
 NETCLASS = {
-    "Power12": (1.0, ["+12V_IN", "+12V", "+12V_BUS"]),
+    "Power12": (1.0, ["+12V_IN", "+12V", "+12V_BUS", "+12V_SW"]),
     "Power5":  (0.8, ["+5V"]),
     "Power3":  (0.5, ["+3V3", "+3V3_T"]),
     "Gnd":     (0.6, ["GND"]),
 }
 SIGNAL_W = 0.3
 CLEARANCE = 0.2
-POWER_NETS = ["+12V_IN", "+12V", "+12V_BUS", "+5V", "+3V3", "+3V3_T"]
+POWER_NETS = ["+12V_IN", "+12V", "+12V_BUS", "+12V_SW", "+5V", "+3V3", "+3V3_T"]
 
 # ---------------------------------------------------------------------------
 # Teensy 4.1 pinout, DIP-style numbering of the 48 edge pins (top view, USB up):
@@ -91,7 +91,8 @@ DISC = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 R78 = "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT"
 R_AX = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 SOCK = "Connector_PinSocket_2.54mm:PinSocket_1x%02d_P2.54mm_Vertical"
-HDR_H = "Connector_PinHeader_2.54mm:PinHeader_1x%02d_P2.54mm_Horizontal"
+# JST XH right-angle, facing the bottom edge at rot 0: body reaches 9.2 mm in front of the pins, 6.1 mm high
+XH = "Connector_JST:JST_XH_S%dB-XH-A_1x%02d_P2.50mm_Horizontal"
 
 def cap(ref, value, fp, pos, net, rot=0, **k):
     return dict(ref=ref, value=value, fp=fp, pos=pos, rot=rot, side="B",
@@ -121,20 +122,24 @@ PARTS = [
          ref_pos=(17.54, 88.5), sym=DB9_SYM, pins=BUS_PINS),
     dict(ref="J4", value="CAN bus B (DB9 female)", fp=DB9, pos=(46.0, DB9_Y), rot=0, side="B",
          ref_pos=(51.54, 88.5), sym=DB9_SYM, pins=BUS_PINS),
-    dict(ref="J5", value="Panel buttons (right-angle)", fp=HDR_H % 4, pos=(101.6, 69.85), rot=270, side="F",
-         ref_pos=(91.3, 70.5), sym="Connector_Generic:Conn_01x04",
+    dict(ref="J5", value="Panel buttons (JST XH, 4-pin)", fp=XH % (4, 4), pos=(97.5, 69.85), rot=0, side="F",
+         ref_pos=(93.1, 70.5), sym="Connector_Generic:Conn_01x04",
          pins={"1": "BTN_SELECT", "2": "BTN_UP", "3": "BTN_DOWN", "4": "GND"},
-         pinnames=["SEL", "UP", "DN", "GND"], label_side="above"),
-    dict(ref="J6", value="Panel LEDs (REC red, GPS green)", fp=HDR_H % 3, pos=(83.82, 69.85), rot=270, side="F",
-         ref_pos=(86.6, 70.5), sym="Connector_Generic:Conn_01x03",
-         pins={"1": "LED_REC", "2": "LED_GPS", "3": "GND"}, pinnames=["REC", "GPS", "GND"], label_side="above"),
-    # 12 V: bus (DB9 pin 9) -> F1 -> D1 (reverse polarity) -> +12V. Pin 9 runs straight through J3-J4 to the nodes
+         pinnames=["SEL", "UP", "DN", "GND"], label_side="below", label_off=9.9),
+    dict(ref="J6", value="Panel LEDs, REC red, GPS green (JST XH, 3-pin)", fp=XH % (3, 3), pos=(82.5, 69.85), rot=0, side="F",
+         ref_pos=(78.1, 70.5), sym="Connector_Generic:Conn_01x03",
+         pins={"1": "LED_REC", "2": "LED_GPS", "3": "GND"}, pinnames=["REC", "GPS", "GND"], label_side="below", label_off=9.9),
+    # Panel power switch, in series after the fuse: hub only, the nodes stay on. 2-pin, so it can't be mixed up with J5/J6
+    dict(ref="J7", value="Power switch (JST XH, right-angle)", fp=XH % (2, 2),
+         pos=(70.0, 69.85), rot=0, side="F", ref_pos=(65.6, 70.5), sym="Connector_Generic:Conn_01x02",
+         pins={"1": "+12V_SW", "2": "+12V_IN"}),
+    # 12 V: bus (DB9 pin 9) -> F1 -> J7 (panel power switch) -> D1 (reverse polarity) -> +12V. Pin 9 runs straight through J3-J4 to the nodes
     dict(ref="D1", value="1N5822", fp="Diode_THT:D_DO-201AD_P15.24mm_Horizontal", pos=(81.28, 44.45), rot=270,
          side="B", sym="Device:D_Schottky", pins={"1": "+12V", "2": "+12V_IN"}),        # pad1 = cathode
     dict(ref="D2", value="1.5KE20A (TVS)", fp="Diode_THT:D_DO-201AE_P5.08mm_Vertical_CathodeUp",
          pos=(73.66, 41.275), rot=0, side="B", sym="Device:D_TVS", pins={"1": "+12V", "2": "GND"}),
     dict(ref="F1", value="MF-R110 (1.1A PTC)", fp=LIB + ":PTC_MF-R110_FoldedFlat", pos=(70.485, 35.56), rot=0,
-         side="B", ref_pos=(68.0, 30.0), sym="Device:Polyfuse", pins={"1": "+12V_IN", "2": "+12V_BUS"}),
+         side="B", ref_pos=(68.0, 30.0), sym="Device:Polyfuse", pins={"1": "+12V_SW", "2": "+12V_BUS"}),
     dict(ref="U1", value="R-78E5.0-1.0", fp=R78, pos=(82.55, 35.56), rot=0, side="B",
          sym="Converter_DCDC:R-78E5.0-1.0", ref_pos=(80.0, 32.0), pins={"1": "+12V", "2": "GND", "3": "+5V"}),
     dict(ref="U2", value="R-78E3.3-1.0", fp=R78, pos=(82.55, 24.13), rot=0, side="B",

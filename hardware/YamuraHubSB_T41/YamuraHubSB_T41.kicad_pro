@@ -384,6 +384,10 @@
         "pattern": "+12V_BUS"
       },
       {
+        "netclass": "Power12",
+        "pattern": "+12V_SW"
+      },
+      {
         "netclass": "Power5",
         "pattern": "+5V"
       },

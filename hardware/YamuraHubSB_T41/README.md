@@ -1,4 +1,4 @@
-# YamuraLog hub, single board (rev C)
+# YamuraLog hub, single board (rev D)
 
 The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CAN FD transceiver, 5 V and
 3.3 V supplies, and the 4.0" display, soldered in. It replaces the
@@ -16,7 +16,7 @@ firmware runs unchanged. It has the same DB9 female bus connectors as the base b
 
 The buttons and LEDs mount in the lid over the 25 mm strip below the display. They're above the board there, so
 panel buttons can be about **9.5 mm deep** behind the lid, terminals included (rev B: 12 mm). Put the buttons on the left
-half: J5, J6 and their plugs take the right, at the Teensy's end. Keep the buttons between the display and the DB9 pin rows
+half: J5, J6, J7 and their plugs take the right, at the Teensy's end. Keep the buttons between the display and the DB9 pin rows
 (that's about 15 mm), or make them about 8 mm deep: the DB9s' solder joints stick up there.
 
 `../step/YamuraHubSB_box.step` is the model to design the box around.
@@ -25,7 +25,7 @@ half: J5, J6 and their plugs take the right, at the Teensy's end. Keep the butto
 
 | Where | What |
 |---|---|
-| Front | the display, soldered into J2; it covers the top 68 mm of the board on 4 M3 holes (102 × 54.88 mm), shared with the box standoffs. J5 buttons and J6 LEDs, right-angle, on the strip below it at the Teensy's end, clear of the DB9s |
+| Front | the display, soldered into J2; it covers the top 68 mm of the board on 4 M3 holes (102 × 54.88 mm), shared with the box standoffs. J5 buttons, J6 LEDs and J7 power switch, right-angle, on the strip below it at the Teensy's end, clear of the DB9s |
 | Back | everything else, 12.5 mm maximum height |
 | Bottom long edge | J3/J4, the CAN DB9s (back side), 34 mm apart, through the box wall |
 | Top edge | Teensy's microSD slot |
@@ -39,15 +39,20 @@ Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that ed
 | Ref | Part | Pins |
 |---|---|---|
 | J3, J4 | DB9 female, right-angle, in parallel | 2 CAN_L, 7 CAN_H, 3/6/shell GND, 9 +12V bus |
-| J5 (front) | 1x4 right-angle pin header | SEL (D16), UP (D17), DOWN (D18), GND |
-| J6 (front) | 1x3 right-angle pin header | REC red (D21), GPS green (D22), GND; 330 Ω on the board |
+| J5 (front) | JST XH 4-pin, right-angle (S4B-XH-A) | SEL (D16), UP (D17), DOWN (D18), GND |
+| J6 (front) | JST XH 3-pin, right-angle (S3B-XH-A) | REC red (D21), GPS green (D22), GND; 330 Ω on the board |
+| J7 (front) | JST XH 2-pin, right-angle (S2B-XH-A) | panel power switch, either way round |
 | J2 | 14 holes for the display's own pins, soldered; display on the front | VCC and LED +5V, GND, CS D15, RST D4, RS D2, SDI D11, SCK D13; SDO, SD_CS and touch not connected |
 
-- **12 V:** from the bus, pin 9 of J3 or J4 → F1 (1.1 A PTC, this board only) → D1 (reverse polarity) → +12V, clamped by D2.
+- **12 V:** from the bus, pin 9 of J3 or J4 → F1 (1.1 A PTC, this board only) → J7 (power switch) → D1 (reverse polarity) → +12V, clamped by D2.
   Pin 9 runs straight through between J3 and J4, so the nodes' supply doesn't go through F1. One DB9 **power pigtail** at an
   end of the bus feeds every box: see Power in the [base board's README](../YamuraBase_T41/README.md#power) for its wiring.
-- **Power switch and 3 A inline fuse:** both go in the pigtail's +12V wire, so the hub box needs neither. The switch turns
-  off the hub and every node. **Stop logging before switching off**, or the end of the log can be lost.
+- **Power switch (J7):** an on/off switch (SPST, 2 A or more at 12 V DC) on the panel turns off **the hub only**; the bus
+  and the nodes stay on. It comes after F1, so its wires are fuse-protected. **With no switch, bridge J7** with a wire link
+  in its plug, or the hub gets no power.
+- **Whole-bus switch and 3 A inline fuse:** both go in the pigtail's +12V wire. That switch turns off the hub and every
+  node; it's optional if you only want to switch the hub. Keep the fuse.
+- **Stop logging before switching off** either way, or the end of the log can be lost.
 - **5 V:** U1, for the Teensy, AirLift and display. **3.3 V:** U2, for the CAN module only. The Teensy's own 3.3 V
   (+3V3_T) stays local, with C7/C8 hold-up for microSD hot-insert.
 - **CAN:** FlexCAN_T4FD<CAN3>, pins 30/31. No termination on the board: use external 120 Ω plugs (DB9 male, 120 Ω
@@ -68,6 +73,8 @@ Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that ed
 | 1 | DB9 power pigtail: DB9 male, 120 Ω, 3 A inline fuse, on/off switch | whole bus |
 | 4 | M3 standoff, 5 mm | board to display |
 | 6 | M3 standoff, 14 mm or longer | box floor to board |
+| 1 | JST XHP-2 housing + 2 SXH-001T-P0.6 crimps, and an SPST panel switch | J7 power switch |
+| 1 each | JST XHP-4 and XHP-3 housings + 7 SXH-001T-P0.6 crimps (22-28 AWG) | J5 buttons, J6 LEDs |
 | 2 pairs | 4-40 jackscrews | DB9s to the box wall |
 
 ## Assembly
@@ -91,11 +98,11 @@ Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that ed
    below the display's PCB, counting the plastic strip; about 8.5 mm is assumed. Use 4 mm standoffs if they're short, as
    long as the parts on the display's back clear the trimmed leads.
 
-## Check results (rev C)
+## Check results (rev D)
 
 - **ERC:** 0 errors, 0 warnings.
-- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. One warning: a GND pad (U2) with a partial pour
-  connection, also connected by a track.
+- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. One warning: a GND pad (U2) with a partial
+  pour connection, also connected by tracks.
 - Teensy nets compared with the hub carrier rev C: the same, apart from the dropped I2C pins and the renamed 3.3 V net.
   Display hole positions and pinout are the same as the hub daughter's.
 - **Not built or checked against real parts.**

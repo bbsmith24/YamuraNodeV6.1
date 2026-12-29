@@ -17,7 +17,9 @@ Capacitors,1,"10 uF X7R ceramic, radial, 10 V or more",5 mm pitch,C8,
 Capacitors,5,"100 nF ceramic, radial, 50 V",5 mm pitch,"C3, C5, C6, C10, C11",
 Resistors,2,330 ohm 1/4 W axial,,"R1, R2",LED resistors
 Board connectors,2,"DB9 female, right-angle, PCB mount, with board locks and 4-40 threaded inserts","2.77 x 2.84 mm pins, mounting posts 25 mm apart, flange 10.5 mm from the pin 1 row","J3, J4","CAN bus. Compare the datasheet drawing with the footprint before ordering the PCB"
-Board connectors,1,"Right-angle male pin strip 2.54 mm, breakable 1x40",,"J5, J6",Cut one 1x4 and one 1x3
+Board connectors,1,"JST XH 4-pin header, right-angle",JST S4B-XH-A,J5,Panel buttons
+Board connectors,1,"JST XH 3-pin header, right-angle",JST S3B-XH-A,J6,Panel LEDs
+Board connectors,1,"JST XH 2-pin header, right-angle",JST S2B-XH-A,J7,Power switch connector
 Board connectors,2,"Low-profile female header 1x24, 2.54 mm, about 5 mm tall",Candidate: Samtec SLW-124-01-T-S,A1,Teensy sockets; confirm height and pin depth
 Board connectors,1,"Low-profile female header 1x6, 2.54 mm, about 5 mm tall",Candidate: Samtec SLW-106-01-T-S,A2,CAN module socket; same series as the Teensy's
 Board connectors,1,"Low-profile female header 1x12, 2.54 mm, about 5 mm tall",Candidate: Samtec SLW-112-01-T-S,A3,AirLift socket; same series
@@ -29,14 +31,17 @@ CAN bus (DB9),1,120 ohm 1/4 W 1% resistor,,,"Terminator plug, between pins 2 and
 Power pigtail (one per bus),1,"DB9 male, solder cup, with hood",,,"Pin 9 +12V, pins 3 and 6 ground. Plugs into the box at one end of the bus"
 Power pigtail (one per bus),1,120 ohm 1/4 W 1% resistor,,,"In the hood, pins 2 to 7: the pigtail is also that end's terminator"
 Power pigtail (one per bus),1,"Inline fuse holder with 3 A fuse, 12 V automotive",Blade type (ATO/ATC or mini),,Close to the battery or fuse box
-Power pigtail (one per bus),1,"Power switch, on/off (SPST)","3 A or more at 12 V DC; guarded or locking preferred",,In the +12V wire; turns off the hub and all nodes
+Power pigtail (one per bus),1,"Power switch, on/off (SPST)","3 A or more at 12 V DC; guarded or locking preferred",,"Optional: in the +12V wire, turns off the hub and all nodes. J7's switch turns off only the hub"
 Power pigtail (one per bus),1,"Wire, 18-20 AWG, red and black",,,Length to suit
 Panel parts,1,"Hookup wire, 22-24 AWG",,,Buttons and LEDs. Length to suit
 Panel parts,3,"Momentary push button, normally open, panel mount","9.5 mm maximum depth behind the lid, terminals included",,"SEL, UP, DOWN: J5"
 Panel parts,1,"Red LED, 5 mm, with panel holder",,,REC: J6
 Panel parts,1,"Green LED, 5 mm, with panel holder",,,GPS fix: J6
-Panel parts,2,"Female crimp housing 2.54 mm (Dupont): one 1x4, one 1x3",,,Plug onto J5 and J6
-Panel parts,10,"Female crimp contact for the Dupont housings",,,7 used + spares
+Panel parts,1,"JST XH 4-pin housing",JST XHP-4,,Plugs into J5
+Panel parts,1,"JST XH 3-pin housing",JST XHP-3,,Plugs into J6
+Panel parts,1,"On/off switch (SPST), panel mount",2 A or more at 12 V DC,,"Hub power: J7. Lid space is 9.5 mm deep; a deeper one can go in a box side wall"
+Panel parts,1,"JST XH 2-pin housing",JST XHP-2,,Plugs into J7
+Panel parts,12,"JST XH crimp contact, 22-28 AWG",JST SXH-001T-P0.6,,"9 used (J5, J6, J7) + spares"
 Mounting,4,"M3 male-female standoff, 5 mm",,,Board to display; check the display's pin length first
 Mounting,6,"M3 female-female standoff, 15 mm",,,Box floor to board; the fifth and sixth go under H5 and H6
 Mounting,6,M3 x 6 screw,,,Box floor
