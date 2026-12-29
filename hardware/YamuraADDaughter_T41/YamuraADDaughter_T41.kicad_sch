@@ -6,8 +6,8 @@
 	(paper "A2")
 	(title_block
 		(title "YamuraLog A/D daughter - 8 ports, 3.3/5/12 V sensors")
-		(date "2026-12-26")
-		(rev "A")
+		(date "2026-12-29")
+		(rev "B")
 		(company "Yamura Motors LLC")
 		(comment 1 "2-layer through-hole A/D daughter: 8 ports, jumpers for sensor supply, range and pull-up")
 	)
@@ -4006,7 +4006,7 @@
 		)
 		(property
 			"Value"
-			"Port 0 sensor (KK 254, 3-pin)"
+			"Port 0 sensor (Micro-Fit 3.0, 3-pin)"
 			(at 220.98 44.45 0)
 			(effects
 				(font
@@ -4016,7 +4016,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+			"YamuraADD:MicroFit3_43650-0300_BoardEdge"
 			(at 220.98 40.64 0)
 			(hide yes)
 			(effects
@@ -5416,7 +5416,7 @@
 		)
 		(property
 			"Value"
-			"Port 1 sensor (KK 254, 3-pin)"
+			"Port 1 sensor (Micro-Fit 3.0, 3-pin)"
 			(at 220.98 77.47 0)
 			(effects
 				(font
@@ -5426,7 +5426,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+			"YamuraADD:MicroFit3_43650-0300_BoardEdge"
 			(at 220.98 73.66 0)
 			(hide yes)
 			(effects
@@ -6826,7 +6826,7 @@
 		)
 		(property
 			"Value"
-			"Port 2 sensor (KK 254, 3-pin)"
+			"Port 2 sensor (Micro-Fit 3.0, 3-pin)"
 			(at 220.98 110.49 0)
 			(effects
 				(font
@@ -6836,7 +6836,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+			"YamuraADD:MicroFit3_43650-0300_BoardEdge"
 			(at 220.98 106.68 0)
 			(hide yes)
 			(effects
@@ -8236,7 +8236,7 @@
 		)
 		(property
 			"Value"
-			"Port 3 sensor (KK 254, 3-pin)"
+			"Port 3 sensor (Micro-Fit 3.0, 3-pin)"
 			(at 220.98 143.51 0)
 			(effects
 				(font
@@ -8246,7 +8246,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+			"YamuraADD:MicroFit3_43650-0300_BoardEdge"
 			(at 220.98 139.7 0)
 			(hide yes)
 			(effects
@@ -9646,7 +9646,7 @@
 		)
 		(property
 			"Value"
-			"Port 4 sensor (KK 254, 3-pin)"
+			"Port 4 sensor (Micro-Fit 3.0, 3-pin)"
 			(at 220.98 176.53 0)
 			(effects
 				(font
@@ -9656,7 +9656,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+			"YamuraADD:MicroFit3_43650-0300_BoardEdge"
 			(at 220.98 172.72 0)
 			(hide yes)
 			(effects
@@ -11056,7 +11056,7 @@
 		)
 		(property
 			"Value"
-			"Port 5 sensor (KK 254, 3-pin)"
+			"Port 5 sensor (Micro-Fit 3.0, 3-pin)"
 			(at 220.98 209.55 0)
 			(effects
 				(font
@@ -11066,7 +11066,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+			"YamuraADD:MicroFit3_43650-0300_BoardEdge"
 			(at 220.98 205.74 0)
 			(hide yes)
 			(effects
@@ -12466,7 +12466,7 @@
 		)
 		(property
 			"Value"
-			"Port 6 sensor (KK 254, 3-pin)"
+			"Port 6 sensor (Micro-Fit 3.0, 3-pin)"
 			(at 220.98 242.57 0)
 			(effects
 				(font
@@ -12476,7 +12476,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+			"YamuraADD:MicroFit3_43650-0300_BoardEdge"
 			(at 220.98 238.76 0)
 			(hide yes)
 			(effects
@@ -13876,7 +13876,7 @@
 		)
 		(property
 			"Value"
-			"Port 7 sensor (KK 254, 3-pin)"
+			"Port 7 sensor (Micro-Fit 3.0, 3-pin)"
 			(at 220.98 275.59 0)
 			(effects
 				(font
@@ -13886,7 +13886,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+			"YamuraADD:MicroFit3_43650-0300_BoardEdge"
 			(at 220.98 271.78 0)
 			(hide yes)
 			(effects

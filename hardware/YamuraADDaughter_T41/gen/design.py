@@ -19,7 +19,7 @@ Eight identical ports (YamuraNode_AD ports 0-7 = Teensy pins 14-21). For each po
 BASE_W, BASE_DX = 109.0, 18.0            # overhangs the base board's left edge
 BOARD_W, BOARD_H = BASE_DX + BASE_W, 68.0
 TITLE = "YamuraLog A/D daughter - 8 ports, 3.3/5/12 V sensors"
-REV = "A"
+REV = "B"                               # B: right-angle Micro-Fit sensor connectors through the box walls
 NAME = "YamuraADDaughter_T41"
 LIB = "YamuraADD"
 PORTS = 8
@@ -55,12 +55,16 @@ for t in list(range(0, 30)) + list(range(32, 42)):
 DISC = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 R_7 = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 HDR = "Connector_PinHeader_2.54mm:PinHeader_1x%02d_P2.54mm_Vertical"
-KK3 = "Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+# Micro-Fit 3.0 right-angle header: body 12.65 wide, from 8.92 mm in front of the pins to 0.98 behind. With the pins
+# 6.6 mm in, its face stands 2.3 mm past the board edge, into the box wall. Further out, its peg hole nears the edge.
+MF3_KICAD = "Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal"
+MF3 = LIB + ":MicroFit3_43650-0300_BoardEdge"     # project copy: silkscreen trimmed at the board edge
+MF3_IN = 6.6
 PTC = "Capacitor_THT:C_Disc_D7.5mm_W4.4mm_P5.00mm"      # MF-R025: 7.4 x 3.1 mm, 5.1 mm lead spacing
 DIP14 = "Package_DIP:DIP-14_W7.62mm_Socket"
 
 # ports 0-3 along the top edge, 4-7 along the bottom edge (mirrored), left to right
-CELL_X = [0.3, 25.5, 49.5, 73.5]        # the gap after the first is the base board's corner hole; the rest carry tracks
+CELL_X = [0.3, 26.0, 50.2, 74.4]        # the base board's corner hole is in the first cell, beside the connector
 def cell(n):
     """port -> (x0 of its cell, function mapping a distance from its board edge to y, is_bottom)"""
     bot = n >= 4
@@ -79,12 +83,14 @@ for n in range(PORTS):
         PARTS.append(dict(ref=ref, value=val, fp=fp, pos=(px, y(near)), rot=-90 if not bot else 90, side="F",
                           ref_pos=(px, y(near + length / 2)), ref_ang=90, ref_size=0.8, sym=far_net_first, pins=pins))
     # sensor connector
-    PARTS.append(dict(ref="J1%d" % n, value="Port %d sensor (KK 254, 3-pin)" % n, fp=KK3,
-                      pos=(x + 1.95 + (5.08 if bot else 0), y(4.2)), rot=180 if bot else 0, side="F", hide_ref=True,
+    PARTS.append(dict(ref="J1%d" % n, value="Port %d sensor (Micro-Fit 3.0, 3-pin)" % n, fp=MF3,
+                      pos=(x + 3.9 + (6.0 if bot else 0), y(MF3_IN)), rot=180 if bot else 0, side="F", hide_ref=True,
                       sym="Connector_Generic:Conn_01x03", pins={"1": "VS" + s, "2": "SIG" + s, "3": "GND"},
                       pinnames=["V+", "SIG", "GND"]))
-    vert("F%d" % n, "MF-R025", PTC, x + 11.55, 2.4, "Device:Polyfuse", {"1": "VS" + s, "2": "SEL" + s}, 5.0)
-    vert("R1%d5" % n, "4.7k", R_7, x + 15.9, 1.9, "Device:R", {"1": "PU" + s, "2": "+3V3"}, 7.62)
+    # fuse and pull-up beside the connector; where the corner hole is, the fuse goes further in
+    fx, fy, rx, ry = (21.2, 11.3, 15.8, 1.9) if n % 4 == 0 else (16.5, 2.4, 20.6, 1.9)
+    vert("F%d" % n, "MF-R025", PTC, x + fx, fy, "Device:Polyfuse", {"1": "VS" + s, "2": "SEL" + s}, 5.0)
+    vert("R1%d5" % n, "4.7k", R_7, x + rx, ry, "Device:R", {"1": "PU" + s, "2": "+3V3"}, 7.62)
     # JP1n: supply T, pads 1 = 3.3 V, 2 = out (middle), 3 = 12 V, 4 = 5 V (toward the board edge)
     PARTS.append(dict(ref="JP1%d" % n, value="Supply: 3.3 / 5 / 12 V", fp=LIB + (":JP_T3_B" if bot else ":JP_T3"),
                       pos=(x + 4.25, y(15.2)), rot=0, side="F", hide_ref=True, sym="Connector_Generic:Conn_01x04",
@@ -101,7 +107,7 @@ for n in range(PORTS):
     vert("R1%d4" % n, "1k", R_7, x + 13.9, 19.8, "Device:R", {"1": "AD" + s, "2": "BUF" + s}, 7.62)
     # silkscreen
     c = x + 4.5
-    SILK += [("P%d" % n, x + 4.5, y(9.0), 1.3, 0),
+    SILK += [("P%d" % n, x + 9.5, y(9.5), 1.3, 0),
              ("3.3", x + 1.71, y(17.45), 0.8, 0), ("5", x + 6.2, y(12.0), 0.8, 0), ("12", x + 6.79, y(17.45), 0.8, 0),
              ("5V", x + 10.3, y(14.95), 0.8, 0), ("12V", x + 15.4, y(14.95), 0.8, 0), ("PU", x + 16.4, y(17.0), 0.8, 0)]
 

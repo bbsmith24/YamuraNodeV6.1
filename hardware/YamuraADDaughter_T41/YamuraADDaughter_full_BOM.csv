@@ -11,13 +11,12 @@ Capacitors,2,"100 nF ceramic disc, 50 V, 5 mm lead spacing",,"C1, C2",
 Fuses,8,"Resettable fuse (PTC), 0.25 A hold, 60 V",Bourns MF-R025,"F0, F1, F2, F3, F4, F5, F6, F7",One per sensor supply
 Board connectors,1,"Male pin header 2x25, 2.54 mm",,J1,"On the underside, into the base board's J5"
 Board connectors,2,"DIP-14 socket, 7.62 mm",,"U1, U2",
-Board connectors,8,"KK 254 header, 3-pin, vertical, friction lock",Molex 22-27-2031,"J10, J11, J12, J13, J14, J15, J16, J17",Sensor connectors
+Board connectors,8,"Micro-Fit 3.0 right-angle header, 3 circuit, with PCB peg",Molex 43650-0300,"J10, J11, J12, J13, J14, J15, J16, J17",Sensor connectors. Through the box walls
 Board connectors,2,"Male pin strip 1x40, 2.54 mm, breakaway",,"JP10, JP11, JP12, JP13, JP14, JP15, JP16, JP17, JP20, JP21, JP22, JP23, JP24, JP25, JP26, JP27, JP30, JP31, JP32, JP33, JP34, JP35, JP36, JP37","72 pins used: per port 1x3 + single pin (supply), 1x3 (range), 1x2 (pull-up)"
 Board connectors,24,"Jumper cap, 2.54 mm",,,3 per port at most
-Sensor pigtails,8,"KK 254 housing, 3-pin",Molex 22-01-3037,,One per port used
-Sensor pigtails,30,"KK 254 crimp terminal, 22-30 AWG",Molex 08-50-0114,,24 used + spares
-Sensor pigtails,8,3-pin panel connector and mating cable plug,,,Not chosen yet; one pair per port used
-Sensor pigtails,1,"Hookup wire, 22-24 AWG, 3 colors",,,Lengths to suit
+Sensor cables,8,"Micro-Fit 3.0 plug housing (receptacle), 3 circuit",Molex 43645-0300,,One per port used
+Sensor cables,30,"Micro-Fit 3.0 female crimp terminal, 20-24 AWG",Molex 43030-0007,,24 used + spares
+Sensor cables,1,"3-wire cable, 20-24 AWG",,,Lengths to suit
 Hardware,4,"M3 standoff, 11 mm, female-female",,,Base board to this board
 Hardware,4,"M3 screw, 6 mm",,,Top of the standoffs. The base board's box standoffs hold the bottom
 PCB,1,"A/D daughter board, 127 x 68 mm, 2 layers, 1.6 mm",fab/YamuraADDaughter_T41_gerbers.zip,,Fabricators usually sell 5 or more

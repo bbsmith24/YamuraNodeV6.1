@@ -1,4 +1,4 @@
-# YamuraLog A/D daughter board (rev A)
+# YamuraLog A/D daughter board (rev B)
 
 Eight analog/digital inputs for the A/D node, stacked on the [base board](../YamuraBase_T41/README.md). Each port
 powers its sensor from the node and takes a **3.3 V, 5 V or 12 V** signal, set by jumpers.
@@ -38,8 +38,19 @@ The firmware sends the raw reading and doesn't know the jumper settings, so put 
 
 ## Sensor connectors (J1n)
 
-Molex KK 254, 3-pin: **1 V+, 2 signal, 3 GND**. Seen from the top, ports 0-3 read V+ SIG GND left to right and ports 4-7
-(bottom edge) read GND SIG V+. Wire each to a panel connector with a short pigtail.
+Molex Micro-Fit 3.0, 3-pin, right-angle, shrouded and latching (43650-0300): **1 V+, 2 signal, 3 GND**. Seen from the top,
+ports 0-3 (top edge) read V+ SIG GND left to right and ports 4-7 (bottom edge) read GND SIG V+.
+
+**The sensors plug in from outside the box**, through both long walls; there are no pigtails or panel connectors.
+
+- The headers stand **2.3 mm past the board edges**, so with the board edge against a 2 mm wall they end about flush with its outside.
+- **Make each opening big enough for the plug with its latch**, not just for the header: the plug goes over the header's latch
+  ramp. Measure a real header and plug, and leave about 1 mm all round. Header positions are in the STEP model; its header
+  height (7 mm) is an estimate.
+- The base board's DB9s and microSD slot are in the bottom wall too, below ports 4-7.
+- Connectors stand out on **both** long sides, so the board can't drop into a one-piece box: make at least one long wall
+  removable, or split the box along the connector line.
+- Connectors and openings aren't sealed. Cover the openings of unused ports.
 
 ## How each port works
 
@@ -61,8 +72,8 @@ Molex KK 254, 3-pin: **1 V+, 2 signal, 3 GND**. Seen from the top, ports 0-3 rea
 |---|---|---|
 | 1 | 2x25 male pin header, 2.54 mm | J1, on the underside |
 | 2 | DIP-14 sockets | U1, U2 |
-| 8 | Molex 22-27-2031 KK 254 header, 3-pin | J10-J17 |
-| 8 | Molex 22-01-3037 housing + 24 crimp terminals 08-50-0114 | sensor pigtails |
+| 8 | Molex 43650-0300 Micro-Fit 3.0 header, 3-pin | J10-J17 |
+| 8 | Molex 43645-0300 plug housing + 24 female crimp terminals 43030-0007 | sensor cables |
 | up to 24 | jumper caps, 2.54 mm | 3 per port |
 | 1 | male pin strip, 2.54 mm, 72 pins in all | JP1n (3 + 1 each), JP2n (3), JP3n (2) |
 | 4 | M3 x 11 mm standoffs | base to daughter |
@@ -78,8 +89,8 @@ Molex KK 254, 3-pin: **1 V+, 2 signal, 3 GND**. Seen from the top, ports 0-3 rea
 `sh gen/build.sh` in Git Bash, from this folder: schematic, netlist, board, routing, `gen/check_ports.py` (traces every
 port in the finished board), ERC and DRC. It discards hand edits made in KiCad. STEP model: `../step/YamuraADDaughter_T41.step`.
 
-## Check results (rev A)
+## Check results (rev B)
 
 - **ERC:** 0. **DRC with schematic parity:** 0 errors, 0 unconnected pads, 0 mismatches.
-- **DRC warnings:** five GND pads with a thin or partial pour connection; tracks connect them too.
+- **DRC warnings:** two GND pads with a thin or partial pour connection; tracks connect them too.
 - Not built or tested.

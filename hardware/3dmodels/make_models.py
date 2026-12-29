@@ -36,6 +36,8 @@ MODELS = {
         ("CAN module PCB", -19.5, -2.5, SEAT, 1.5, 17.0, SEAT + T, BLUE),
         ("Module parts", -14.0, 2.0, SEAT + T, -5.0, 12.0, SEAT + T + 1.8, BLACK),
     ],
+    # Molex Micro-Fit 3.0 43650-0300: outline from the KiCad footprint, height approx
+    "MicroFit_43650_3": [("Micro-Fit 3-pin header", -3.325, -8.92, 0, 9.325, 0.98, 7.0, BLACK)],
     # Cable plug on the DB9 (KiCad has a model of the DB9 itself), outside a 2 mm box wall (approx).
     "DB9_plug": [("DB9 cable plug (outside the box)", -21.54, 13.0, -1.3, 10.46, 53.0, 14.0, GREY)],
     # AirLift 4201, 33.0 x 31.8 mm, flat on the daughter's underside: local +x = board -x

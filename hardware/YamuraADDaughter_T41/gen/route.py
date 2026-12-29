@@ -88,7 +88,7 @@ def edge_mask(reach):
         m |= (GX > x0 - reach) & (GX < x1 + reach) & (GY > y0 - reach) & (GY < y1 + reach)
     return m
 
-def blocked_masks(net, w):
+def blocked_masks(net, w, objs):
     """[F, B] masks of cells where a track of width w for `net` would violate clearance,
     plus a via mask."""
     reach_t = D.CLEARANCE + w / 2 + MARGIN
@@ -99,16 +99,18 @@ def blocked_masks(net, w):
         if o.net == net and o.kind != "hole":
             if o.kind in ("pad", "via"): paint(v, o, 0.26)      # drill-to-drill spacing holds within a net too
             continue
-        r_t = reach_t if o.kind != "hole" else HOLE_CLR + w / 2
+        hc = HOLE_CLR if o.kind == "hole" and o.hw > 1.55 else 0.25         # M3 hole, or a connector peg hole
+        r_t = reach_t if o.kind != "hole" else hc + w / 2
         for l in o.layers: paint(m[l], o, r_t)
-        paint(v, o, reach_v if o.kind != "hole" else HOLE_CLR + VIA_D / 2)
+        paint(v, o, reach_v if o.kind != "hole" else hc + VIA_D / 2)
     return m, v
 
 # ---------------------------------------------------------------- A*
 NB = [(1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
       (1, 1, DIAG), (1, -1, DIAG), (-1, 1, DIAG), (-1, -1, DIAG)]
 
-def astar(sources, goal_cells, goal_xy, m, v):
+def astar(sources, goal_cells, goal_xy, m, v, sm, sv):
+    """m, v: cells never allowed; sm, sv: extra cost of cells where the track would displace another net"""
     gx, gy = goal_xy
     def h(i, j):
         dx, dy = abs(i * G - gx) / G, abs(j * G - gy) / G
@@ -125,18 +127,18 @@ def astar(sources, goal_cells, goal_xy, m, v):
             while cur is not None: path.append(cur); cur = came[cur]
             return path[::-1]
         l, i, j = cur
-        ml = m[l]
+        ml = m[l]; sml = sm[l]
         for di, dj, c in NB:
             ni, nj = i + di, j + dj
             if not (0 <= ni < NX and 0 <= nj < NY) or ml[ni, nj]: continue
             if di and dj and (ml[i + di, j] or ml[i, j + dj]): continue
             if (l == 0 and dj and not di) or (l == 1 and di and not dj): c *= WRONG_DIR
-            nxt = (l, ni, nj); ng = gcost + c
+            nxt = (l, ni, nj); ng = gcost + c + sml[ni][nj]
             if ng < best.get(nxt, 1e18):
                 best[nxt] = ng; came[nxt] = cur
                 heapq.heappush(openh, (ng + h(ni, nj), ng, nxt))
         if not v[i, j]:
-            nxt = (1 - l, i, j); ng = gcost + VIA_COST
+            nxt = (1 - l, i, j); ng = gcost + VIA_COST + sv[i][j]
             if not m[1 - l][i, j] and ng < best.get(nxt, 1e18):
                 best[nxt] = ng; came[nxt] = cur
                 heapq.heappush(openh, (ng + h(i, j), ng, nxt))
@@ -165,12 +167,20 @@ def net_order():
     sig = sorted([n for n in nets if n not in power and n != "GND"], key=span)
     return [n for n in power if n in nets] + sig + ["GND"]     # GND last: the pours do most of it
 
-routed = {}     # net -> (edges set, vias set)
+routed = {}     # net -> (edges set, vias set, width)
+copper = {}     # net -> its track and via objects
 failed = []
+hist = [np.zeros((NX, NY)), np.zeros((NX, NY))]      # cells nets keep fighting over get dearer each time
+RIP = 6.0                                            # base cost per cell of displacing another net
 
 def route_net(net):
+    """Route a net, through other nets' tracks if it must; returns the nets it displaced."""
     w = D.net_width(net)
-    m, v = blocked_masks(net, w)
+    m, v = blocked_masks(net, w, base)
+    others = [o for n, os_ in copper.items() if n != net for o in os_]
+    m2, v2 = blocked_masks(net, w, base + others)
+    sm = [np.where(m2[l] & ~m[l], RIP + hist[l], 0.0).tolist() for l in (0, 1)]
+    sv = np.where(v2 & ~v, 3 * RIP + hist[0] + hist[1], 0.0).tolist()
     pads = pads_by_net[net]
     tree = set(pad_cells(pads[0], w)); connected = [pads[0]]; todo = pads[1:]
     edges, vias = set(), set()
@@ -183,7 +193,7 @@ def route_net(net):
         else:
             # make sure source/goal cells inside own pads are usable
             for (l, i, j) in goal | tree: m[l][i, j] = False
-            path = astar(list(tree), goal, (tgt.cx, tgt.cy), m, v)
+            path = astar(list(tree), goal, (tgt.cx, tgt.cy), m, v, sm, sv)
         if path is None:
             failed.append((net, tgt.cx, tgt.cy)); todo.remove(tgt); continue
         for a, b in zip(path, path[1:]):
@@ -192,16 +202,35 @@ def route_net(net):
         tree |= set(path) | goal
         connected.append(tgt); todo.remove(tgt)
     routed[net] = (edges, vias, w)
-    # register copper so later nets keep clear
+    new = []
     for seg in merge(edges):
         (l, i1, j1), (_, i2, j2) = seg
         o = Obj(); o.kind = "seg"; o.net = net; o.layers = (l,); o.w = w
         o.x1, o.y1, o.x2, o.y2 = i1 * G, j1 * G, i2 * G, j2 * G
-        objs.append(o)
+        new.append(o)
     for (i, j) in vias:
         o = Obj(); o.kind = "via"; o.net = net; o.layers = (0, 1)
         o.cx, o.cy = i * G, j * G; o.hw = o.hh = o.rr = VIA_D / 2
-        objs.append(o)
+        new.append(o)
+    cells = {c for e in edges for c in e}
+    out = []
+    if any(m2[l][i, j] for l, i, j in cells) or any(v2[i, j] for i, j in vias):
+        for n, os_ in list(copper.items()):
+            if n == net: continue
+            a, b = blocked_masks(net, w, os_)
+            hit = [c for c in cells if a[c[0]][c[1], c[2]] and m2[c[0]][c[1], c[2]] and near(os_, c, w / 2)]
+            vhit = [c for c in vias if near(os_, (None, *c), VIA_D / 2)]
+            if hit or vhit:
+                for l, i, j in hit: hist[l][i, j] += 3.0
+                for i, j in vhit: hist[0][i, j] += 3.0; hist[1][i, j] += 3.0
+                out.append(n); del copper[n]; del routed[n]
+    copper[net] = new
+    return out
+
+def near(os_, cell, half):
+    """Is copper of half-width `half` at this cell (layer None = both) too close to any of these objects?"""
+    l, i, j = cell
+    return any((l is None or l in o.layers) and dist_field(o, i, i + 1, j, j + 1)[0, 0] < D.CLEARANCE + half + MARGIN for o in os_)
 
 def merge(edges):
     """Merge unit edges into straight segments, breaking at junctions and bends."""
@@ -227,19 +256,15 @@ def merge(edges):
     return segs
 
 t0 = time.time()
-# sequential routing can box a late net in; on failure, rip everything up and route
-# again with the failed nets first (a few attempts)
-base_objs = len(objs)          # pads and holes only - everything after is routed copper
+base = list(objs)              # pads and holes only
 order = net_order()
-for attempt in range(8):
-    del objs[base_objs:]; routed.clear(); failed.clear()
-    for net in order:
-        route_net(net)
-    if not failed:
-        break
-    bad = list(dict.fromkeys(n for n, _, _ in failed))
-    print(f"attempt {attempt + 1}: {bad} failed - rerouting with them first", flush=True)
-    order = bad + [n for n in order if n not in bad]
+queue, n_rip = list(order), 0
+while queue and time.time() - t0 < 240:      # takes about a minute
+    out = route_net(queue.pop(0))
+    n_rip += len(out); queue += [n for n in out if n not in queue]
+failed += [(n, 0, 0) for n in queue]
+for n in queue: routed.setdefault(n, (set(), set(), D.net_width(n)))
+print(f"{n_rip} nets moved out of the way and rerouted")
 for net in order:
     print(f"{net:14s} edges {len(routed[net][0]):4d} vias {len(routed[net][1]):2d}", flush=True)
 print(f"routed in {time.time() - t0:.1f}s; FAILED:", failed)

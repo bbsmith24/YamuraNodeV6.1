@@ -17,6 +17,7 @@ envelopes, not accurate models.
 | AirLift | Adafruit outline 33.0 × 31.8 mm; ESP32 position estimated |
 | Teensy 4.1 | 61 × 17.8 mm outline; USB, SD slot and chip positions estimated |
 | CAN module | the zone reserved for it in the base design; **measure yours** |
+| Micro-Fit header (A/D board) | outline from the KiCad footprint; **7 mm height estimated** |
 | DB9 cable plug | 32 × 15 × 40 mm outside a 2 mm box wall, **estimated**; the DB9 itself is KiCad's model |
 
 Regenerate, from `hardware/`:

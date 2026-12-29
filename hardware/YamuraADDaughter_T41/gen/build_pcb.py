@@ -58,9 +58,20 @@ def silk(p):
     """Silkscreen layer for a part's labels: the side it is mounted on."""
     return pcbnew.B_SilkS if p.get("side") == "B" else pcbnew.F_SilkS
 
+def make_microfit():
+    """KiCad's 43650-0300 footprint without the silkscreen that would run past the board edge."""
+    io = pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.KICAD_SEXP)
+    fp = pcbnew.FootprintLoad(D.KLIB + "Connector_Molex.pretty", D.MF3_KICAD)
+    for g in list(fp.GraphicalItems()):
+        if g.GetLayer() == pcbnew.F_SilkS and isinstance(g, pcbnew.PCB_SHAPE) and g.GetBoundingBox().GetTop() < -MM(D.MF3_IN - 0.3):
+            fp.Remove(g)
+    fp.SetFPID(pcbnew.LIB_ID(D.LIB, D.MF3.split(":")[1]))
+    io.FootprintSave(LIBDIR, fp)
+
 def main():
     make_jumper_t("JP_T3", -1); make_jumper_t("JP_T3_B", 1)
     board = pcbnew.BOARD()
+    make_microfit()
     ds = board.GetDesignSettings()
     ds.SetCopperLayerCount(2)
     # net classes
