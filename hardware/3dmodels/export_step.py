@@ -35,7 +35,7 @@ MODELS = {
     "YamuraHubDaughter_T41": {
         # J1 is a front footprint but its header is on the underside: turned over about y
         "J1": (False, [(HEADER50, (84.27, -3.81, -1.6), (0, 180, 0))]),
-        "J2": (True, [(OURS % "Display_MSP4031", (0, 0, 0), (0, 0, 0))]),
+        "J2": (False, [(OURS % "Display_MSP4031_soldered", (0, 0, 0), (0, 0, 0))]),
         "A1": (True, [(OURS % "AirLift_4201", (0, 0, 0), (0, 0, 0))]),
     },
     "YamuraADDaughter_T41": {
@@ -46,7 +46,7 @@ MODELS = {
         "A1": (False, [(OURS % "Teensy41_LP", (0, 0, 0), (0, 0, 0))]),
         "A2": (False, [(OURS % "CANModule_VP230_LP", (0, 0, 0), (0, 0, 0))]),
         "A3": (False, [(OURS % "AirLift_4201_LP", (0, 0, 0), (0, 0, 0))]),
-        "J2": (False, [(OURS % "Display_MSP4031_LP", (0, 0, 0), (0, 0, 0))]),
+        "J2": (False, [(OURS % "Display_MSP4031_soldered", (0, 0, 0), (0, 0, 0))]),
         "F1": (False, [(OURS % "PTC_MF-R110_flat", (0, 0, 0), (0, 0, 0))]),
     },
 }
@@ -112,7 +112,7 @@ def main():
     def display_standoffs(board):
         plugs(board)
         for i in range(4):
-            add_model(board.FindFootprintByReference("H%d" % (i + 1)), OURS % "Standoff_7mm5", (0, 0, 0), (0, 0, 0))
+            add_model(board.FindFootprintByReference("H%d" % (i + 1)), OURS % "Standoff_5mm", (0, 0, 0), (0, 0, 0))
     if "YamuraHubSB_T41" in names:
         export(temp_copy("YamuraHubSB_T41", display_standoffs), os.path.join(OUT, "YamuraHubSB_box.step"))
     if not {"YamuraBase_T41", "YamuraHubDaughter_T41"} & set(names): return
@@ -127,8 +127,8 @@ def main():
             if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
                 x = (p.GetPosition().x - j1.GetPosition().x) / 1e6
                 y = (p.GetPosition().y - j1.GetPosition().y) / 1e6
-                for z in (0, -T - 11.0):                # daughter to display, base to daughter
-                    add_model(j1, OURS % "Standoff_11mm", (x, -y, z), (0, 0, 0))
+                add_model(j1, OURS % "Standoff_5mm", (x, -y, 0), (0, 0, 0))              # daughter to display
+                add_model(j1, OURS % "Standoff_11mm", (x, -y, -T - 11.0), (0, 0, 0))     # base to daughter
     export(temp_copy("YamuraHubDaughter_T41", stack), os.path.join(OUT, "YamuraHub_stack.step"))
 
 

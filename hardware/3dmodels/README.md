@@ -1,6 +1,6 @@
 # 3D stand-ins and STEP files for box design
 
-`../step/YamuraHub_stack.step` is the whole hub: base board, daughter, display, 11 mm standoffs, and
+`../step/YamuraHub_stack.step` is the whole hub: base board, daughter, display, 11 mm and 5 mm standoffs, and
 DB9 cable plugs. Insert it into Fusion and draw the box
 around it. `../step/YamuraBase_T41.step` and `../step/YamuraHubDaughter_T41.step` are the boards alone.
 

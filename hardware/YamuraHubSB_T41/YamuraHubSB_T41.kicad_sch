@@ -7,9 +7,9 @@
 	(title_block
 		(title "YamuraLog hub - single board")
 		(date "2026-12-29")
-		(rev "B")
+		(rev "C")
 		(company "Yamura Motors LLC")
-		(comment 1 "Teensy 4.1, AirLift, 5V/3V3, CAN FD, 4in display socket")
+		(comment 1 "Teensy 4.1, AirLift, 5V/3V3, CAN FD, 4in display")
 	)
 	(lib_symbols
 		(symbol
@@ -6527,7 +6527,7 @@
 		)
 		(property
 			"Value"
-			"Display socket (MSP4031 14-pin)"
+			"Display MSP4031, soldered in (14 pins)"
 			(at 350.52 100.33 0)
 			(effects
 				(font
@@ -6537,7 +6537,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_PinSocket_2.54mm:PinSocket_1x14_P2.54mm_Vertical"
+			"Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical"
 			(at 350.52 96.52 0)
 			(hide yes)
 			(effects

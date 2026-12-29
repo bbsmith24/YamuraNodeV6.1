@@ -45,15 +45,18 @@ MODELS = {
         ("AirLift PCB", -1.3, -2.53, SPACER_H, 30.5, 30.47, SPACER_H + T, BLACK),
         ("ESP32 module", 5.0, 5.0, SPACER_H + T, 30.5, 23.0, SPACER_H + 4.8, SILVER),
     ],
-    # MSP4031 display in J2 (footprint rotated 180, so local = J2 - board). PCB 108 x 60.88, LCD
-    # 94.57 x 60.88 x 2.5 + touch glass 1.35 (LCD wiki); glass assumed centred along the length.
-    "Display_MSP4031": [
-        ("Display pin strip", -1.27, -1.27, SOCKET_H, 1.27, 34.29, SEAT, BLACK),
-        ("Display PCB", -106.0, -13.93, SEAT, 2.0, 46.95, SEAT + T, PCB_GREEN),
-        ("LCD", -99.285, -13.93, SEAT + T, -4.715, 46.95, SEAT + T + 2.5, SILVER),
-        ("Touch glass", -99.285, -13.93, SEAT + T + 2.5, -4.715, 46.95, SEAT + T + 3.85, BLACK),
-        ("Active area", -93.76, -11.33, SEAT + T + 3.85, -10.24, 44.35, SEAT + T + 3.9, BLUE),
+    # MSP4031 display, its pins soldered straight into J2 of either hub board, 5 mm above it (footprint rotated 180,
+    # so local = J2 - board). PCB 108 x 60.88, LCD 94.57 x 60.88 x 2.5 + touch glass 1.35 (LCD wiki); glass assumed
+    # centred along the length.
+    "Display_MSP4031_soldered": [
+        ("Display pins", -0.32, -0.32, -T - 1.0, 0.32, 33.34, 2.5, SILVER),
+        ("Display pin strip", -1.27, -1.27, 2.5, 1.27, 34.29, 5.0, BLACK),
+        ("Display PCB", -106.0, -13.93, 5.0, 2.0, 46.95, 5.0 + T, PCB_GREEN),
+        ("LCD", -99.285, -13.93, 5.0 + T, -4.715, 46.95, 5.0 + T + 2.5, SILVER),
+        ("Touch glass", -99.285, -13.93, 5.0 + T + 2.5, -4.715, 46.95, 5.0 + T + 3.85, BLACK),
+        ("Active area", -93.76, -11.33, 5.0 + T + 3.85, -10.24, 44.35, 5.0 + T + 3.9, BLUE),
     ],
+    "Standoff_5mm": [("M3 standoff 5 mm", -2.75, -2.75, 0, 2.75, 2.75, 5.0, SILVER)],
     # 11 mm M3 standoff, 5.5 mm across flats, shown square. Origin = screw axis. Stack STEP only.
     "Standoff_11mm": [("M3 standoff 11 mm", -2.75, -2.75, 0, 2.75, 2.75, 11.0, SILVER)],
 }
@@ -74,12 +77,10 @@ _down = LP_SOCKET_H - SOCKET_H
 MODELS.update({
     "Teensy41_LP": low_profile("Teensy41_board", [(-8.89, -30.48, -6.35, 30.48), (6.35, -30.48, 8.89, 30.48)], _down),
     "CANModule_VP230_LP": low_profile("CANModule_VP230", [(-1.27, -1.27, 1.27, 13.97)], _down),
-    "Display_MSP4031_LP": low_profile("Display_MSP4031", [(-1.27, -1.27, 1.27, 34.29)], _down),
     "AirLift_4201_LP": low_profile("AirLift_4201", [(-1.27, -1.27, 1.27, 29.21)], LP_SOCKET_H)
                        + [("Pin strip", -1.27, -1.27, LP_SOCKET_H, 1.27, 29.21, LP_SOCKET_H + SPACER_H, BLACK)],
     # Bourns MF-R110 (1.1 A hold): 8.9 x 14.0 x 3.0 mm max, leads bent so the body lies flat
     "PTC_MF-R110_flat": [("PTC 1.1 A", -1.9, -15.4, 0.5, 7.0, -1.4, 3.5, YELLOW)],
-    "Standoff_7mm5": [("M3 standoff 7.5 mm", -2.75, -2.75, 0, 2.75, 2.75, LP_SOCKET_H + SPACER_H, SILVER)],
 })
 
 

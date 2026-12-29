@@ -191,8 +191,8 @@ def main():
     # front: covered by the display
     rect(pcbnew.F_Fab, D.DISP_X0, D.DISP_Y0, D.DISP_X0 + D.DISP_W, D.DISP_Y0 + D.DISP_H, 0.1)
     text(board, D.TITLE + "  rev " + D.REV, 48.0, 14.0, 1.0, F)
-    text(board, "DISPLAY MSP4031 (4.0in ST7796S) plugs into J2", 48.0, 17.0, 0.8, F)
-    text(board, "Trim all leads flush on this side", 48.0, 19.5, 0.8, F)
+    text(board, "DISPLAY MSP4031 (4.0in ST7796S) - solder into J2", 48.0, 17.0, 0.8, F)
+    text(board, "Trim all leads here to 1.5 mm max", 48.0, 19.5, 0.8, F)
     # back: module outlines and assembly notes (mirrored so they read correctly from the back)
     rect(pcbnew.B_Fab, *D.CANMOD_ZONE, 0.1)
     rect(pcbnew.B_Fab, *D.AIRLIFT_BODY, 0.1)

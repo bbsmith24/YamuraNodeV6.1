@@ -1,7 +1,7 @@
-# YamuraLog hub, single board (rev B)
+# YamuraLog hub, single board (rev C)
 
 The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CAN FD transceiver, 5 V and
-3.3 V supplies, and a socket for the 4.0" display. It replaces the
+3.3 V supplies, and the 4.0" display, soldered in. It replaces the
 [YamuraBase_T41](../YamuraBase_T41/README.md) + [YamuraHubDaughter_T41](../YamuraHubDaughter_T41/README.md)
 stack where height matters. Pins come from `YamuraHubV6.1/src/main.h` (teensy41 branch), so the hub
 firmware runs unchanged. It has the same DB9 female bus connectors as the base board.
@@ -10,13 +10,14 @@ firmware runs unchanged. It has the same DB9 female bus connectors as the base b
 
 ## Box size (inside, approximate)
 
-**127 × 96 × 32 mm** (length × width × height). The board is 26.7 mm thick overall with the display on it
-(12.1 back parts + 1.6 board + 7.5 display gap + 5.45 display), plus about 5 mm clearance. The bottom long edge goes
+**127 × 96 × 30 mm** (length × width × height). The board is 24.2 mm thick overall with the display on it
+(12.1 back parts + 1.6 board + 5 display gap + 5.45 display), plus about 5 mm clearance. The bottom long edge goes
 **against the box wall**, with cut-outs for the two DB9s.
 
 The buttons and LEDs mount in the lid over the 25 mm strip below the display. They're above the board there, so
-panel buttons can be about **12 mm deep** behind the lid, terminals included. Put the buttons on the right half: J5, J6 and
-their plugs take the left.
+panel buttons can be about **9.5 mm deep** behind the lid, terminals included (rev B: 12 mm). Put the buttons on the left
+half: J5, J6 and their plugs take the right, at the Teensy's end. Keep the buttons between the display and the DB9 pin rows
+(that's about 15 mm), or make them about 8 mm deep: the DB9s' solder joints stick up there.
 
 `../step/YamuraHubSB_box.step` is the model to design the box around.
 
@@ -24,7 +25,7 @@ their plugs take the left.
 
 | Where | What |
 |---|---|
-| Front | J2, the display socket; the display covers the top 68 mm of the board on 4 M3 holes (102 × 54.88 mm), shared with the box standoffs. J5 buttons and J6 LEDs, right-angle, on the strip below it |
+| Front | the display, soldered into J2; it covers the top 68 mm of the board on 4 M3 holes (102 × 54.88 mm), shared with the box standoffs. J5 buttons and J6 LEDs, right-angle, on the strip below it at the Teensy's end, clear of the DB9s |
 | Back | everything else, 12.5 mm maximum height |
 | Bottom long edge | J3/J4, the CAN DB9s (back side), 34 mm apart, through the box wall |
 | Top edge | Teensy's microSD slot |
@@ -40,7 +41,7 @@ Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that ed
 | J3, J4 | DB9 female, right-angle, in parallel | 2 CAN_L, 7 CAN_H, 3/6/shell GND, 9 +12V bus |
 | J5 (front) | 1x4 right-angle pin header | SEL (D16), UP (D17), DOWN (D18), GND |
 | J6 (front) | 1x3 right-angle pin header | REC red (D21), GPS green (D22), GND; 330 Ω on the board |
-| J2 | 1x14 female, front | VCC and LED +5V, GND, CS D15, RST D4, RS D2, SDI D11, SCK D13; SDO, SD_CS and touch not connected |
+| J2 | 14 holes for the display's own pins, soldered; display on the front | VCC and LED +5V, GND, CS D15, RST D4, RS D2, SDI D11, SCK D13; SDO, SD_CS and touch not connected |
 
 - **12 V:** from the bus, pin 9 of J3 or J4 → F1 (1.1 A PTC, this board only) → D1 (reverse polarity) → +12V, clamped by D2.
   Pin 9 runs straight through between J3 and J4, so the nodes' supply doesn't go through F1. One DB9 **power pigtail** at an
@@ -63,17 +64,20 @@ Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that ed
 | 2 | 1x24 female header, **5 mm tall** | Teensy |
 | 1 | 1x6 female header, **5 mm tall** | CAN module |
 | 1 | 1x12 female header, **5 mm tall** | AirLift |
-| 1 | 1x14 female header, **5 mm tall** (the J2 line) | display |
 | 2, 1 | 1x24 and 1x12 male pin strips | Teensy, AirLift |
 | 1 | DB9 power pigtail: DB9 male, 120 Ω, 3 A inline fuse, on/off switch | whole bus |
-| 4 | M3 standoff, 7.5 mm | board to display |
+| 4 | M3 standoff, 5 mm | board to display |
 | 6 | M3 standoff, 14 mm or longer | box floor to board |
 | 2 pairs | 4-40 jackscrews | DB9s to the box wall |
 
 ## Assembly
 
 - **Cut the Teensy's VUSB-VIN pad**, and **remove R2 (120 Ω) from the CAN module**.
-- **Trim every lead flush on the front:** the display is 7.5 mm above it, and its own parts hang up to 2.2 mm down.
+- **Solder the display last.** It covers every joint on the front. Test it on jumper wires first, since it's hard to remove.
+- **Trim every lead on the front to 1.5 mm or less** and check for shorts first: the display is 5 mm above it, and its own
+  parts hang up to 2.2 mm down.
+- **Fitting the display:** unplug the AirLift, bolt the display on with the 5 mm standoffs, then solder its 14 pins from the
+  back. Trim them to about 1 mm and cover them with Kapton tape before plugging the AirLift back in.
 - **Fold F1 flat** over its outline on the board, body just clear of the surface. Standing up it is 14 mm tall.
 - Low-profile sockets are shallow: trim the modules' pins if they don't seat fully.
 
@@ -82,16 +86,18 @@ Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that ed
 1. **AirLift:** pin order VIN, 3Vo, GND, SCK, MISO, MOSI, CS, BUSY, RST, GP0, RXI, TXO, on the edge opposite the antenna.
 2. **Display:** header 2.0 mm in from the left short edge, centred, pin 1 (VCC) nearest the bottom edge, front view.
 3. **CAN module:** 3V3, GND, CTX, CRX, CANH, CANL, body within the outline on B.Fab.
-4. **Sockets:** the heights here assume 5.0 mm sockets plus a 2.5 mm pin strip. Measure what you buy, and match the
-   display standoffs to it.
+4. **Sockets:** the heights here assume 5.0 mm sockets plus a 2.5 mm pin strip. Measure what you buy.
+5. **Display pin length and gap:** the pins must reach through this board at a 5 mm gap. That takes about 7.5 mm of pin
+   below the display's PCB, counting the plastic strip; about 8.5 mm is assumed. Use 4 mm standoffs if they're short, as
+   long as the parts on the display's back clear the trimmed leads.
 
-## Check results (rev B)
+## Check results (rev C)
 
 - **ERC:** 0 errors, 0 warnings.
-- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Two warnings: GND pads with a partial pour
-  connection, both also connected by tracks.
+- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. One warning: a GND pad (U2) with a partial pour
+  connection, also connected by a track.
 - Teensy nets compared with the hub carrier rev C: the same, apart from the dropped I2C pins and the renamed 3.3 V net.
-  Display socket position and pinout are the same as the hub daughter's.
+  Display hole positions and pinout are the same as the hub daughter's.
 - **Not built or checked against real parts.**
 
 ## Regenerating

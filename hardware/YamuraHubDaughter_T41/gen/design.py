@@ -4,7 +4,8 @@ Single source of truth for parts, placement and connectivity (same flow as the b
 
 Carries the hub-specific parts:
   * Hosyond / LCDwiki MSP4031 4.0" 320x480 ST7796S SPI display (capacitive touch not used),
-    plugged into J2 on the front, held by M3 standoffs at its own four holes.
+    its own 14 pins soldered into J2, 5 mm above the front on M3 standoffs at its own four holes.
+    Nothing else may stand on the front.
   * Adafruit AirLift (ESP32 WiFi co-processor, 4201), soldered flat to the underside by its
     12-pin header (no room for a socket in the 11 mm stack), antenna end at the left edge where
     the daughter overhangs the base board, with no copper under it.
@@ -19,7 +20,7 @@ Coordinates are daughter top view. The base board sits under it at x offset BASE
 
 BOARD_W, BOARD_H = 122.0, 68.0          # display 108 x 60.88 + margins (= hub carrier rev B)
 TITLE = "YamuraLog hub daughter - display + AirLift"
-REV = "A"
+REV = "B"                               # B: display soldered in (no socket), C3 moved to the underside
 NAME = "YamuraHubDaughter_T41"
 LIB = "YamuraHubD"
 BASE_W = 109.0
@@ -81,7 +82,7 @@ PARTS = [
     # base board's four M3 holes (stack standoffs) and its outline
     dict(ref="J1", value="To base J5: 2x25 male header, underside", fp=LIB + ":Daughter_Interface",
          pos=(BASE_DX, 0.0), rot=0, side="F", hide_ref=True, sym="local:DaughterHeader", pins=HDR_NETS),
-    dict(ref="J2", value="Display socket (MSP4031 14-pin)", fp="Connector_PinSocket_2.54mm:PinSocket_1x14_P2.54mm_Vertical",
+    dict(ref="J2", value="Display MSP4031, soldered in (14 pins)", fp=HDR % 14,
          pos=(DISP_HDR_X, DISP_HDR_PIN1_Y), rot=180, side="F", sym="Connector_Generic:Conn_01x14",
          pins={"1": "+5V", "2": "GND", "3": "TFT_CS", "4": "TFT_RST", "5": "TFT_DC", "6": "MOSI",
                "7": "SCK", "8": "+5V"},
@@ -111,8 +112,8 @@ PARTS = [
          rot=0, side="B", sym="Device:C_Polarized", pins={"1": "+5V", "2": "GND"}),
     dict(ref="C2", value="100nF", fp=DISC, pos=(40.0, 52.0), rot=0, side="B", sym="Device:C",
          pins={"1": "+5V", "2": "GND"}),          # at the AirLift
-    dict(ref="C3", value="100nF", fp=DISC, pos=(20.0, 56.0), rot=0, side="F", sym="Device:C",
-         pins={"1": "+5V", "2": "GND"}),          # at the display, under it
+    dict(ref="C3", value="100nF", fp=DISC, pos=(20.0, 56.0), rot=0, side="B", sym="Device:C",
+         pins={"1": "+5V", "2": "GND"}),          # at the display
 ]
 # The four M3 holes come with J1's Daughter_Interface footprint (the base board's holes), and sit on
 # the display's own holes: one set of screw axes for base, daughter and display.

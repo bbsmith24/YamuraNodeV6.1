@@ -213,7 +213,7 @@ def main():
            [Sym("generator_version"), "10.0"], [Sym("uuid"), ROOT_UUID], [Sym("paper"), "A3"],
            [Sym("title_block"), [Sym("title"), D.TITLE], [Sym("date"), datetime.date.today().isoformat()],
             [Sym("rev"), D.REV], [Sym("company"), "Yamura Motors LLC"],
-            [Sym("comment"), 1, "Teensy 4.1, AirLift, 5V/3V3, CAN FD, 4in display socket"]],
+            [Sym("comment"), 1, "Teensy 4.1, AirLift, 5V/3V3, CAN FD, 4in display"]],
            [Sym("lib_symbols")] + list(lib_syms.values())] + items + \
           [[Sym("sheet_instances"), [Sym("path"), "/", [Sym("page"), "1"]]], [Sym("embedded_fonts"), Sym("no")]]
     open(SCH, "w", encoding="utf-8").write(dump(doc) + "\n")

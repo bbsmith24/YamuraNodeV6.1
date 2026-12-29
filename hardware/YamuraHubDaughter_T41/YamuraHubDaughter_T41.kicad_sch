@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "YamuraLog hub daughter - display + AirLift")
-		(date "2026-12-20")
-		(rev "A")
+		(date "2026-12-29")
+		(rev "B")
 		(company "Yamura Motors LLC")
 		(comment 1 "2-layer through-hole hub daughter: 4in ST7796S display, AirLift, panel buttons/LEDs")
 	)
@@ -4167,7 +4167,7 @@
 		)
 		(property
 			"Value"
-			"Display socket (MSP4031 14-pin)"
+			"Display MSP4031, soldered in (14 pins)"
 			(at 264.16 80.01 0)
 			(effects
 				(font
@@ -4177,7 +4177,7 @@
 		)
 		(property
 			"Footprint"
-			"Connector_PinSocket_2.54mm:PinSocket_1x14_P2.54mm_Vertical"
+			"Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical"
 			(at 264.16 76.2 0)
 			(hide yes)
 			(effects

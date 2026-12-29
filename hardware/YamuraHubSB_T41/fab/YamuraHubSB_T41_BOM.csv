@@ -10,7 +10,7 @@
 "D1","1N5822","Diode_THT:D_DO-201AD_P15.24mm_Horizontal","1"
 "D2","1.5KE20A (TVS)","Diode_THT:D_DO-201AE_P5.08mm_Vertical_CathodeUp","1"
 "F1","MF-R110 (1.1A PTC)","YamuraHubSB:PTC_MF-R110_FoldedFlat","1"
-"J2","Display socket (MSP4031 14-pin)","Connector_PinSocket_2.54mm:PinSocket_1x14_P2.54mm_Vertical","1"
+"J2","Display MSP4031, soldered in (14 pins)","Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical","1"
 "J3","CAN bus A (DB9 female)","Connector_Dsub:DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm","1"
 "J4","CAN bus B (DB9 female)","Connector_Dsub:DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm","1"
 "J5","Panel buttons (right-angle)","Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Horizontal","1"

@@ -200,14 +200,14 @@ def main():
     F, B = pcbnew.F_SilkS, pcbnew.B_SilkS
     # front: the display covers almost all of it - outline, and notes clear of pads
     rect(pcbnew.F_Fab, D.DISP_X0, D.DISP_Y0, D.DISP_X0 + D.DISP_W, D.DISP_Y0 + D.DISP_H, 0.1)
-    text(board, "DISPLAY MSP4031 (4.0in ST7796S) - plugs into J2", 60.0, 11.5, 1.0, F)
-    text(board, "M3 standoffs on the 4 corner holes, header end over J2", 60.0, 14.0, 0.8, F)
+    text(board, "DISPLAY MSP4031 (4.0in ST7796S) - solder into J2", 60.0, 11.5, 1.0, F)
+    text(board, "5 mm M3 standoffs on the 4 corner holes. Trim all leads here to 1.5 mm or less", 60.0, 14.0, 0.8, F)
     text(board, D.TITLE + "  rev " + D.REV, 60.0, 16.5, 0.8, F)
     text(board, "Stacks 11 mm above YamuraBase_T41 (J1 underside -> base J5)", 60.0, 19.0, 0.8, F)
     # back: AirLift body and antenna keep-out, the base board outline, labels
     rect(pcbnew.B_Fab, *D.AIRLIFT_BODY, 0.1)
     ax = (D.AIRLIFT_BODY[0] + D.AIRLIFT_BODY[2]) / 2
-    text(board, "AirLift (soldered flat)", ax + 2.0, D.AIRLIFT_BODY[1] + 2.5, 1.0, B)
+    text(board, "AirLift: fit after display", ax + 2.0, D.AIRLIFT_BODY[1] + 2.5, 1.0, B)
     text(board, "antenna end", 4.0, 34.0, 0.8, B, 90)
     kx0, ky0, kx1, ky1 = D.KEEPOUTS[0]
     rect(B, kx0 + 0.6, ky0, kx1, ky1, 0.12)

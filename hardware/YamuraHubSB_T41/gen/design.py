@@ -1,21 +1,22 @@
-"""YamuraLog hub - single board: Teensy 4.1 + AirLift + 5 V / 3.3 V + CAN transceiver + display socket.
+"""YamuraLog hub - single board: Teensy 4.1 + AirLift + 5 V / 3.3 V + CAN transceiver + display.
 
 Single source of truth for parts, placement and connectivity (same scripted flow as YamuraBase_T41).
 Replaces the base + hub daughter stack where box height matters. Pins from YamuraHubV6.1 src/main.h
 (teensy41 branch), so the hub firmware runs unchanged.
 
 Layout (coordinates are the top view, display side):
-  * FRONT: only the display socket J2. The MSP4031 display covers the whole board on 4 shared M3 holes.
+  * FRONT: only the MSP4031 display, its pins soldered into J2, 5 mm above the board on 4 shared M3 holes.
   * BACK: everything else, no taller than about 12.5 mm (low-profile 5 mm sockets, fuse folded flat).
   * The board runs 25 mm on below the display. The CAN DB9s (back) sit on that bottom edge, through the
-    box wall. The buttons and LEDs mount in the lid over the same strip; their headers are on the FRONT.
+    box wall. The buttons and LEDs mount in the lid over the same strip; their headers are on the FRONT,
+    at the Teensy's end, clear of the DB9s.
   * microSD slot at the top edge, USB towards the bottom edge, over the strip.
 """
 
 BOARD_W, MAIN_H = 122.0, 68.0           # display 108 x 60.88 + margins (as the hub daughter)
 BOARD_H = MAIN_H + 25.0                 # + the strip under the buttons, for the DB9s
 TITLE = "YamuraLog hub - single board"
-REV = "B"                               # B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
+REV = "C"                               # C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
 NAME = "YamuraHubSB_T41"
 LIB = "YamuraHubSB"
 
@@ -109,7 +110,8 @@ PARTS = [
                "8": "WIFI_BUSY", "9": "WIFI_RST"},
          pinnames=["VIN", "3Vo", "GND", "SCK", "MISO", "MOSI", "CS", "BUSY", "~RST", "GP0", "RXI", "TXO"],
          label_side="left"),
-    dict(ref="J2", value="Display socket (MSP4031 14-pin)", fp=SOCK % 14,
+    dict(ref="J2", value="Display MSP4031, soldered in (14 pins)",
+         fp="Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical",
          pos=(DISP_HDR_X, DISP_HDR_PIN1_Y), rot=180, side="F", sym="Connector_Generic:Conn_01x14",
          ref_pos=(12.6, 15.0), pins={"1": "+5V", "2": "GND", "3": "TFT_CS", "4": "TFT_RST", "5": "TFT_DC", "6": "MOSI",
                "7": "SCK", "8": "+5V"},
@@ -119,12 +121,12 @@ PARTS = [
          ref_pos=(17.54, 88.5), sym=DB9_SYM, pins=BUS_PINS),
     dict(ref="J4", value="CAN bus B (DB9 female)", fp=DB9, pos=(46.0, DB9_Y), rot=0, side="B",
          ref_pos=(51.54, 88.5), sym=DB9_SYM, pins=BUS_PINS),
-    dict(ref="J5", value="Panel buttons (right-angle)", fp=HDR_H % 4, pos=(24.13, 69.85), rot=270, side="F",
-         ref_pos=(13.8, 70.5), sym="Connector_Generic:Conn_01x04",
+    dict(ref="J5", value="Panel buttons (right-angle)", fp=HDR_H % 4, pos=(101.6, 69.85), rot=270, side="F",
+         ref_pos=(91.3, 70.5), sym="Connector_Generic:Conn_01x04",
          pins={"1": "BTN_SELECT", "2": "BTN_UP", "3": "BTN_DOWN", "4": "GND"},
          pinnames=["SEL", "UP", "DN", "GND"], label_side="above"),
-    dict(ref="J6", value="Panel LEDs (REC red, GPS green)", fp=HDR_H % 3, pos=(36.83, 69.85), rot=270, side="F",
-         ref_pos=(39.6, 70.5), sym="Connector_Generic:Conn_01x03",
+    dict(ref="J6", value="Panel LEDs (REC red, GPS green)", fp=HDR_H % 3, pos=(83.82, 69.85), rot=270, side="F",
+         ref_pos=(86.6, 70.5), sym="Connector_Generic:Conn_01x03",
          pins={"1": "LED_REC", "2": "LED_GPS", "3": "GND"}, pinnames=["REC", "GPS", "GND"], label_side="above"),
     # 12 V: bus (DB9 pin 9) -> F1 -> D1 (reverse polarity) -> +12V. Pin 9 runs straight through J3-J4 to the nodes
     dict(ref="D1", value="1N5822", fp="Diode_THT:D_DO-201AD_P15.24mm_Horizontal", pos=(81.28, 44.45), rot=270,
