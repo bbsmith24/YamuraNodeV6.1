@@ -52,6 +52,32 @@ ports 0-3 (top edge) read V+ SIG GND left to right and ports 4-7 (bottom edge) r
   removable, or split the box along the connector line.
 - Connectors and openings aren't sealed. Cover the openings of unused ports.
 
+## Box size
+
+About **132 x 69 x 48 mm inside** (length x width x height), or 136 x 73 x 52 mm outside with 2 mm walls. This is for the
+base board and this board stacked.
+
+| Direction | What sets it |
+|---|---|
+| Length, 132 mm | 127 mm A/D board + about 2.5 mm at each end |
+| Width, 69 mm | 68 mm boards, long walls against the board edges |
+| Height, 48 mm | 2 clearance + 16 parts under the base board + 1.6 base board + 11 gap + 1.6 A/D board + about 13 parts on top + about 2 clearance |
+
+Openings, as heights above the inside floor with 18 mm standoffs under the base board. "Top" and "bottom" are the long
+walls as seen from above; the port heights are for the headers alone, before the allowance for plug and latch:
+
+| Opening | Wall | Height |
+|---|---|---|
+| microSD slot | bottom | about 4-5.5 mm |
+| Two DB9s | bottom | about 5.5-18 mm |
+| Ports 4-7 | bottom | about 32-39 mm |
+| Ports 0-3 | top | about 32-39 mm |
+
+Outside the box, allow about 50 mm at the bottom wall for DB9 plugs and cables, and 25-30 mm at the top wall for sensor plugs.
+
+The 13 mm for the parts on top (the MF-R025 fuses are the tallest) and the 7 mm header height are estimates: **measure
+real parts before cutting**. Bending the fuses over could save about 3-4 mm of height.
+
 ## How each port works
 
 - **Supply:** JP1n, then a 0.25 A resettable fuse (Fn), so one shorted sensor cable doesn't stop the node. Allow for all
