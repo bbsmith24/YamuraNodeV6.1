@@ -4,10 +4,10 @@ Single source of truth for parts, placement and connectivity. build_sch.py and b
 both read this file, so the schematic and board always agree. See ../DESIGN.md for the
 decisions behind it.
 
-The parts every YamuraLog box shares (hub and all nodes): socketed Teensy 4.1, 12 V input
-(Molex Mini-Fit Jr pigtail to a panel quick-connect) diode-ORed with bus power, 5 V and 3.3 V
+The parts every YamuraLog box shares (hub and all nodes): socketed Teensy 4.1, 12 V from
+the bus (DB9 pin 9), 5 V and 3.3 V
 switchers with filtering, SN65HVD230 "VP230" CAN breakout on CAN3 (pins 30/31), and two
-Mini-Fit Jr 2x2 bus connectors in parallel (pigtails to panel connectors). Every other Teensy
+board-mounted DB9 females in parallel (bus in / bus out), through the box wall. Every other Teensy
 pin goes to the 2x25 daughter header J5. No bus termination on the board: external
 terminator plugs at the two ends of the bus.
 
@@ -20,7 +20,7 @@ BOARD_W, BOARD_H = 109.0, 68.0
 # display share four screw axes: box - standoff - base - 11 mm standoff - daughter - display.
 HOLE_PITCH_X, HOLE_PITCH_Y = 102.0, 54.88
 TITLE = "YamuraLog base board - Teensy 4.1"
-REV = "A"
+REV = "B"                         # B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
 NAME = "YamuraBase_T41"          # KiCad project name
 LIB = "YamuraBase"               # project symbol / footprint library name
 
@@ -28,14 +28,14 @@ KLIB = "C:/Program Files/KiCad/10.0/share/kicad/footprints/"
 
 # Net classes: (track width mm, nets)
 NETCLASS = {
-    "Power12": (1.0, ["+12V_IN", "+12V", "+12V_F", "+12V_BUS"]),
+    "Power12": (1.0, ["+12V", "+12V_BUS"]),
     "Power5":  (0.8, ["+5V"]),
     "Power3":  (0.5, ["+3V3", "+3V3_T"]),
     "Gnd":     (0.6, ["GND"]),
 }
 SIGNAL_W = 0.3
 CLEARANCE = 0.2
-POWER_NETS = ["+12V_IN", "+12V", "+12V_F", "+12V_BUS", "+5V", "+3V3", "+3V3_T"]
+POWER_NETS = ["+12V", "+12V_BUS", "+5V", "+3V3", "+3V3_T"]
 
 # ---------------------------------------------------------------------------
 # Teensy 4.1 pinout, DIP-style numbering of the 48 edge pins (top view, USB up):
@@ -85,14 +85,13 @@ CORNER_HOLES = [(_hx0, _hy0), (_hx0 + HOLE_PITCH_X, _hy0), (_hx0, _hy0 + HOLE_PI
 TEENSY_X, TEENSY_Y = 83.0, 34.29
 J5_POS = (TEENSY_X + 1.27, TEENSY_Y - 30.48)      # pin 1; header centred between the Teensy rows
 CANMOD_ZONE = (28.0, 30.5, 46.5, 50.0)             # x0, y0, x1, y1: where the CAN module body sits
-# Right-angle Mini-Fit Jr (snap-in peg lock), mating face flush with the left board edge, so the
-# mated plugs lie flat beside the board instead of standing ~25 mm off its back. rot 270 on the
-# back puts the face at x = pos.x - 13.9 (silk outline - 14.0) and the second pin row at pos.x + 5.5.
-MINIFIT2 = "Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal"
-MINIFIT4 = "Connector_Molex:Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal"
-MINIFIT_X = 14.4                  # face 0.5 mm in from the edge (its silk outline overhangs the face)
-BUS_PINS = {"1": "CANH", "2": "CANL", "3": "+12V_BUS", "4": "GND"}
-BUS_NAMES = ["CANH", "CANL", "+12V", "GND"]
+# DB9 female, right-angle (same family as the hub carrier rev C's males, so its pinout carries over).
+# The board edge is 10.54 mm from pin 1; the flange sits just outside it, against the box wall.
+# On the back, body x = pos.x - 9.9 .. + 21.0, and it reaches 12.4 mm in from the edge.
+DB9 = "Connector_Dsub:DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm"
+DB9_SYM = "Connector:DE9_Socket_MountingHoles"
+DB9_Y = BOARD_H - 10.54
+BUS_PINS = {"2": "CANL", "7": "CANH", "3": "GND", "6": "GND", "9": "+12V_BUS", "SH": "GND"}
 DO201 = "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
 CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 DISC = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
@@ -109,24 +108,14 @@ PARTS = [
          ref_pos=(27.0, 30.0), sym="local:CANModule",
          pins={"1": "+3V3", "2": "GND", "3": "CAN_TX", "4": "CAN_RX", "5": "CANH", "6": "CANL"},
          pinnames=["3V3", "GND", "CTX", "CRX", "CANH", "CANL"], label_side="left"),
-    dict(ref="J1", value="12V in (Mini-Fit Jr 2)", fp=MINIFIT2, pos=(MINIFIT_X, 15.0), rot=270, side="B",
-         ref_pos=(3.2, 15.0), sym="Connector_Generic:Conn_01x02",
-         pins={"1": "+12V_IN", "2": "GND"}, silk=[("+12V", 14.4, 11.0), ("GND", 19.9, 11.0)]),
-    dict(ref="J3", value="CAN bus A (Mini-Fit Jr 2x2)", fp=MINIFIT4, pos=(MINIFIT_X, 25.0), rot=270, side="B",
-         ref_pos=(3.2, 27.1), sym="Connector_Generic:Conn_02x02_Odd_Even", pins=BUS_PINS),
-    dict(ref="J4", value="CAN bus B (Mini-Fit Jr 2x2)", fp=MINIFIT4, pos=(MINIFIT_X, 39.0), rot=270, side="B",
-         ref_pos=(3.2, 41.1), sym="Connector_Generic:Conn_02x02_Odd_Even", pins=BUS_PINS),
-    dict(ref="D1", value="1N5822", fp=DO201, pos=(40.0, 10.0), rot=0, side="B", sym="Device:D_Schottky",
-         pins={"1": "+12V", "2": "+12V_IN"}),                     # pad1 = cathode
+    dict(ref="J3", value="CAN bus A (DB9 female)", fp=DB9, pos=(17.5, DB9_Y), rot=0, side="B",
+         ref_pos=(23.04, 63.5), sym=DB9_SYM, pins=BUS_PINS),
+    dict(ref="J4", value="CAN bus B (DB9 female)", fp=DB9, pos=(51.5, DB9_Y), rot=0, side="B",
+         ref_pos=(57.04, 63.5), sym=DB9_SYM, pins=BUS_PINS),
     dict(ref="D2", value="1N5822", fp=DO201, pos=(40.0, 18.0), rot=0, side="B", sym="Device:D_Schottky",
-         pins={"1": "+12V", "2": "+12V_BUS"}),                    # bus power in
+         pins={"1": "+12V", "2": "+12V_BUS"}),                    # power in, from the bus
     dict(ref="D3", value="1.5KE20A (TVS)", fp="Diode_THT:D_DO-201AE_P5.08mm_Vertical_CathodeUp",
          pos=(52.0, 24.0), rot=0, side="B", sym="Device:D_TVS", pins={"1": "+12V", "2": "GND"}),
-    dict(ref="F1", value="MF-R110 (1.1A PTC)", fp="Fuse:Fuse_Bourns_MF-RG1100", pos=(30.0, 62.0), rot=0,
-         side="B", sym="Device:Polyfuse", pins={"1": "+12V", "2": "+12V_F"}),
-    dict(ref="JP1", value="FEED BUS (hub only)", fp="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
-         pos=(20.0, 55.0), rot=0, side="B", ref_pos=(20.0, 52.3), sym="Connector_Generic:Conn_01x02",
-         pins={"1": "+12V_F", "2": "+12V_BUS"}, pinnames=["12V", "BUS"], label_side="left"),
     dict(ref="U1", value="R-78E5.0-1.0", fp=R78, pos=(62.5, 13.0), rot=0, side="B", ref_pos=(59.2, 9.0),
          sym="Converter_DCDC:R-78E5.0-1.0", pins={"1": "+12V", "2": "GND", "3": "+5V"}),
     dict(ref="U2", value="R-78E3.3-1.0", fp=R78, pos=(62.5, 40.0), rot=0, side="B", ref_pos=(59.2, 36.0),
@@ -151,8 +140,8 @@ PARTS = [
     dict(ref="C8", value="10uF X7R", fp=DISC, pos=(65.5, 4.5), rot=0, side="B", ref_pos=(63.0, 2.1),
          sym="Device:C", pins={"1": "+3V3_T", "2": "GND"}),
     dict(ref="R1", value="1k", fp="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
-         pos=(44.0, 54.0), rot=0, side="B", sym="Device:R", pins={"1": "LED_A", "2": "+5V"}),
-    dict(ref="D4", value="LED 3mm (power)", fp="LED_THT:LED_D3.0mm", pos=(50.0, 54.0), rot=0, side="B",
+         pos=(20.0, 43.0), rot=0, side="B", sym="Device:R", pins={"1": "LED_A", "2": "+5V"}),
+    dict(ref="D4", value="LED 3mm (power)", fp="LED_THT:LED_D3.0mm", pos=(8.0, 48.0), rot=0, side="B",
          sym="Device:LED", pins={"1": "GND", "2": "LED_A"}),              # pad1 = cathode
 ] + [dict(ref=f"H{i+1}", value="M3", hide_ref=True, fp="MountingHole:MountingHole_3.2mm_M3", pos=xy, rot=0,
           side="F", sym="Mechanical:MountingHole", pins={}) for i, xy in enumerate(CORNER_HOLES)]

@@ -136,8 +136,8 @@ def build_local_lib():
 # ------------------------------------------------------------------ placement on the sheet (A3, mm)
 SCH_POS = {
     "A1": (160.02, 139.7), "J5": (279.4, 139.7), "A2": (101.6, 76.2),
-    "J1": (30.48, 203.2), "D1": (63.5, 200.66), "D2": (63.5, 226.06), "D3": (81.28, 246.38),
-    "J3": (30.48, 228.6), "J4": (30.48, 251.46), "F1": (101.6, 185.42), "JP1": (124.46, 185.42),
+    "D2": (63.5, 226.06), "D3": (81.28, 246.38),
+    "J3": (274.32, 226.06), "J4": (314.96, 226.06), 
     "C1": (101.6, 246.38), "C6": (116.84, 246.38), "U1": (147.32, 200.66), "U2": (147.32, 228.6),
     "C2": (172.72, 210.82), "C3": (187.96, 210.82), "C4": (172.72, 238.76), "C5": (187.96, 238.76),
     "C7": (106.68, 139.7), "C8": (121.92, 139.7), "R1": (215.9, 210.82), "D4": (231.14, 210.82),
@@ -164,8 +164,8 @@ def main():
              [Sym("exclude_from_sim"), Sym("no")], [Sym("in_bom"), Sym("yes" if in_bom else "no")],
              [Sym("on_board"), Sym("yes" if on_board else "no")], [Sym("dnp"), Sym("no")],
              [Sym("uuid"), uid()],
-             prop("Reference", ref, x, y - 3.81 - (33 if ref in ("A1", "J5") else 0)),
-             prop("Value", value, x, y + 3.81 + (33 if ref in ("A1", "J5") else 0)),
+             prop("Reference", ref, x, y - 3.81 - (33 if ref in ("A1", "J5") else 12.7 if ref in ("J3", "J4") else 0)),
+             prop("Value", value, x, y + 3.81 + (33 if ref in ("A1", "J5") else 15.24 if ref in ("J3", "J4") else 0)),
              prop("Footprint", fp, x, y, hide=True), prop("Datasheet", "", x, y, hide=True)]
         s += list(props_extra)
         seen = set()
@@ -198,13 +198,13 @@ def main():
         libid = p["sym"].replace("local:", "local:")
         place(libid, p["ref"], p["value"], p["fp"], x, y, p["pins"], in_bom=not p["ref"].startswith("H"))
     # power flags on externally-sourced nets
-    for i, net in enumerate(["+12V_IN", "+12V", "GND"]):
+    for i, net in enumerate(["+12V_BUS", "+12V", "GND"]):
         place("power:PWR_FLAG", f"#FLG0{i+1}", "PWR_FLAG", "", 30.48 + 20.32 * i, 30.48, {"1": net}, in_bom=False, on_board=False)
     # notes
     notes = [
         (25.4, 269.24, "Common base for every YamuraLog box. Box-specific parts go on a daughter board on J5 (see DESIGN.md for the pin table)."),
         (25.4, 274.32, "CAN FD = FlexCAN_T4FD<CAN3> on pins 30 (CRX3) / 31 (CTX3) -> A2 SN65HVD230 breakout. Remove A2's R2 (120R): the bus is terminated by external plugs at its two ends."),
-        (25.4, 279.4, "Bus connectors J3/J4 (Mini-Fit Jr 2x2, parallel): 1 CANH, 2 CANL, 3 +12V bus, 4 GND. JP1 closed on the hub only (feeds the bus through F1)."),
+        (25.4, 279.4, "Bus connectors J3/J4 (DB9 female, parallel): 2 CANL, 7 CANH, 3/6/shell GND, 9 +12V bus. All power comes in on pin 9, through D2."),
         (25.4, 284.48, "Teensy 4.1: cut the VUSB-VIN pad. +3V3_T (Teensy's own 3.3 V) is local, with C7/C8 hold-up for microSD hot-insert; header +3V3 comes from U2."),
     ]
     for x, y, t in notes:
@@ -215,7 +215,7 @@ def main():
            [Sym("generator_version"), "10.0"], [Sym("uuid"), ROOT_UUID], [Sym("paper"), "A3"],
            [Sym("title_block"), [Sym("title"), D.TITLE], [Sym("date"), datetime.date.today().isoformat()],
             [Sym("rev"), D.REV], [Sym("company"), "Yamura Motors LLC"],
-            [Sym("comment"), 1, "2-layer through-hole base: Teensy 4.1, 5V/3V3 switchers, SN65HVD230 CAN breakout, Mini-Fit Jr bus, 2x25 daughter header"]],
+            [Sym("comment"), 1, "2-layer through-hole base: Teensy 4.1, 5V/3V3 switchers, SN65HVD230 CAN breakout, DB9 bus, 2x25 daughter header"]],
            [Sym("lib_symbols")] + list(lib_syms.values())] + items + \
           [[Sym("sheet_instances"), [Sym("path"), "/", [Sym("page"), "1"]]], [Sym("embedded_fonts"), Sym("no")]]
     open(SCH, "w", encoding="utf-8").write(dump(doc) + "\n")

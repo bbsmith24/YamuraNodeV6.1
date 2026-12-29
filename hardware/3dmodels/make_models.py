@@ -36,19 +36,8 @@ MODELS = {
         ("CAN module PCB", -19.5, -2.5, SEAT, 1.5, 17.0, SEAT + T, BLUE),
         ("Module parts", -14.0, 2.0, SEAT + T, -5.0, 12.0, SEAT + T + 1.8, BLACK),
     ],
-    # Mini-Fit Jr 5569 right-angle headers: outline from the KiCad footprint, height approx
-    "MiniFit_5569_2": [("Mini-Fit Jr 2-pin header", -2.7, -13.9, 0, 2.7, -1.1, 10.0, WHITE)],
-    "MiniFit_5569_4": [("Mini-Fit Jr 4-pin header", -2.7, -13.9, 0, 6.9, -1.1, 10.0, WHITE)],
-    # Mated plug and the room its wires need to turn: 25 mm from the header face in all (approx).
-    # Only added to the stack STEP.
-    "MiniFit_plug_2": [
-        ("2-pin plug (mated)", -2.7, -25.9, 0.2, 2.7, -13.9, 9.8, GREY),
-        ("2-pin wire bend room", -2.2, -38.9, 1.0, 2.2, -25.9, 9.0, RED)],
-    "MiniFit_plug_4": [
-        ("4-pin plug (mated)", -2.7, -25.9, 0.2, 6.9, -13.9, 9.8, GREY),
-        ("4-pin wire bend room", -2.2, -38.9, 1.0, 6.4, -25.9, 9.0, RED)],
-    # Bourns MF-R110 (1.1 A hold): 8.9 mm wide, 14.0 mm tall, 3.0 mm thick max
-    "PTC_MF-R110": [("PTC 1.1 A", -1.9, -0.9, 0, 7.0, 2.1, 14.0, YELLOW)],
+    # Cable plug on the DB9 (KiCad has a model of the DB9 itself), outside a 2 mm box wall (approx).
+    "DB9_plug": [("DB9 cable plug (outside the box)", -21.54, 13.0, -1.3, 10.46, 53.0, 14.0, GREY)],
     # AirLift 4201, 33.0 x 31.8 mm, flat on the daughter's underside: local +x = board -x
     "AirLift_4201": [
         ("AirLift PCB", -1.3, -2.53, SPACER_H, 30.5, 30.47, SPACER_H + T, BLACK),
@@ -86,7 +75,7 @@ MODELS.update({
     "Display_MSP4031_LP": low_profile("Display_MSP4031", [(-1.27, -1.27, 1.27, 34.29)], _down),
     "AirLift_4201_LP": low_profile("AirLift_4201", [(-1.27, -1.27, 1.27, 29.21)], LP_SOCKET_H)
                        + [("Pin strip", -1.27, -1.27, LP_SOCKET_H, 1.27, 29.21, LP_SOCKET_H + SPACER_H, BLACK)],
-    # leads bent so the body lies flat
+    # Bourns MF-R110 (1.1 A hold): 8.9 x 14.0 x 3.0 mm max, leads bent so the body lies flat
     "PTC_MF-R110_flat": [("PTC 1.1 A", -1.9, -15.4, 0.5, 7.0, -1.4, 3.5, YELLOW)],
     "Standoff_7mm5": [("M3 standoff 7.5 mm", -2.75, -2.75, 0, 2.75, 2.75, LP_SOCKET_H + SPACER_H, SILVER)],
 })

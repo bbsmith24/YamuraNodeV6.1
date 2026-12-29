@@ -373,15 +373,7 @@
     "netclass_patterns": [
       {
         "netclass": "Power12",
-        "pattern": "+12V_IN"
-      },
-      {
-        "netclass": "Power12",
         "pattern": "+12V"
-      },
-      {
-        "netclass": "Power12",
-        "pattern": "+12V_F"
       },
       {
         "netclass": "Power12",

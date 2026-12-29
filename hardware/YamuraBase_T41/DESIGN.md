@@ -23,7 +23,7 @@ Status: **proposal, waiting for approval**. Nothing is laid out yet.
 | YamuraNode_Analyze (4.1) | CAN3 only; LED 13 |
 
 Common to every box: Teensy 4.1, 12 V in, 5 V and 3.3 V, filtering, CAN3 → SN65HVD230 → bus
-connector (DB9 on the existing boxes; Molex Mini-Fit Jr on this board).
+connector (DB9).
 No node project has a hardware folder yet; the hub carrier is the only KiCad design, and its
 scripted flow (`gen/design.py` → schematic → netlist → board → grid router) is reused here.
 
@@ -32,16 +32,14 @@ scripted flow (`gen/design.py` → schematic → netlist → board → grid rout
 | Block | Parts | Notes |
 |---|---|---|
 | Teensy 4.1 | 2 × 1x24 female sockets | USB at one board edge, microSD slot at the opposite edge (hub card swap) |
-| 12 V in | J1 Molex Mini-Fit Jr 2-pin right-angle header (5569-02A2), D1 1N5822 | for the hub, or a node powered on its own; a pigtail runs to a panel quick-connect |
-| Bus power in | D2 1N5822 from the bus +12V pin | nodes are powered from the bus; D1/D2 diode-OR onto +12V |
-| Bus power out | F1 1.1 A PTC + **JP1 "FEED BUS"** | close on the hub only: +12V → F1 → bus +12V |
+| 12 V in | D2 1N5822 from the bus +12V pin (DB9 pin 9) | the only supply; one power pigtail feeds the whole bus |
 | Transient clamp | D3 1.5KE20A on +12V, C 47 µF 35 V + 100 nF | same as the hub |
 | 5 V | U1 R-78E5.0-1.0 (1 A switcher), 47 µF + 100 nF out | Teensy VIN, header +5V |
 | 3.3 V | **U2 R-78E3.3-1.0 (1 A switcher)**, 47 µF + 100 nF out | header +3V3 and the CAN module. The Teensy's own 3V3 (≈250 mA spare) can't carry an ESP32 or AirLift transmitting |
 | Teensy 3V3 hold-up | 220 µF low-ESR + 10 µF on the Teensy's 3V3 pin | hub rev C fix for SD hot-insert; this rail is NOT on the header |
 | CAN3 | 1x6 socket for the generic SN65HVD230 "VP230" breakout: **3V3, GND, CTX, CRX, CANH, CANL** (2.54 mm) | the user's modules (photo 2026-12-20); CANH/CANL go straight through the socket, no flying wires. The module's **R2 (next to CANH/CANL) is its 120 Ω terminator: remove it** |
 | Termination | **none on the board**: external DB9 terminator plug | see Termination below |
-| CAN bus | J3, J4 Molex Mini-Fit Jr 2x2 right-angle headers (5569-04A2), in parallel (pass-through) | **replaces the DB9s** (see CAN bus connectors below); each wired by a short pigtail to a Mini-Fit Jr panel-mount connector |
+| CAN bus | J3, J4 right-angle DB9 females, in parallel (pass-through) | soldered to the board, through the box wall (see CAN bus connectors below) |
 | Power LED | 3 mm LED + 1 k on +5V | optional, shows the box is powered |
 | Daughter header | J5 2x25, 2.54 mm | see the pinout table below |
 | Mounting | 4 × M3 on a 102 × 54.88 mm pattern (the hub display's holes); board 109 × 68 mm | shared by the box standoffs (below), the daughter standoffs (above) and, on the hub, the display standoffs: one set of screw axes |
@@ -54,9 +52,9 @@ so a new box never needs a base-board change.
 The hub carrier rev B puts all its parts on the back so the display can sit flat on the front.
 The base board does the same:
 
-- **Back side:** Teensy, regulators, caps, CAN module, Molex headers: everything.
-- **No connector is tied to a board edge:** every external connection (12 V, both CAN bus
-  connectors) is a panel connector on a pigtail, so the board can sit anywhere in the box.
+- **Back side:** Teensy, regulators, caps, CAN module, DB9s: everything.
+- **Bottom long edge against the box wall:** the two DB9s and the microSD slot are there (rev B). Nothing
+  else leaves the board.
 - **Front side:** only J5 (2x25 female socket) and the mounting holes.
 - **Daughter:** plugs into J5 with a 2x25 male header on its underside. A standard 8.5 mm
   socket plus a 2.5 mm pin header gives an **11 mm board-to-board stack**, held by M3 × 11 mm standoffs on the
@@ -65,26 +63,25 @@ The base board does the same:
 - **Ribbon option:** a 2x25 shrouded box header fits the same J5 footprint, so a daughter (or a
   panel) can also be connected with a 50-way IDC ribbon cable instead of stacking.
 
-### CAN bus connectors (decided 2026-12-20: Molex instead of DB9)
+### CAN bus connectors (changed 2026-12-29: DB9 female)
 
-Each box has two Mini-Fit Jr 4-pin panel connectors wired in parallel (bus in and bus out),
-each on a pigtail to a 2x2 Mini-Fit Jr header on the board (J3, J4). Smaller than a DB9, latching,
-and easier to plug and unplug.
+Each box has two board-mounted DB9 females wired in parallel (bus in and bus out).
 
-| Mini-Fit pin | Signal | Was DB9 pin |
-|---|---|---|
-| 1 | CAN_H | 7 |
-| 2 | CAN_L | 2 |
-| 3 | +12V bus | 9 |
-| 4 | GND | 3, 6, shell |
+| DB9 pin | Signal |
+|---|---|
+| 2 | CAN_L |
+| 7 | CAN_H |
+| 3, 6, shell | GND |
+| 9 | +12V bus |
 
-CAN_H and CAN_L share one row so the pair can stay twisted up to the housing. A short to +12V on
-pin 3 can't damage the transceiver: the SN65HVD230 bus pins are rated −4 to +16 V.
-Use the same family and gender throughout so any cable fits any box (cables: plug housing both ends;
-boxes: panel-mount receptacle).
+This is the hub rev C board's pinout. The others (1, 4, 5, 8) are not connected. A short from +12V to CAN can't damage the
+transceiver: the SN65HVD230 bus pins are rated −4 to +16 V.
 
-**Compatibility:** the hub rev C board and the existing node boxes have DB9s. Mixing them on one
-bus needs an adapter cable (DB9 female ↔ Mini-Fit Jr, wired per the table above).
+**Cables:** DB9 male to male, straight through, with pins 2, 3, 6, 7 and 9 all wired. **Never use a null-modem
+cable:** it swaps pins 2 and 3, which grounds CAN_L. Pin 9 carries 12 V, so don't plug the bus into a PC serial port.
+
+**Mixing with older boxes:** the pinout is the hub rev C board's, so no adapter is needed, only the right
+genders: rev C has DB9 males, so its cable is female at that end.
 
 ### Termination
 
@@ -94,8 +91,8 @@ fitted that's how the bus read 30 Ω). Termination is taken off the boards entir
 
 1. **Remove the 120 Ω chip resistor from every module** before fitting it (with the module
    unpowered, CANH-CANL should read open, not 120 Ω). No box terminates the bus by itself.
-2. **Terminator plug:** a Mini-Fit Jr 4-pin cable housing (the same as a cable end) with a
-   120 Ω resistor (¼ W, 1 %) between **pin 1 (CAN_H) and pin 2 (CAN_L)**, nothing else connected.
+2. **Terminator plug:** a DB9 male with a 120 Ω resistor (¼ W, 1 %) between **pin 2 (CAN_L) and
+   pin 7 (CAN_H)**, nothing else connected.
 3. Every box has two bus connectors in parallel, so the box at each physical end of the bus has
    one spare: plug a terminator into it. Two plugs per bus.
 4. Check with power off: CAN_H to CAN_L on any bus connector should read **60 Ω**.
@@ -115,7 +112,7 @@ pins 0-29, **+5** for 32-41. +12V sits between grounds, away from +3V3. All sign
 
 | J5 | Signal | Teensy alt functions | Used by |
 |---|---|---|---|
-| 1 | **+12V** (after D1/D2, unfused) | | RPM shift light, sensor supplies |
+| 1 | **+12V** (after D2, unfused) | | RPM shift light, sensor supplies |
 | 2 | GND | | |
 | 3 | GND | | |
 | 4 | **+5V** (U1) | | Hub: AirLift VIN, display VCC + backlight |
@@ -185,7 +182,7 @@ Totals: 40 signals (every Teensy 4.1 edge pin except CAN3), 8 UARTs (Serial1-8),
 ## Node boxes (decided 2026-12-26: base + daughter)
 
 Every node uses this base board with a daughter on J5. The hub has its own single board instead
-(`YamuraHubSB_T41`), to keep its box low. On nodes leave **JP1 open**: they're powered from the bus.
+(`YamuraHubSB_T41`), to keep its box low. Every box is powered from the bus.
 
 Ten node types need four daughter designs, each fitted only with the parts its node uses:
 
@@ -205,7 +202,7 @@ Ten node types need four daughter designs, each fitted only with the parts its n
 - **Still needed before layout:** the sensor and ESP32 modules' sizes and pin orders; the wheel-speed sensors'
   supply and output voltages (Teensy inputs are 3.3 V only); the panel connectors for the sensor cables.
 
-## Decisions (agreed with the user 2026-12-20)
+## Decisions (agreed with the user 2026-12-20, later changes dated)
 
 1. **Header:** 2x25 with every Teensy pin except CAN3.
 2. **Mechanical:** all base parts on the back, daughter stacked on the front at 11 mm on the four
@@ -214,14 +211,12 @@ Ten node types need four daughter designs, each fitted only with the parts its n
    **Termination:** external terminator plugs.
 4. **3.3 V:** separate 1 A R-78E3.3 for the header and CAN module; the Teensy's own 3V3 stays
    local with the hold-up caps.
-5. **Power:** 12 V on a Molex Mini-Fit Jr 2-pin header, pigtail to a panel quick-connect (panel
-   part still to choose: Deutsch DT, Powerpole, GX12 or XT60); bus power diode-ORed in; JP1 feeds the bus on the hub.
-6. **CAN bus connectors:** Molex Mini-Fit Jr 4-pin panel connectors on pigtails, replacing the DB9s.
+5. **Power:** from the bus only, DB9 pin 9 (2026-12-29, rev B), by one DB9 power pigtail: see Power in README.md. Rev A had
+   a 2-pin Mini-Fit Jr 12 V input, diode-ORed with the bus, and a jumper to feed the bus on the hub.
+6. **CAN bus connectors:** two DB9 females soldered to the board (2026-12-29, rev B). Rev A had Mini-Fit Jr headers
+   on pigtails to panel connectors.
 7. **OBD-II second transceiver** on the OBD daughter, not the base.
 8. **Holes (2026-12-20, from the hub daughter layout):** on the display's 102 × 54.88 mm pattern, base 109 mm wide.
    The first layout (93 × 61 at the corners of a 100 mm board) put the stack hardware within 5.4 mm of the display's.
-9. **Right-angle Mini-Fit headers (2026-12-21):** J1, J3, J4 are 5569-xxA2 (peg lock) at the left edge, facing
-   out, instead of vertical 5566s. The mated vertical plugs stood about 25 mm off the back and set the
-   box height. Right-angle headers bring that down to the socketed Teensy, about 16 mm, which makes the hub
-   box about 52 mm tall. The flanged 5569-xxA1 are too wide for all three to fit between the holes.
+9. **Right-angle Mini-Fit headers (2026-12-21):** removed in rev B; the DB9s replace them.
 10. **Location:** `YamuraNodeV6.1/hardware/YamuraBase_T41` (not confirmed; easy to move).

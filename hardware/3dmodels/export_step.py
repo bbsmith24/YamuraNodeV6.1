@@ -31,10 +31,6 @@ MODELS = {
         "A1": (False, [(SOCKET24, (-7.62, 29.21, 0), (0, 0, 0)), (SOCKET24, (7.62, 29.21, 0), (0, 0, 0)),
                        (OURS % "Teensy41_board", (0, 0, 0), (0, 0, 0))]),
         "A2": (True, [(OURS % "CANModule_VP230", (0, 0, 0), (0, 0, 0))]),
-        "J1": (False, [(OURS % "MiniFit_5569_2", (0, 0, 0), (0, 0, 0))]),
-        "J3": (False, [(OURS % "MiniFit_5569_4", (0, 0, 0), (0, 0, 0))]),
-        "J4": (False, [(OURS % "MiniFit_5569_4", (0, 0, 0), (0, 0, 0))]),
-        "F1": (False, [(OURS % "PTC_MF-R110", (0, 0, 0), (0, 0, 0))]),
     },
     "YamuraHubDaughter_T41": {
         # J1 is a front footprint but its header is on the underside: turned over about y
@@ -49,10 +45,7 @@ MODELS = {
         "A1": (False, [(OURS % "Teensy41_LP", (0, 0, 0), (0, 0, 0))]),
         "A2": (False, [(OURS % "CANModule_VP230_LP", (0, 0, 0), (0, 0, 0))]),
         "A3": (False, [(OURS % "AirLift_4201_LP", (0, 0, 0), (0, 0, 0))]),
-        "J1": (False, [(OURS % "MiniFit_5569_2", (0, 0, 0), (0, 0, 0))]),
         "J2": (False, [(OURS % "Display_MSP4031_LP", (0, 0, 0), (0, 0, 0))]),
-        "J3": (False, [(OURS % "MiniFit_5569_4", (0, 0, 0), (0, 0, 0))]),
-        "J4": (False, [(OURS % "MiniFit_5569_4", (0, 0, 0), (0, 0, 0))]),
         "F1": (False, [(OURS % "PTC_MF-R110_flat", (0, 0, 0), (0, 0, 0))]),
     },
 }
@@ -112,8 +105,8 @@ def main():
         export(pcb, os.path.join(OUT, name + ".step"))
 
     def plugs(board):
-        for ref, n in (("J1", 2), ("J3", 4), ("J4", 4)):
-            add_model(board.FindFootprintByReference(ref), OURS % ("MiniFit_plug_%d" % n), (0, 0, 0), (0, 0, 0))
+        for ref, f in (("J3", "DB9_plug"), ("J4", "DB9_plug")):
+            add_model(board.FindFootprintByReference(ref), OURS % f, (0, 0, 0), (0, 0, 0))
 
     def display_standoffs(board):
         plugs(board)

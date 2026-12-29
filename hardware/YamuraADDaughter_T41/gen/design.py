@@ -16,8 +16,8 @@ Eight identical ports (YamuraNode_AD ports 0-7 = Teensy pins 14-21). For each po
 * No JP2n jumper = 1:1, for 3.3 V sensors and for every digital signal (5 V and 12 V ones just clamp).
 """
 
-BASE_W, BASE_DX = 109.0, 18.0            # overhangs the base board's left edge, over its Mini-Fit plugs, where
-BOARD_W, BOARD_H = BASE_DX + BASE_W, 68.0   # the box needs about 25 mm for them anyway
+BASE_W, BASE_DX = 109.0, 18.0            # overhangs the base board's left edge
+BOARD_W, BOARD_H = BASE_DX + BASE_W, 68.0
 TITLE = "YamuraLog A/D daughter - 8 ports, 3.3/5/12 V sensors"
 REV = "A"
 NAME = "YamuraADDaughter_T41"

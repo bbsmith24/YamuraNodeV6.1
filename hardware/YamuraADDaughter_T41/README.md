@@ -4,7 +4,7 @@ Eight analog/digital inputs for the A/D node, stacked on the [base board](../Yam
 powers its sensor from the node and takes a **3.3 V, 5 V or 12 V** signal, set by jumpers.
 
 Ports 0-7 are the firmware's ports 0-7 (Teensy pins 14-21). 2 layers, all through-hole, 127 x 68 mm. It overhangs the base
-board's left edge by 18 mm, above the CAN and 12 V plugs, where the box needs about 25 mm of room anyway.
+board's left edge by 18 mm.
 
 ## Jumpers (n = port)
 

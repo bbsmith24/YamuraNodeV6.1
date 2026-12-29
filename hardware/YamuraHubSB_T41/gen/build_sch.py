@@ -134,12 +134,12 @@ def build_local_lib():
 SCH_POS = {
     "A1": (160.02, 127.0), "A2": (264.16, 78.74), "A3": (264.16, 127.0), "J2": (350.52, 96.52),
     "J5": (350.52, 154.94), "J6": (350.52, 185.42), "R1": (297.18, 165.1), "R2": (312.42, 165.1),
-    "J1": (30.48, 203.2), "D1": (63.5, 200.66), "D2": (81.28, 238.76), "F1": (101.6, 195.58),
-    "J3": (30.48, 228.6), "J4": (30.48, 251.46), "C1": (101.6, 238.76), "C6": (116.84, 238.76),
+    "D1": (63.5, 200.66), "D2": (81.28, 238.76), "F1": (101.6, 195.58),
+    "J3": (284.48, 226.06), "J4": (317.5, 226.06), "C1": (101.6, 238.76), "C6": (116.84, 238.76),
     "U1": (147.32, 200.66), "U2": (147.32, 233.68), "C2": (185.42, 205.74), "C3": (200.66, 205.74),
     "C4": (185.42, 238.76), "C5": (200.66, 238.76), "C9": (220.98, 205.74), "C10": (236.22, 205.74), "C11": (251.46, 205.74),
     "C7": (86.36, 127.0), "C8": (101.6, 127.0),
-    "H1": (340.36, 251.46), "H2": (350.52, 251.46), "H3": (360.68, 251.46), "H4": (370.84, 251.46), "H5": (381.0, 251.46),
+    "H1": (340.36, 251.46), "H2": (350.52, 251.46), "H3": (360.68, 251.46), "H4": (370.84, 251.46), "H5": (381.0, 251.46), "H6": (391.16, 251.46),
 }
 LABEL_ANG = {0: 180, 180: 0, 90: 270, 270: 90}
 
@@ -162,8 +162,8 @@ def main():
              [Sym("exclude_from_sim"), Sym("no")], [Sym("in_bom"), Sym("yes" if in_bom else "no")],
              [Sym("on_board"), Sym("yes" if on_board else "no")], [Sym("dnp"), Sym("no")],
              [Sym("uuid"), uid()],
-             prop("Reference", ref, x, y - 3.81 - (33 if ref == "A1" else 0)),
-             prop("Value", value, x, y + 3.81 + (33 if ref == "A1" else 0)),
+             prop("Reference", ref, x, y - 3.81 - (33 if ref == "A1" else 12.7 if ref in ("J3", "J4") else 0)),
+             prop("Value", value, x, y + 3.81 + (33 if ref == "A1" else 15.24 if ref in ("J3", "J4") else 0)),
              prop("Footprint", fp, x, y, hide=True), prop("Datasheet", "", x, y, hide=True)]
         s += list(props_extra)
         seen = set()
@@ -196,13 +196,13 @@ def main():
         libid = p["sym"].replace("local:", "local:")
         place(libid, p["ref"], p["value"], p["fp"], x, y, p["pins"], in_bom=not p["ref"].startswith("H"))
     # power flags on externally-sourced nets
-    for i, net in enumerate(["+12V_IN", "+12V", "GND"]):
+    for i, net in enumerate(["+12V_BUS", "+12V", "GND"]):
         place("power:PWR_FLAG", f"#FLG0{i+1}", "PWR_FLAG", "", 30.48 + 20.32 * i, 30.48, {"1": net}, in_bom=False, on_board=False)
     # notes
     notes = [
         (25.4, 269.24, "Single-board hub. Pins from YamuraHubV6.1 src/main.h (teensy41). Display (MSP4031, ST7796S) on J2: SD_CS, touch and SDO not connected (SDO doesn't tri-state and would fight the AirLift on MISO)."),
         (25.4, 274.32, "CAN FD = FlexCAN_T4FD<CAN3> on pins 30 (CRX3) / 31 (CTX3) -> A2 SN65HVD230 breakout. Remove A2's R2 (120R): the bus is terminated by external plugs at its two ends."),
-        (25.4, 279.4, "Bus connectors J3/J4 (Mini-Fit Jr 2x2, parallel): 1 CANH, 2 CANL, 3 +12V bus, 4 GND. The hub always feeds bus +12V through F1."),
+        (25.4, 279.4, "Bus connectors J3/J4 (DB9 female, parallel): 2 CANL, 7 CANH, 3/6/shell GND, 9 +12V bus. Power comes in on pin 9: bus -> F1 -> D1 -> +12V."),
         (25.4, 284.48, "Teensy 4.1: cut the VUSB-VIN pad. +3V3_T (Teensy's own 3.3 V) is local, with C7/C8 hold-up for microSD hot-insert; +3V3 for the CAN module comes from U2."),
     ]
     for x, y, t in notes:

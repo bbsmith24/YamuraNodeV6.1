@@ -206,7 +206,7 @@ def main():
     text(board, "CAN module body", (x0 + x1) / 2, y0 + 3.0, 0.8, pcbnew.B_Fab)
     # front: only the daughter header. Daughter reference outline (= board outline) on Dwgs.User
     rect(pcbnew.Dwgs_User, 0.5, 0.5, D.BOARD_W - 0.5, D.BOARD_H - 0.5, 0.1)
-    text(board, "Daughter board reference outline (Dwgs.User): stacks 11 mm above on H1-H4", 40.0, 66.2, 1.0, pcbnew.Dwgs_User)
+    text(board, "Daughter board reference outline (Dwgs.User): stacks 11 mm above on H1-H4", 40.0, 53.5, 1.0, pcbnew.Dwgs_User)
     F = pcbnew.F_SilkS
     zx = (D.CANMOD_ZONE[0] + D.CANMOD_ZONE[2]) / 2       # quiet front area (no pads)
     for t_, y_, sz in (("YamuraLog base board", 35.0, 0.9), ("Teensy 4.1  rev " + D.REV, 37.5, 0.9),
@@ -215,11 +215,9 @@ def main():
         text(board, t_, zx, y_, sz, F)
     text(board, "1", D.J5_POS[0], 1.7, 0.8, F)
     # back: title and assembly notes (mirrored so they read correctly from the back)
-    text(board, D.TITLE + "  rev " + D.REV, 40.0, 66.0, 1.2, B)
+    text(board, D.TITLE + "  rev " + D.REV, 30.0, 53.4, 1.0, B)
     text(board, "Remove module R2 (120R)", 37.25, 47.5, 0.8, B)
-    text(board, "1 CANH  2 CANL", 11.5, 54.0, 0.8, B)
-    text(board, "3 +12V  4 GND", 11.5, 55.6, 0.8, B)
-    text(board, "JP1: hub only", 22.5, 57.2, 0.8, B, just=pcbnew.GR_TEXT_H_ALIGN_LEFT)
+    text(board, "J3/J4: 2 CANL  7 CANH  3,6 GND  9 +12V", 30.0, 51.5, 0.8, B)
     text(board, "Cut Teensy VUSB-VIN pad", D.TEENSY_X, 66.7, 0.8, B)
     # box-shaped 3D stand-ins for parts without a KiCad model (for STEP export)
     sys.path.insert(0, os.path.join(os.path.dirname(PROJ), "3dmodels"))

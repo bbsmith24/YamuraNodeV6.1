@@ -1,21 +1,22 @@
-# YamuraLog hub, single board (rev A)
+# YamuraLog hub, single board (rev B)
 
 The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CAN FD transceiver, 5 V and
 3.3 V supplies, and a socket for the 4.0" display. It replaces the
 [YamuraBase_T41](../YamuraBase_T41/README.md) + [YamuraHubDaughter_T41](../YamuraHubDaughter_T41/README.md)
 stack where height matters. Pins come from `YamuraHubV6.1/src/main.h` (teensy41 branch), so the hub
-firmware runs unchanged. It uses the same Mini-Fit Jr bus connectors as the base board, so nodes on the
-base board plug straight in.
+firmware runs unchanged. It has the same DB9 female bus connectors as the base board.
 
-2-layer, all through-hole, **122 × 68 mm**, built in KiCad 10 from `gen/design.py`.
+2-layer, all through-hole, **122 × 93 mm**, built in KiCad 10 from `gen/design.py`.
 
 ## Box size (inside, approximate)
 
-**127 × 98 × 32 mm** (length × width × height). The board is 26.7 mm thick overall with the display on it
-(12.1 back parts + 1.6 board + 7.5 display gap + 5.45 display), plus about 5 mm clearance.
-The width is the 68 mm board, a **25 mm strip below it** for the plugs and wires, and 5 mm clearance.
-The buttons and LEDs mount in the lid over that strip. Panel buttons can be about **14 mm deep** behind the
-lid there before they meet the plugs.
+**127 × 96 × 32 mm** (length × width × height). The board is 26.7 mm thick overall with the display on it
+(12.1 back parts + 1.6 board + 7.5 display gap + 5.45 display), plus about 5 mm clearance. The bottom long edge goes
+**against the box wall**, with cut-outs for the two DB9s.
+
+The buttons and LEDs mount in the lid over the 25 mm strip below the display. They're above the board there, so
+panel buttons can be about **12 mm deep** behind the lid, terminals included. Put the buttons on the right half: J5, J6 and
+their plugs take the left.
 
 `../step/YamuraHubSB_box.step` is the model to design the box around.
 
@@ -23,37 +24,34 @@ lid there before they meet the plugs.
 
 | Where | What |
 |---|---|
-| Front | only J2, the display socket. The display covers the board on 4 M3 holes (102 × 54.88 mm), shared with the box standoffs |
+| Front | J2, the display socket; the display covers the top 68 mm of the board on 4 M3 holes (102 × 54.88 mm), shared with the box standoffs. J5 buttons and J6 LEDs, right-angle, on the strip below it |
 | Back | everything else, 12.5 mm maximum height |
-| Bottom long edge | J1 12 V in, J3/J4 CAN bus, J5 buttons, J6 LEDs: all right-angle, facing the strip |
+| Bottom long edge | J3/J4, the CAN DB9s (back side), 34 mm apart, through the box wall |
 | Top edge | Teensy's microSD slot |
-| Bottom edge, right | Teensy's USB (reached through the strip) |
+| Above the bottom edge, right | Teensy's USB, about 30 mm from the box wall: open the box to plug in |
 | Left edge | AirLift antenna, no copper under it: keep metal away from this end of the box |
 
-A fifth M3 hole (H5) between J1 and J4 is a support against the push of plugging in. Its screw head sits under
-the display, so use a low-profile (button) head.
+Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that edge to the box wall.
 
 ## Connectors
 
 | Ref | Part | Pins |
 |---|---|---|
-| J1 | Mini-Fit Jr 2-pin right-angle, 5569-02A2 | 1 +12V, 2 GND |
-| J3, J4 | Mini-Fit Jr 2x2 right-angle, 5569-04A2, in parallel | 1 CANH, 2 CANL, 3 +12V bus, 4 GND |
-| J5 | 1x4 right-angle pin header | SEL (D16), UP (D17), DOWN (D18), GND |
-| J6 | 1x3 right-angle pin header | REC red (D21), GPS green (D22), GND; 330 Ω on the board |
+| J3, J4 | DB9 female, right-angle, in parallel | 2 CAN_L, 7 CAN_H, 3/6/shell GND, 9 +12V bus |
+| J5 (front) | 1x4 right-angle pin header | SEL (D16), UP (D17), DOWN (D18), GND |
+| J6 (front) | 1x3 right-angle pin header | REC red (D21), GPS green (D22), GND; 330 Ω on the board |
 | J2 | 1x14 female, front | VCC and LED +5V, GND, CS D15, RST D4, RS D2, SDI D11, SCK D13; SDO, SD_CS and touch not connected |
 
-- **12 V:** J1 → D1 (reverse polarity) → +12V, clamped by D2. F1 (1.1 A PTC) always feeds the bus for the
-  nodes. Unlike the base board there's no bus-power input or feed jumper: the hub is always the source.
-- **Power switch (off the board):** the board has none; it runs whenever J1 has 12 V. Fit an on/off panel switch (3 A or
-  more at 12 V **DC**) in the +12V wire between the panel connector and J1 pin 1. It switches the hub and every node
-  powered from the bus. Most toggles are deeper than the 14 mm free over the plugs, so mount it on a side wall.
-  **Stop logging before switching off**, or the end of the log can be lost.
-- **Inline fuse (off the board):** 3 A, in the supply wire close to the battery or fuse box. F1 protects only the bus
-  feed, not the hub's own supply wire.
+- **12 V:** from the bus, pin 9 of J3 or J4 → F1 (1.1 A PTC, this board only) → D1 (reverse polarity) → +12V, clamped by D2.
+  Pin 9 runs straight through between J3 and J4, so the nodes' supply doesn't go through F1. One DB9 **power pigtail** at an
+  end of the bus feeds every box: see Power in the [base board's README](../YamuraBase_T41/README.md#power) for its wiring.
+- **Power switch and 3 A inline fuse:** both go in the pigtail's +12V wire, so the hub box needs neither. The switch turns
+  off the hub and every node. **Stop logging before switching off**, or the end of the log can be lost.
 - **5 V:** U1, for the Teensy, AirLift and display. **3.3 V:** U2, for the CAN module only. The Teensy's own 3.3 V
   (+3V3_T) stays local, with C7/C8 hold-up for microSD hot-insert.
-- **CAN:** FlexCAN_T4FD<CAN3>, pins 30/31. No termination on the board: use external 120 Ω plugs.
+- **CAN:** FlexCAN_T4FD<CAN3>, pins 30/31. No termination on the board: use external 120 Ω plugs (DB9 male, 120 Ω
+  from pin 2 to pin 7). Cables are DB9 male to male, straight through, pins 2, 3, 6, 7 and 9 wired; **never null-modem**.
+  See the [base board's README](../YamuraBase_T41/README.md#termination).
 - **Dropped from the older hub carrier:** its spare I2C/GPS header (D24/D25), which the firmware doesn't use.
 
 ## Order as well as the BOM
@@ -67,10 +65,10 @@ the display, so use a low-profile (button) head.
 | 1 | 1x12 female header, **5 mm tall** | AirLift |
 | 1 | 1x14 female header, **5 mm tall** (the J2 line) | display |
 | 2, 1 | 1x24 and 1x12 male pin strips | Teensy, AirLift |
-| 1 | On/off panel switch, 3 A or more at 12 V DC | +12V wire to J1 |
-| 1 | Inline fuse holder with 3 A fuse | 12 V supply wire |
+| 1 | DB9 power pigtail: DB9 male, 120 Ω, 3 A inline fuse, on/off switch | whole bus |
 | 4 | M3 standoff, 7.5 mm | board to display |
-| 4-5 | M3 standoff, 14 mm or longer | box floor to board |
+| 6 | M3 standoff, 14 mm or longer | box floor to board |
+| 2 pairs | 4-40 jackscrews | DB9s to the box wall |
 
 ## Assembly
 
@@ -87,7 +85,7 @@ the display, so use a low-profile (button) head.
 4. **Sockets:** the heights here assume 5.0 mm sockets plus a 2.5 mm pin strip. Measure what you buy, and match the
    display standoffs to it.
 
-## Check results (rev A)
+## Check results (rev B)
 
 - **ERC:** 0 errors, 0 warnings.
 - **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Two warnings: GND pads with a partial pour
@@ -98,14 +96,10 @@ the display, so use a low-profile (button) head.
 
 ## Regenerating
 
-From this folder:
+From this folder, in Git Bash:
 ```
-python gen/build_sch.py
-kicad-cli sch export netlist -o gen/out/YamuraHubSB_T41.net YamuraHubSB_T41.kicad_sch
-"C:/Program Files/KiCad/10.0/bin/python.exe" gen/build_pcb.py
-"C:/Program Files/KiCad/10.0/bin/python.exe" gen/route.py
-kicad-cli sch erc -o gen/out/erc.rpt YamuraHubSB_T41.kicad_sch
-kicad-cli pcb drc --schematic-parity -o gen/out/drc.rpt YamuraHubSB_T41.kicad_pcb
+sh gen/build.sh
 "C:/Program Files/KiCad/10.0/bin/python.exe" ../3dmodels/export_step.py YamuraHubSB_T41
 ```
+The script builds the schematic, netlist and board, routes it, then runs ERC and DRC (reports in `gen/out/`).
 Rebuilding discards hand edits made in KiCad.
