@@ -9,14 +9,14 @@ Layout (coordinates are the top view, display side):
   * BACK: everything else, no taller than about 12.5 mm (low-profile 5 mm sockets, fuse folded flat).
   * The board runs 22 mm on below the display. The CAN DB9s (back) sit on that bottom edge, through the
     box wall. The buttons and LEDs mount in the lid over the same strip; their headers are on the
-    BACK, beside the DB9s, with a gap between J5 and J6 for the Teensy's USB plug (x 91-102).
+    BACK, beside the DB9s; keep x 91-102 clear for the Teensy's USB plug.
   * microSD slot at the top edge, USB towards the bottom edge, over the strip.
 """
 
 BOARD_W, MAIN_H = 122.0, 68.0           # display 108 x 60.88 + margins (as the hub daughter)
 BOARD_H = MAIN_H + 22.0                 # + the strip under the buttons, for the DB9s
 TITLE = "YamuraLog hub - single board"
-REV = "G"                               # G: strip 5 mm further from the display. F: 8 mm shorter, box screws clear of the display, buttons and LEDs on board. E: J5-J7 on the back. D: power switch connector J7. C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
+REV = "H"                               # H: panel button and LED connectors J5/J6 removed, 11.5 mm buttons. G: strip 5 mm further from the display. F: 8 mm shorter, box screws clear of the display, buttons and LEDs on board. E: J5-J7 on the back. D: power switch connector J7. C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
 NAME = "YamuraHubSB_T41"
 LIB = "YamuraHubSB"
 
@@ -127,14 +127,7 @@ PARTS = [
          ref_pos=(17.54, 85.5), sym=DB9_SYM, pins=BUS_PINS),
     dict(ref="J4", value="CAN bus B (DB9 female)", fp=DB9, pos=(46.0, DB9_Y), rot=0, side="B",
          ref_pos=(51.54, 85.5), sym=DB9_SYM, pins=BUS_PINS),
-    dict(ref="J5", value="Panel buttons (JST XH, 4-pin)", fp=XH % (4, 4), pos=(87.3, 71.0), rot=0, side="B",
-         ref_pos=(92.1, 73.0), sym="Connector_Generic:Conn_01x04",
-         pins={"1": "BTN_SELECT", "2": "BTN_UP", "3": "BTN_DOWN", "4": "GND"},
-         pinnames=["SEL", "UP", "DN", "GND"], label_side="below", label_off=9.9),
-    dict(ref="J6", value="Panel LEDs, REC red, GPS green (JST XH, 3-pin)", fp=XH % (3, 3), pos=(111.2, 72.5), rot=0, side="B",
-         ref_pos=(101.4, 74.5), sym="Connector_Generic:Conn_01x03",
-         pins={"1": "LED_REC", "2": "LED_GPS", "3": "GND"}, pinnames=["REC", "GPS", "GND"], label_side="below", label_off=9.9),
-    # Panel power switch, in series after the fuse: hub only, the nodes stay on. 2-pin, so it can't be mixed up with J5/J6
+    # Panel power switch, in series after the fuse: hub only, the nodes stay on.
     dict(ref="J7", value="Power switch (JST XH, right-angle)", fp=XH % (2, 2),
          pos=(73.6, 71.0), rot=0, side="B", ref_pos=(66.3, 76.0), sym="Connector_Generic:Conn_01x02",
          pins={"1": "+12V_SW", "2": "+12V_IN"}),
@@ -166,11 +159,11 @@ PARTS = [
          pins={"1": "LED_REC_DRV", "2": "LED_REC"}),
     dict(ref="R2", value="330", fp=R_AX, pos=(49.53, 43.815), rot=0, side="B", sym="Device:R",
          pins={"1": "LED_GPS_DRV", "2": "LED_GPS"}),
-] + [dict(ref="SW%d" % (i + 1), value="%s: 6x6 mm tactile, 13 mm high" % nm, fp="Button_Switch_THT:SW_PUSH_6mm_H13mm", hide_ref=True,
+] + [dict(ref="SW%d" % (i + 1), value="%s: 6x6 mm tactile, 11.5 mm high" % nm, fp="Button_Switch_THT:SW_PUSH_6mm", hide_ref=True,
           pos=(x - 3.25, BTN_Y - 2.25), rot=0, side="F", sym="Switch:SW_Push", pins={"1": net, "2": "GND"})
      for i, (nm, x, net) in enumerate([("SEL", 14.0, "BTN_SELECT"), ("UP", 30.0, "BTN_UP"), ("DOWN", 46.0, "BTN_DOWN")])
 ] + [dict(ref=ref, value=val, fp="LED_THT:LED_D5.0mm", hide_ref=True, pos=(x - 1.27, BTN_Y), rot=0, side="F",
-          sym="Device:LED", pins={"1": "GND", "2": net})      # in parallel with J6: fit these or the panel LEDs, not both
+          sym="Device:LED", pins={"1": "GND", "2": net})
      for ref, val, x, net in [("D3", "REC, red 5 mm LED", 57.0, "LED_REC"), ("D4", "GPS, green 5 mm LED", 64.8, "LED_GPS")]
 ] + [dict(ref=f"H{i+1}", value="M3", hide_ref=True, fp="MountingHole:MountingHole_3.2mm_M3", pos=xy, rot=0,
           side="F", sym="Mechanical:MountingHole", pins={}) for i, xy in enumerate(DISP_HOLES + BOX_HOLES)

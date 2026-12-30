@@ -17,8 +17,6 @@ Capacitors,1,"10 uF X7R ceramic, radial, 10 V or more",5 mm pitch,C8,
 Capacitors,5,"100 nF ceramic, radial, 50 V",5 mm pitch,"C3, C5, C6, C10, C11",
 Resistors,2,330 ohm 1/4 W axial,,"R1, R2",LED resistors
 Board connectors,2,"DB9 female, right-angle, PCB mount, with board locks and 4-40 threaded inserts","2.77 x 2.84 mm pins, mounting posts 25 mm apart, flange 10.5 mm from the pin 1 row","J3, J4","CAN bus. Compare the datasheet drawing with the footprint before ordering the PCB"
-Board connectors,1,"JST XH 4-pin header, right-angle",JST S4B-XH-A,J5,Panel buttons
-Board connectors,1,"JST XH 3-pin header, right-angle",JST S3B-XH-A,J6,Panel LEDs
 Board connectors,1,"JST XH 2-pin header, right-angle",JST S2B-XH-A,J7,Power switch connector
 Board connectors,2,"Low-profile female header 1x24, 2.54 mm, about 5 mm tall",Candidate: Samtec SLW-124-01-T-S,A1,Teensy sockets; confirm height and pin depth
 Board connectors,1,"Low-profile female header 1x6, 2.54 mm, about 5 mm tall",Candidate: Samtec SLW-106-01-T-S,A2,CAN module socket; same series as the Teensy's
@@ -33,15 +31,13 @@ Power pigtail (one per bus),1,120 ohm 1/4 W 1% resistor,,,"In the hood, pins 2 t
 Power pigtail (one per bus),1,"Inline fuse holder with 3 A fuse, 12 V automotive",Blade type (ATO/ATC or mini),,Close to the battery or fuse box
 Power pigtail (one per bus),1,"Power switch, on/off (SPST)","3 A or more at 12 V DC; guarded or locking preferred",,"Optional: in the +12V wire, turns off the hub and all nodes. J7's switch turns off only the hub"
 Power pigtail (one per bus),1,"Wire, 18-20 AWG, red and black",,,Length to suit
-Panel parts,1,"Hookup wire, 22-24 AWG",,,"Power switch, about 150 mm"
-Board parts,3,"Tactile switch, 6 x 6 mm, 13 mm high, 4-pin through-hole",,,"SW1-SW3: SEL, UP, DOWN"
-Board parts,1,"Red LED, 5 mm",,,D3: REC
-Board parts,1,"Green LED, 5 mm",,,D4: GPS fix
-Panel parts,1,"JST XH 4-pin housing",JST XHP-4,,"Optional: J5, only for buttons on the panel"
-Panel parts,1,"JST XH 3-pin housing",JST XHP-3,,"Optional: J6, only for LEDs on the panel"
-Panel parts,1,"Mini rocker switch, SPST, KCD11 type","about 10.5 x 15 mm, 18 mm deep; 2 A or more at 12 V DC",,"Hub power: J7. In the box wall beside the DB9s; measure before cutting"
-Panel parts,1,"JST XH 2-pin housing",JST XHP-2,,Plugs into J7
-Panel parts,12,"JST XH crimp contact, 22-28 AWG",JST SXH-001T-P0.6,,"2 used for J7, 7 more if J5 and J6 are used, rest spare"
+Buttons and LEDs,3,"Tactile switch, 6 x 6 mm, 11.5 mm high, 4-pin through-hole",Amazon B0FHW6HMG4 (11.5 mm version),"SW1, SW2, SW3","SEL, UP, DOWN. Pins 6.5 x 4.5 mm apart"
+Buttons and LEDs,1,"Red LED, 5 mm",,D3,"REC; body 4 mm off the board"
+Buttons and LEDs,1,"Green LED, 5 mm",,D4,"GPS fix; body 4 mm off the board"
+Power switch,1,"Hookup wire, 22-24 AWG",,,"Power switch, about 150 mm"
+Power switch,1,"Mini rocker switch, SPST, KCD11 type","about 10.5 x 15 mm, 18 mm deep; 2 A or more at 12 V DC",,"Hub power: J7. In the box wall beside the DB9s; measure before cutting"
+Power switch,1,"JST XH 2-pin housing",JST XHP-2,,Plugs into J7
+Power switch,4,"JST XH crimp contact, 22-28 AWG",JST SXH-001T-P0.6,,2 used in the J7 plug + 2 spares
 Mounting,4,"M3 female-female standoff, 5 mm",,,"Board to display, H1-H4; check the display's pin length first"
 Mounting,4,"M3 female-female standoff, 15 mm",,,"Box floor to board, H5-H8"
 Mounting,4,M3 x 6 screw,,,Box floor

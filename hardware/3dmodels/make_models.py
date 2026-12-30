@@ -65,6 +65,11 @@ MODELS = {
         ("Rocker bezel (outside the box)", -1.5, 17.5, 0.0, 13.5, 19.5, 10.5, BLACK),
         ("Rocker", 0.0, 19.5, 1.75, 12.0, 22.0, 8.75, RED),
     ],
+    # 6 x 6 mm tactile switch, 11.5 mm to the top of the plunger (3.5 mm round, shown square). Origin = pin 1.
+    "Tactile_6mm_H11.5": [
+        ("Button body", 0.25, -0.75, 0.0, 6.25, 5.25, 3.5, BLACK),
+        ("Button plunger", 1.5, 0.5, 3.5, 5.0, 4.0, 11.5, GREY),
+    ],
     "Standoff_5mm": [("M3 standoff 5 mm", -2.75, -2.75, 0, 2.75, 2.75, 5.0, SILVER)],
     # 11 mm M3 standoff, 5.5 mm across flats, shown square. Origin = screw axis. Stack STEP only.
     "Standoff_11mm": [("M3 standoff 11 mm", -2.75, -2.75, 0, 2.75, 2.75, 11.0, SILVER)],

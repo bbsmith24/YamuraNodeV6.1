@@ -1,4 +1,4 @@
-# YamuraLog hub, single board (rev G)
+# YamuraLog hub, single board (rev H)
 
 The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CAN FD transceiver, 5 V and
 3.3 V supplies, and the 4.0" display, soldered in. It replaces the
@@ -14,8 +14,9 @@ firmware runs unchanged. It has the same DB9 female bus connectors as the base b
 0.5 clearance under the lid. The bottom long edge goes **against the box wall**, with cut-outs for the two DB9s and the
 power switch.
 
-**Buttons and LEDs are on the board**, below the display, and reach through holes in a 2 mm lid: SW1-SW3 are 13 mm tall, so
-their tops come about level with the outside of the lid; D3 and D4 stand 4 mm off the board. Hole centres, in mm from the
+**Buttons and LEDs are on the board**, below the display, and reach through holes in a 2 mm lid: SW1-SW3 are
+11.5 mm tall, so their tops sit about 1.5 mm below the outside of the lid (a 5 mm hole or a dish around each one helps);
+D3 and D4 stand 4 mm off the board. Hole centres, in mm from the
 board's top-left corner, seen from the front:
 
 | | x | y |
@@ -35,7 +36,7 @@ on the back. **Size and cut-out are approximate: measure the switch before cutti
 | Where | What |
 |---|---|
 | Front | the display, soldered into J2; it covers the top 68 mm of the board on 4 M3 holes (102 × 54.88 mm). Below it: SW1-SW3 buttons and D3/D4 LEDs |
-| Back | everything else, including J7 power switch and the optional J5 buttons and J6 LEDs, right of the DB9s with a gap for the Teensy's USB plug; 12.5 mm maximum height |
+| Back | everything else, including J7 for the power switch, beside the DB9s; 12.5 mm maximum height |
 | Bottom long edge | J3/J4, the CAN DB9s (back side), 34 mm apart, through the box wall |
 | Top edge | Teensy's microSD slot |
 | Above the bottom edge, right | Teensy's USB, about 27 mm from the box wall: open the box to plug in |
@@ -44,16 +45,13 @@ on the back. **Size and cut-out are approximate: measure the switch before cutti
 **Box mounting:** four M3 holes, H5-H8, outside the display, so their screws go in **from the front with the display fitted**.
 The display's own holes, H1-H4, only hold the display. The DB9 jackscrews hold the DB9 edge to the box wall.
 
-**J5 and J6 are only needed for buttons or LEDs on the panel instead.** Extra buttons work alongside SW1-SW3, but fit LEDs in
-one place only: D3/D4 or J6.
-
 ## Connectors
 
 | Ref | Part | Pins |
 |---|---|---|
 | J3, J4 | DB9 female, right-angle, in parallel | 2 CAN_L, 7 CAN_H, 3/6/shell GND, 9 +12V bus |
-| J5 (back) | JST XH 4-pin, right-angle (S4B-XH-A) | SEL (D16), UP (D17), DOWN (D18), GND |
-| J6 (back) | JST XH 3-pin, right-angle (S3B-XH-A) | REC red (D21), GPS green (D22), GND; 330 Ω on the board |
+| SW1-SW3 (front) | 6 × 6 mm tactile switches, 11.5 mm high (Amazon B0FHW6HMG4), 4 pins, 6.5 × 4.5 mm apart | SEL (D16), UP (D17), DOWN (D18), to GND |
+| D3, D4 (front) | 5 mm LEDs | REC red (D21), GPS green (D22), 330 Ω each on the board |
 | J7 (back) | JST XH 2-pin, right-angle (S2B-XH-A) | panel power switch, either way round |
 | J2 | 14 holes for the display's own pins, soldered; display on the front | VCC and LED +5V, GND, CS D15, RST D4, RS D2, SDI D11, SCK D13; SDO, SD_CS and touch not connected |
 
@@ -87,7 +85,6 @@ one place only: D3/D4 or J6.
 | 4 | M3 standoff, 5 mm, female-female, with 8 screws | board to display, H1-H4 |
 | 4 | M3 standoff, 15 mm | box floor to board, H5-H8, screwed from the front |
 | 1 | JST XHP-2 housing + 2 SXH-001T-P0.6 crimps, and a KCD11-type SPST rocker switch | J7 power switch |
-| 1 each | JST XHP-4 and XHP-3 housings + 7 SXH-001T-P0.6 crimps (22-28 AWG) | J5, J6: only for buttons or LEDs on the panel |
 | 2 pairs | 4-40 jackscrews | DB9s to the box wall |
 
 ## Assembly
@@ -114,10 +111,11 @@ one place only: D3/D4 or J6.
    below the display's PCB, counting the plastic strip; about 8.5 mm is assumed. Use 4 mm standoffs if they're short, as
    long as the parts on the display's back clear the trimmed leads.
 
-## Check results (rev G)
+## Check results (rev H)
 
 - **ERC:** 0 errors, 0 warnings.
-- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. No warnings.
+- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Four warnings: GND pads (SW3, A1, U2, C2) with a
+  partial pour connection.
 - Teensy nets compared with the hub carrier rev C: the same, apart from the dropped I2C pins and the renamed 3.3 V net.
   Display hole positions and pinout are the same as the hub daughter's.
 - **Not built or checked against real parts.**
