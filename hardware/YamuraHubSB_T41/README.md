@@ -1,4 +1,4 @@
-# YamuraLog hub, single board (rev F)
+# YamuraLog hub, single board (rev G)
 
 The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CAN FD transceiver, 5 V and
 3.3 V supplies, and the 4.0" display, soldered in. It replaces the
@@ -6,11 +6,11 @@ The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CA
 stack where height matters. Pins come from `YamuraHubV6.1/src/main.h` (teensy41 branch), so the hub
 firmware runs unchanged. It has the same DB9 female bus connectors as the base board.
 
-2-layer, all through-hole, **122 × 85 mm**, built in KiCad 10 from `gen/design.py`.
+2-layer, all through-hole, **122 × 90 mm**, built in KiCad 10 from `gen/design.py`.
 
 ## Box size (inside, approximate)
 
-**127 × 88 × 27.5 mm** (length × width × height): 15 mm standoffs + 1.6 board + 5 display gap + 5.45 display + about
+**127 × 93 × 27.5 mm** (length × width × height): 15 mm standoffs + 1.6 board + 5 display gap + 5.45 display + about
 0.5 clearance under the lid. The bottom long edge goes **against the box wall**, with cut-outs for the two DB9s and the
 power switch.
 
@@ -20,9 +20,9 @@ board's top-left corner, seen from the front:
 
 | | x | y |
 |---|---|---|
-| SEL, UP, DOWN | 14, 30, 46 | 68.8 |
-| REC, GPS LEDs | 57, 64.8 | 68.8 |
-| Box screws H5-H8 | 3.5, 118.5, 3.5, 118.5 | 3.9, 3.9, 66, 80 |
+| SEL, UP, DOWN | 14, 30, 46 | 73.8 |
+| REC, GPS LEDs | 57, 64.8 | 73.8 |
+| Box screws H5-H8 | 3.5, 118.5, 3.5, 118.5 | 3.9, 3.9, 71, 85 |
 
 **Power switch:** a mini rocker (KCD11 type, about 10.5 × 15 mm, 18 mm deep) lies flat in front of the board and goes
 through the same wall as the DB9s, centred at x = 101, 5.25 mm above the board's front. Its wires go through hole H9 to J7
@@ -38,7 +38,7 @@ on the back. **Size and cut-out are approximate: measure the switch before cutti
 | Back | everything else, including J7 power switch and the optional J5 buttons and J6 LEDs, right of the DB9s with a gap for the Teensy's USB plug; 12.5 mm maximum height |
 | Bottom long edge | J3/J4, the CAN DB9s (back side), 34 mm apart, through the box wall |
 | Top edge | Teensy's microSD slot |
-| Above the bottom edge, right | Teensy's USB, about 22 mm from the box wall: open the box to plug in; a right-angle cable may be needed |
+| Above the bottom edge, right | Teensy's USB, about 27 mm from the box wall: open the box to plug in |
 | Left edge | AirLift antenna, no copper under it: keep metal away from this end of the box |
 
 **Box mounting:** four M3 holes, H5-H8, outside the display, so their screws go in **from the front with the display fitted**.
@@ -114,11 +114,10 @@ one place only: D3/D4 or J6.
    below the display's PCB, counting the plastic strip; about 8.5 mm is assumed. Use 4 mm standoffs if they're short, as
    long as the parts on the display's back clear the trimmed leads.
 
-## Check results (rev F)
+## Check results (rev G)
 
 - **ERC:** 0 errors, 0 warnings.
-- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Two warnings: GND pads (J6, SW3) with a
-  partial pour connection.
+- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. No warnings.
 - Teensy nets compared with the hub carrier rev C: the same, apart from the dropped I2C pins and the renamed 3.3 V net.
   Display hole positions and pinout are the same as the hub daughter's.
 - **Not built or checked against real parts.**
