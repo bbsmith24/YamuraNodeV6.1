@@ -8,15 +8,15 @@ Layout (coordinates are the top view, display side):
   * FRONT: only the MSP4031 display, its pins soldered into J2, 5 mm above the board on 4 shared M3 holes.
   * BACK: everything else, no taller than about 12.5 mm (low-profile 5 mm sockets, fuse folded flat).
   * The board runs 25 mm on below the display. The CAN DB9s (back) sit on that bottom edge, through the
-    box wall. The buttons and LEDs mount in the lid over the same strip; their headers are on the FRONT,
-    at the Teensy's end, clear of the DB9s.
+    box wall. The buttons and LEDs mount in the lid over the same strip; their headers are on the
+    BACK, beside the DB9s, with a gap between J5 and J6 for the Teensy's USB plug (x 91-102).
   * microSD slot at the top edge, USB towards the bottom edge, over the strip.
 """
 
 BOARD_W, MAIN_H = 122.0, 68.0           # display 108 x 60.88 + margins (as the hub daughter)
 BOARD_H = MAIN_H + 25.0                 # + the strip under the buttons, for the DB9s
 TITLE = "YamuraLog hub - single board"
-REV = "D"                               # D: power switch connector J7. C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
+REV = "E"                               # E: J5-J7 on the back. D: power switch connector J7. C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
 NAME = "YamuraHubSB_T41"
 LIB = "YamuraHubSB"
 
@@ -122,16 +122,16 @@ PARTS = [
          ref_pos=(17.54, 88.5), sym=DB9_SYM, pins=BUS_PINS),
     dict(ref="J4", value="CAN bus B (DB9 female)", fp=DB9, pos=(46.0, DB9_Y), rot=0, side="B",
          ref_pos=(51.54, 88.5), sym=DB9_SYM, pins=BUS_PINS),
-    dict(ref="J5", value="Panel buttons (JST XH, 4-pin)", fp=XH % (4, 4), pos=(97.5, 69.85), rot=0, side="F",
-         ref_pos=(93.1, 70.5), sym="Connector_Generic:Conn_01x04",
+    dict(ref="J5", value="Panel buttons (JST XH, 4-pin)", fp=XH % (4, 4), pos=(86.6, 69.85), rot=0, side="B",
+         ref_pos=(82.85, 65.8), sym="Connector_Generic:Conn_01x04",
          pins={"1": "BTN_SELECT", "2": "BTN_UP", "3": "BTN_DOWN", "4": "GND"},
          pinnames=["SEL", "UP", "DN", "GND"], label_side="below", label_off=9.9),
-    dict(ref="J6", value="Panel LEDs, REC red, GPS green (JST XH, 3-pin)", fp=XH % (3, 3), pos=(82.5, 69.85), rot=0, side="F",
-         ref_pos=(78.1, 70.5), sym="Connector_Generic:Conn_01x03",
+    dict(ref="J6", value="Panel LEDs, REC red, GPS green (JST XH, 3-pin)", fp=XH % (3, 3), pos=(111.2, 69.85), rot=0, side="B",
+         ref_pos=(108.7, 65.8), sym="Connector_Generic:Conn_01x03",
          pins={"1": "LED_REC", "2": "LED_GPS", "3": "GND"}, pinnames=["REC", "GPS", "GND"], label_side="below", label_off=9.9),
     # Panel power switch, in series after the fuse: hub only, the nodes stay on. 2-pin, so it can't be mixed up with J5/J6
     dict(ref="J7", value="Power switch (JST XH, right-angle)", fp=XH % (2, 2),
-         pos=(70.0, 69.85), rot=0, side="F", ref_pos=(65.6, 70.5), sym="Connector_Generic:Conn_01x02",
+         pos=(72.9, 69.85), rot=0, side="B", ref_pos=(71.65, 64.4), sym="Connector_Generic:Conn_01x02",
          pins={"1": "+12V_SW", "2": "+12V_IN"}),
     # 12 V: bus (DB9 pin 9) -> F1 -> J7 (panel power switch) -> D1 (reverse polarity) -> +12V. Pin 9 runs straight through J3-J4 to the nodes
     dict(ref="D1", value="1N5822", fp="Diode_THT:D_DO-201AD_P15.24mm_Horizontal", pos=(81.28, 44.45), rot=270,
