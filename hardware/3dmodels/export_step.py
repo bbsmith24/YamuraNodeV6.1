@@ -50,8 +50,6 @@ MODELS = {
         "F1": (False, [(OURS % "PTC_MF-R110_flat", (0, 0, 0), (0, 0, 0))]),
         # LEDs stand 4 mm off the board so their domes reach through the lid
         **{r: (False, [(LIB % "LED_THT.3dshapes/LED_D5.0mm", (0, 0, 4), (0, 0, 0))]) for r in ("D3", "D4")},
-        **{r: (False, [(OURS % "Tactile_6mm_H11.5", (0, 0, 0), (0, 0, 0))]) for r in ("SW1", "SW2", "SW3")},
-        "H9": (False, [(OURS % "Rocker_KCD11", (0, 0, 0), (0, 0, 0))]),
     },
 }
 
