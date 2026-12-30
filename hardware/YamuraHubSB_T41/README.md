@@ -17,9 +17,14 @@ wall**, with cut-outs for the two DB9s.
 **LEDs:** on the board, centred under the display, bodies 4 mm off it so they reach through a 2 mm lid. Hole centres, from
 the board's top-left corner seen from the front: REC x 54, GPS x 62, both y 77.3.
 
-**Buttons and power switch** are on the panel, wired to J5 and J7 on the back through the 6 mm wire hole H9. In the lid over
-the strip below the display there is about 11 mm behind the lid (about 9 mm over solder joints); deeper parts go in a box
-wall. For race gloves, keep buttons at least 25 mm apart, centre to centre.
+**Buttons and power switch:** make the box about 30 mm longer at the right-hand end (about 151 mm inside), as an open well
+beside the board. The STEP model doesn't show it.
+
+- **Buttons** go in the front face over the well, in a column, 25 mm apart centre to centre for race gloves. They have the
+  box's full 27.5 mm depth, so up to about 25 mm with terminals and wires.
+- **Power switch** goes in the top or side wall of the well, clear of the buttons' bodies. The AirLift antenna is at the
+  other end of the top edge.
+- **Wires** run from J5 and J7 behind the board straight into the well; the wire hole H9 isn't needed.
 
 `../step/YamuraHubSB_box.step` is the model to design the box around.
 
