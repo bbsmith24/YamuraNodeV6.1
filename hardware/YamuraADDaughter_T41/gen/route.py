@@ -131,7 +131,7 @@ def astar(sources, goal_cells, goal_xy, m, v, sm, sv):
         for di, dj, c in NB:
             ni, nj = i + di, j + dj
             if not (0 <= ni < NX and 0 <= nj < NY) or ml[ni, nj]: continue
-            if di and dj and (ml[i + di, j] or ml[i, j + dj]): continue
+            if di and dj and (ml[i + di, j] or ml[i, j + dj] or sml[i + di][j] or sml[i][j + dj]): continue    # no cutting past a corner
             if (l == 0 and dj and not di) or (l == 1 and di and not dj): c *= WRONG_DIR
             nxt = (l, ni, nj); ng = gcost + c + sml[ni][nj]
             if ng < best.get(nxt, 1e18):

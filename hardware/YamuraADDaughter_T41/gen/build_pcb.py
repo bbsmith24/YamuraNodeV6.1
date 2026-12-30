@@ -127,15 +127,13 @@ def main():
             text(board, s_, x_, y_, 0.8, layer=silk(p))
     F, B = pcbnew.F_SilkS, pcbnew.B_SilkS
     for t, x, y, size, ang in D.SILK: text(board, t, x, y, size, F, ang)
-    text(board, "YamuraLog A/D daughter", 115.0, 37.5, 1.0, F); text(board, "rev " + D.REV + "   STATUS", 115.0, 24.0, 0.9, F)
+    for t, y, size in (("YamuraLog", 13.0, 1.0), ("A/D daughter", 15.2, 1.0), ("rev " + D.REV, 17.4, 1.0), ("STATUS", 33.0, 0.8)):
+        text(board, t, 92.8, y, size, F)
     for i, t in enumerate(("Sensor pins (left to right):", "ports 0-3  V+ SIG GND", "ports 4-7  GND SIG V+", "T jumper: sensor supply",
                            "Range: 5V / 12V sensor", "none = 3.3V or digital", "PU: 4.7k to 3.3V")):
-        text(board, t, 115.0, 40.5 + 1.9 * i, 0.8, F)
-    text(board, D.TITLE + "  rev " + D.REV, 48.0, 32.0, 1.0, B)
-    text(board, "J1: 2x25 male header on this side, into base J5", 48.0, 36.5, 0.8, B)
-    for a, b in (((D.BASE_DX, 0.3), (D.BASE_DX, D.BOARD_H - 0.3)),):      # base board's left edge
-        sh = pcbnew.PCB_SHAPE(board); sh.SetShape(pcbnew.SHAPE_T_SEGMENT)
-        sh.SetStart(V(*a)); sh.SetEnd(V(*b)); sh.SetLayer(pcbnew.Dwgs_User); sh.SetWidth(MM(0.1)); board.Add(sh)
+        text(board, t, 87.9 + 1.65 * i, 46.0, 0.8, F, 90)
+    text(board, D.TITLE + "  rev " + D.REV, 43.0, 32.0, 1.0, B)
+    text(board, "J1: 2x25 male header on this side, into base J5", 43.0, 36.5, 0.8, B)
     # box-shaped 3D stand-ins for parts without a KiCad model (for STEP export)
     sys.path.insert(0, os.path.join(os.path.dirname(PROJ), "3dmodels"))
     import export_step

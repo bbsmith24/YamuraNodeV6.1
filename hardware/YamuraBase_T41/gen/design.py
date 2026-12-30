@@ -15,12 +15,11 @@ Layout: every part is on the back except J5 (2x25 female socket) on the front, s
 daughter board stacks on the front at 11 mm on the four corner M3 holes.
 """
 
-BOARD_W, BOARD_H = 109.0, 68.0
-# Mounting holes on the hub display's pattern (MSP4031: 102 x 54.88 mm), so base, daughter and
-# display share four screw axes: box - standoff - base - 11 mm standoff - daughter - display.
-HOLE_PITCH_X, HOLE_PITCH_Y = 102.0, 54.88
+BOARD_W, BOARD_H = 99.5, 68.0             # under 100 x 100 mm: the board makers' cheap size
+# Mounting holes, shared with the daughter: box - standoff - base - 11 mm standoff - daughter.
+HOLE_PITCH_X, HOLE_PITCH_Y = 92.5, 54.88
 TITLE = "YamuraLog base board - Teensy 4.1"
-REV = "B"                         # B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
+REV = "C"                         # C: 9.5 mm narrower (right side); B: DB9 females for the bus, all power from the bus
 NAME = "YamuraBase_T41"          # KiCad project name
 LIB = "YamuraBase"               # project symbol / footprint library name
 
@@ -82,7 +81,7 @@ for t in list(range(0, 30)) + list(range(32, 42)):
 # lands at pos.x - dx).
 _hx0, _hy0 = (BOARD_W - HOLE_PITCH_X) / 2, (BOARD_H - HOLE_PITCH_Y) / 2
 CORNER_HOLES = [(_hx0, _hy0), (_hx0 + HOLE_PITCH_X, _hy0), (_hx0, _hy0 + HOLE_PITCH_Y), (_hx0 + HOLE_PITCH_X, _hy0 + HOLE_PITCH_Y)]
-TEENSY_X, TEENSY_Y = 83.0, 34.29
+TEENSY_X, TEENSY_Y = 83.5, 34.29
 J5_POS = (TEENSY_X + 1.27, TEENSY_Y - 30.48)      # pin 1; header centred between the Teensy rows
 CANMOD_ZONE = (28.0, 30.5, 46.5, 50.0)             # x0, y0, x1, y1: where the CAN module body sits
 # DB9 female, right-angle (same family as the hub carrier rev C's males, so its pinout carries over).
@@ -133,7 +132,7 @@ PARTS = [
     dict(ref="C5", value="100nF", fp=DISC, pos=(72.0, 50.0), rot=0, side="B", sym="Device:C",
          pins={"1": "+3V3", "2": "GND"}),
     # Teensy 3V3 hold-up (hub rev C: microSD hot-insert dipped 3.3 V enough to reset the Teensy),
-    # next to the Teensy's 3V3 pad 46 at (75.4, 10.2)
+    # next to the Teensy's 3V3 pad 46 at (75.9, 10.2)
     dict(ref="C7", value="220uF 10V low-ESR", fp="Capacitor_THT:CP_Radial_D6.3mm_P2.50mm",
          pos=(71.5, 4.5), rot=0, side="B", ref_pos=(70.25, 8.9), sym="Device:C_Polarized",
          pins={"1": "+3V3_T", "2": "GND"}),

@@ -33,7 +33,7 @@ MODELS = {
     },
     "YamuraADDaughter_T41": {
         # J1 is a front footprint but its header is on the underside: turned over about y
-        "J1": (False, [(HEADER50, (84.27, -3.81, -1.6), (0, 180, 0))]),
+        "J1": (False, [(HEADER50, (84.77, -3.81, -1.6), (0, 180, 0))]),
         **{"J1%d" % n: (False, [(OURS % "MicroFit_43650_3", (0, 0, 0), (0, 0, 0))]) for n in range(8)},
     },
     "YamuraHubSB_T41": {

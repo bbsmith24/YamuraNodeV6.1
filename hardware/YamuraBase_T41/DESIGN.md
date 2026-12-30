@@ -42,7 +42,7 @@ scripted flow (`gen/design.py` → schematic → netlist → board → grid rout
 | CAN bus | J3, J4 right-angle DB9 females, in parallel (pass-through) | soldered to the board, through the box wall (see CAN bus connectors below) |
 | Power LED | 3 mm LED + 1 k on +5V | optional, shows the box is powered |
 | Daughter header | J5 2x25, 2.54 mm | see the pinout table below |
-| Mounting | 4 × M3 on a 102 × 54.88 mm pattern (the hub display's holes); board 109 × 68 mm | shared by the box standoffs (below), the daughter standoffs (above) and, on the hub, the display standoffs: one set of screw axes |
+| Mounting | 4 × M3 on a 92.5 × 54.88 mm pattern; board 99.5 × 68 mm (rev C) | shared by the box standoffs (below) and the daughter standoffs (above) |
 
 All through-hole, 2 layers, like the hub carrier. Every Teensy pin except CAN3 (30/31) goes to the header,
 so a new box never needs a base-board change.
@@ -218,5 +218,7 @@ Ten node types need four daughter designs, each fitted only with the parts its n
 7. **OBD-II second transceiver** on the OBD daughter, not the base.
 8. **Holes (2026-12-20, from the hub daughter layout):** on the display's 102 × 54.88 mm pattern, base 109 mm wide.
    The first layout (93 × 61 at the corners of a 100 mm board) put the stack hardware within 5.4 mm of the display's.
+   **Changed in rev C (2026-12-30):** the hub has its own board now, so the pattern is 92.5 × 54.88 mm and the base is
+   99.5 mm wide, to fit the board makers' cheap 100 × 100 mm size.
 9. **Right-angle Mini-Fit headers (2026-12-21):** removed in rev B; the DB9s replace them.
 10. **Location:** `YamuraNodeV6.1/hardware/YamuraBase_T41` (not confirmed; easy to move).

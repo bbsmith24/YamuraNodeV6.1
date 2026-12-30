@@ -6,8 +6,8 @@
 	(paper "A2")
 	(title_block
 		(title "YamuraLog A/D daughter - 8 ports, 3.3/5/12 V sensors")
-		(date "2026-12-29")
-		(rev "B")
+		(date "2026-12-30")
+		(rev "C")
 		(company "Yamura Motors LLC")
 		(comment 1 "2-layer through-hole A/D daughter: 8 ports, jumpers for sensor supply, range and pull-up")
 	)

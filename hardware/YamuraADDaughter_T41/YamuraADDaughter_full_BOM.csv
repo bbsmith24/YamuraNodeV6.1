@@ -19,4 +19,4 @@ Sensor cables,30,"Micro-Fit 3.0 female crimp terminal, 20-24 AWG",Molex 43030-00
 Sensor cables,1,"3-wire cable, 20-24 AWG",,,Lengths to suit
 Hardware,4,"M3 standoff, 11 mm, female-female",,,Base board to this board
 Hardware,4,"M3 screw, 6 mm",,,Top of the standoffs. The base board's box standoffs hold the bottom
-PCB,1,"A/D daughter board, 127 x 68 mm, 2 layers, 1.6 mm",fab/YamuraADDaughter_T41_gerbers.zip,,Fabricators usually sell 5 or more
+PCB,1,"A/D daughter board, 99.5 x 68 mm, 2 layers, 1.6 mm",fab/YamuraADDaughter_T41_gerbers.zip,,Fabricators usually sell 5 or more

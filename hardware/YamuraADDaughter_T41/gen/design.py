@@ -16,10 +16,9 @@ Eight identical ports (YamuraNode_AD ports 0-7 = Teensy pins 14-21). For each po
 * No JP2n jumper = 1:1, for 3.3 V sensors and for every digital signal (5 V and 12 V ones just clamp).
 """
 
-BASE_W, BASE_DX = 109.0, 18.0            # overhangs the base board's left edge
-BOARD_W, BOARD_H = BASE_DX + BASE_W, 68.0
+BOARD_W, BOARD_H = 99.5, 68.0            # same outline and holes as the base board; under 100 x 100 mm
 TITLE = "YamuraLog A/D daughter - 8 ports, 3.3/5/12 V sensors"
-REV = "B"                               # B: right-angle Micro-Fit sensor connectors through the box walls
+REV = "C"                               # C: 27.5 mm narrower, same size as the base; B: right-angle Micro-Fit sensor connectors through the box walls
 NAME = "YamuraADDaughter_T41"
 LIB = "YamuraADD"
 PORTS = 8
@@ -64,7 +63,7 @@ PTC = "Capacitor_THT:C_Disc_D7.5mm_W4.4mm_P5.00mm"      # MF-R025: 7.4 x 3.1 mm,
 DIP14 = "Package_DIP:DIP-14_W7.62mm_Socket"
 
 # ports 0-3 along the top edge, 4-7 along the bottom edge (mirrored), left to right
-CELL_X = [0.3, 26.0, 50.2, 74.4]        # the base board's corner hole is in the first cell, beside the connector
+CELL_X = [6.25 + 18.78 * i for i in range(4)]       # between the left corner holes and the header J1
 def cell(n):
     """port -> (x0 of its cell, function mapping a distance from its board edge to y, is_bottom)"""
     bot = n >= 4
@@ -72,7 +71,7 @@ def cell(n):
 
 PARTS = [
     dict(ref="J1", value="To base J5: 2x25 male header, underside", fp=LIB + ":Daughter_Interface",
-         pos=(BASE_DX, 0.0), rot=0, side="F", hide_ref=True, sym="local:DaughterHeader", pins=HDR_NETS),
+         pos=(0.0, 0.0), rot=0, side="F", hide_ref=True, sym="local:DaughterHeader", pins=HDR_NETS),
 ]
 SILK = []       # (text, x, y, size, angle)
 for n in range(PORTS):
@@ -87,10 +86,9 @@ for n in range(PORTS):
                       pos=(x + 3.9 + (6.0 if bot else 0), y(MF3_IN)), rot=180 if bot else 0, side="F", hide_ref=True,
                       sym="Connector_Generic:Conn_01x03", pins={"1": "VS" + s, "2": "SIG" + s, "3": "GND"},
                       pinnames=["V+", "SIG", "GND"]))
-    # fuse and pull-up beside the connector; where the corner hole is, the fuse goes further in
-    fx, fy, rx, ry = (21.2, 11.3, 15.8, 1.9) if n % 4 == 0 else (16.5, 2.4, 20.6, 1.9)
-    vert("F%d" % n, "MF-R025", PTC, x + fx, fy, "Device:Polyfuse", {"1": "VS" + s, "2": "SEL" + s}, 5.0)
-    vert("R1%d5" % n, "4.7k", R_7, x + rx, ry, "Device:R", {"1": "PU" + s, "2": "+3V3"}, 7.62)
+    # fuse beside the connector
+    vert("F%d" % n, "MF-R025", PTC, x + 16.28, 2.4, "Device:Polyfuse", {"1": "VS" + s, "2": "SEL" + s}, 5.0)
+    vert("R1%d5" % n, "4.7k", R_7, x + 16.6, 19.8, "Device:R", {"1": "PU" + s, "2": "+3V3"}, 7.62)
     # JP1n: supply T, pads 1 = 3.3 V, 2 = out (middle), 3 = 12 V, 4 = 5 V (toward the board edge)
     PARTS.append(dict(ref="JP1%d" % n, value="Supply: 3.3 / 5 / 12 V", fp=LIB + (":JP_T3_B" if bot else ":JP_T3"),
                       pos=(x + 4.25, y(15.2)), rot=0, side="F", hide_ref=True, sym="Connector_Generic:Conn_01x04",
@@ -100,11 +98,11 @@ for n in range(PORTS):
                       pins={"1": "DA" + s, "2": "SNS" + s, "3": "DB" + s}, pinnames=["5V", "SNS", "12V"]))
     PARTS.append(dict(ref="JP3%d" % n, value="Pull-up", fp=HDR % 2, pos=(x + 11.3, y(16.9)), rot=90, side="F", hide_ref=True,
                       sym="Connector_Generic:Conn_01x02", pins={"1": "SIG" + s, "2": "PU" + s}, pinnames=["SIG", "PU"]))
-    vert("R1%d1" % n, "100k 1%", R_7, x + 1.5, 19.8, "Device:R", {"1": "SIG" + s, "2": "SNS" + s}, 7.62)
+    vert("R1%d1" % n, "100k 1%", R_7, x + 1.6, 19.8, "Device:R", {"1": "SIG" + s, "2": "SNS" + s}, 7.62)
     vert("R1%d2" % n, "150k 1%", R_7, x + 4.6, 19.8, "Device:R", {"1": "DA" + s, "2": "GND"}, 7.62)
-    vert("R1%d3" % n, "24k 1%", R_7, x + 7.7, 19.8, "Device:R", {"1": "DB" + s, "2": "GND"}, 7.62)
-    vert("C1%d1" % n, "10nF", DISC, x + 10.8, 21.1, "Device:C", {"1": "GND", "2": "SNS" + s}, 5.0)
-    vert("R1%d4" % n, "1k", R_7, x + 13.9, 19.8, "Device:R", {"1": "AD" + s, "2": "BUF" + s}, 7.62)
+    vert("R1%d3" % n, "24k 1%", R_7, x + 7.6, 19.8, "Device:R", {"1": "DB" + s, "2": "GND"}, 7.62)
+    vert("C1%d1" % n, "10nF", DISC, x + 10.6, 21.1, "Device:C", {"1": "GND", "2": "SNS" + s}, 5.0)
+    vert("R1%d4" % n, "1k", R_7, x + 13.6, 19.8, "Device:R", {"1": "AD" + s, "2": "BUF" + s}, 7.62)
     # silkscreen
     c = x + 4.5
     SILK += [("P%d" % n, x + 9.5, y(9.5), 1.3, 0),
@@ -119,16 +117,16 @@ def opamp(ref, x, ports):
         pins[out] = pins[neg] = "BUF%d" % port; pins[pos] = "SNS%d" % port
     PARTS.append(dict(ref=ref, value="MCP6004-I/P", fp=DIP14, pos=(x, BOARD_H / 2 + 3.81), rot=90, side="F",
                       ref_pos=(x + 7.62, BOARD_H / 2), sym="local:MCP6004", pins=pins))
-opamp("U1", 14.4, (0, 1, 4, 5))
-opamp("U2", 62.4, (2, 3, 6, 7))
+opamp("U1", 15.0, (0, 1, 4, 5))
+opamp("U2", 52.2, (2, 3, 6, 7))
 PARTS += [
-    dict(ref="C1", value="100nF", fp=DISC, pos=(33.0, 34.0), rot=0, side="F", ref_pos=(35.5, 34.0), sym="Device:C",
+    dict(ref="C1", value="100nF", fp=DISC, pos=(34.0, 34.0), rot=0, side="F", ref_pos=(36.5, 34.0), sym="Device:C",
          pins={"1": "+3V3", "2": "GND"}),
-    dict(ref="C2", value="100nF", fp=DISC, pos=(81.0, 34.0), rot=0, side="F", ref_pos=(83.5, 34.0), sym="Device:C",
+    dict(ref="C2", value="100nF", fp=DISC, pos=(71.2, 34.0), rot=0, side="F", ref_pos=(73.7, 34.0), sym="Device:C",
          pins={"1": "+3V3", "2": "GND"}),
-    dict(ref="R1", value="1k", fp=R_7, pos=(107.0, 28.0), rot=0, side="F", ref_pos=(110.8, 28.0), sym="Device:R",
+    dict(ref="R1", value="1k", fp=R_7, pos=(88.9, 25.0), rot=0, side="F", ref_pos=(92.7, 25.0), sym="Device:R",
          pins={"1": "LED_DRV", "2": "LED_A"}),
-    dict(ref="D1", value="Status (green)", fp="LED_THT:LED_D3.0mm", pos=(119.0, 28.0), rot=0, side="F", ref_pos=(120.3, 31.2),
+    dict(ref="D1", value="Status (green)", fp="LED_THT:LED_D3.0mm", pos=(91.5, 30.0), rot=0, side="F", ref_pos=(96.1, 30.0),
          sym="Device:LED", pins={"2": "LED_A", "1": "GND"}),
 ]
 KEEPOUTS = []

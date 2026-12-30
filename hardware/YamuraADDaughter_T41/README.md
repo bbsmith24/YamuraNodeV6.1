@@ -1,10 +1,10 @@
-# YamuraLog A/D daughter board (rev B)
+# YamuraLog A/D daughter board (rev C)
 
 Eight analog/digital inputs for the A/D node, stacked on the [base board](../YamuraBase_T41/README.md). Each port
 powers its sensor from the node and takes a **3.3 V, 5 V or 12 V** signal, set by jumpers.
 
-Ports 0-7 are the firmware's ports 0-7 (Teensy pins 14-21). 2 layers, all through-hole, 127 x 68 mm. It overhangs the base
-board's left edge by 18 mm.
+Ports 0-7 are the firmware's ports 0-7 (Teensy pins 14-21). 2 layers, all through-hole, 99.5 x 68 mm: the same outline
+and holes as the base board (rev C; an older base board doesn't fit).
 
 ## Jumpers (n = port)
 
@@ -54,12 +54,12 @@ ports 0-3 (top edge) read V+ SIG GND left to right and ports 4-7 (bottom edge) r
 
 ## Box size
 
-About **132 x 69 x 48 mm inside** (length x width x height), or 136 x 73 x 52 mm outside with 2 mm walls. This is for the
+About **105 x 69 x 48 mm inside** (length x width x height), or 109 x 73 x 52 mm outside with 2 mm walls. This is for the
 base board and this board stacked.
 
 | Direction | What sets it |
 |---|---|
-| Length, 132 mm | 127 mm A/D board + about 2.5 mm at each end |
+| Length, 105 mm | 99.5 mm boards + about 2.5 mm at each end |
 | Width, 69 mm | 68 mm boards, long walls against the board edges |
 | Height, 48 mm | 2 clearance + 16 parts under the base board + 1.6 base board + 11 gap + 1.6 A/D board + about 13 parts on top + about 2 clearance |
 
@@ -115,7 +115,7 @@ real parts before cutting**. Bending the fuses over could save about 3-4 mm of h
 `sh gen/build.sh` in Git Bash, from this folder: schematic, netlist, board, routing, `gen/check_ports.py` (traces every
 port in the finished board), ERC and DRC. It discards hand edits made in KiCad. STEP model: `../step/YamuraADDaughter_T41.step`.
 
-## Check results (rev B)
+## Check results (rev C)
 
 - **ERC:** 0. **DRC with schematic parity:** 0 errors, 0 unconnected pads, 0 mismatches.
 - **DRC warnings:** two GND pads with a thin or partial pour connection; tracks connect them too.

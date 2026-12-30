@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "YamuraLog base board - Teensy 4.1")
-		(date "2026-12-29")
-		(rev "B")
+		(date "2026-12-30")
+		(rev "C")
 		(company "Yamura Motors LLC")
 		(comment 1 "2-layer through-hole base: Teensy 4.1, 5V/3V3 switchers, SN65HVD230 CAN breakout, DB9 bus, 2x25 daughter header")
 	)

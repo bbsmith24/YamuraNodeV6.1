@@ -1,11 +1,11 @@
-# YamuraLog base board, Teensy 4.1 (rev B)
+# YamuraLog base board, Teensy 4.1 (rev C)
 
 One base board for every node box (the hub has its own board, [YamuraHubSB_T41](../YamuraHubSB_T41/README.md)).
 It carries the parts every box shares; the box-specific parts go on a **daughter board** plugged into the 2x25 header J5. See
 [DESIGN.md](DESIGN.md) for the survey of the existing boards, the full J5 pin table (which box uses
 which pin) and the decisions behind the design.
 
-A 2-layer, all through-hole board, 109 × 68 mm, built in KiCad 10 with the same scripted flow as
+A 2-layer, all through-hole board, 99.5 × 68 mm (inside the board makers' cheap 100 × 100 mm size), built in KiCad 10 with the same scripted flow as
 the hub carrier (`YamuraHubV6.1/hardware/YamuraHub_T41`).
 
 | File | Contents |
@@ -19,8 +19,8 @@ the hub carrier (`YamuraHubV6.1/hardware/YamuraHub_T41`).
 ## What's on it
 
 **Layout:** every part is on the **back**; the front carries only J5 (2x25 female socket) and the four
-M3 holes. The holes are on the hub display's pattern (**102 × 54.88 mm**, MSP4031), so base,
-daughter and display share four screw axes. A daughter board plugs into J5 from the front and stacks **11 mm** above the base on
+M3 holes. The holes are **92.5 × 54.88 mm** apart, 3.5 mm in from the left and right
+edges. A daughter board plugs into J5 from the front and stacks **11 mm** above the base on
 M3 × 11 mm standoffs in the same four holes (8.5 mm socket + 2.5 mm pin header). The same holes take
 the box standoffs underneath.
 
@@ -131,7 +131,7 @@ Fab outputs: `fab/YamuraBase_T41_gerbers.zip` (Gerbers + Excellon drill) and
 footprint, not the module), the CAN module itself,
 DB9 jackscrews (4-40) for the box wall, DB9 males for cables and terminators, and M3 × 11 mm standoffs for the daughter. Renders and layer plots are in `docs/`.
 
-## Check results (rev B)
+## Check results (rev C)
 - **ERC:** 0 errors, 0 warnings.
 - **DRC with schematic parity:** 0 unconnected pads, 0 board/schematic mismatches, 0 errors.
 - **Remaining DRC warnings, not errors:**
