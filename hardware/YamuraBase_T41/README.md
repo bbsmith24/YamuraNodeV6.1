@@ -1,7 +1,7 @@
 # YamuraLog base board, Teensy 4.1 (rev B)
 
-One base board for the hub and every node box. It carries the parts every box shares; the
-box-specific parts go on a **daughter board** plugged into the 2x25 header J5. See
+One base board for every node box (the hub has its own board, [YamuraHubSB_T41](../YamuraHubSB_T41/README.md)).
+It carries the parts every box shares; the box-specific parts go on a **daughter board** plugged into the 2x25 header J5. See
 [DESIGN.md](DESIGN.md) for the survey of the existing boards, the full J5 pin table (which box uses
 which pin) and the decisions behind the design.
 

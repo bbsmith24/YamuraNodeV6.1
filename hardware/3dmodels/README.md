@@ -1,11 +1,8 @@
 # 3D stand-ins and STEP files for box design
 
-`../step/YamuraHub_stack.step` is the whole hub: base board, daughter, display, 11 mm and 5 mm standoffs, and
-DB9 cable plugs. Insert it into Fusion and draw the box
-around it. `../step/YamuraBase_T41.step` and `../step/YamuraHubDaughter_T41.step` are the boards alone.
-
-`../step/YamuraHubSB_box.step` is the same for the single-board hub (`YamuraHubSB_T41`), on 5 mm sockets.
-The `_LP` and `_flat` stand-ins are its low-profile versions.
+`../step/YamuraHubSB_box.step` is the whole hub: the single-board hub (`YamuraHubSB_T41`) with its display, 5 mm
+standoffs and DB9 cable plugs. Insert it into Fusion and draw the box around it. The other files in `../step/` are
+the boards alone. The `_LP` and `_flat` stand-ins are low-profile versions for the hub.
 
 KiCad has no 3D models for some parts, so `make_models.py` draws them as plain boxes. They're
 envelopes, not accurate models.
@@ -25,5 +22,5 @@ Regenerate, from `hardware/`:
 python 3dmodels/make_models.py
 "C:/Program Files/KiCad/10.0/bin/python.exe" 3dmodels/export_step.py
 ```
-The second command also refreshes the model links in both `.kicad_pcb` files (nothing else in them
+The second command also refreshes the model links in the `.kicad_pcb` files (nothing else in them
 changes). Close the boards in KiCad first.

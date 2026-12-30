@@ -2,9 +2,8 @@
 
 The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CAN FD transceiver, 5 V and
 3.3 V supplies, and the 4.0" display, soldered in. It replaces the
-[YamuraBase_T41](../YamuraBase_T41/README.md) + [YamuraHubDaughter_T41](../YamuraHubDaughter_T41/README.md)
-stack where height matters. Pins come from `YamuraHubV6.1/src/main.h` (teensy41 branch), so the hub
-firmware runs unchanged. It has the same DB9 female bus connectors as the base board.
+earlier two-board hub, which was a daughter board on [YamuraBase_T41](../YamuraBase_T41/README.md). Pins come from
+`YamuraHubV6.1/src/main.h` (teensy41 branch), so the hub firmware runs unchanged. It has the same DB9 female bus connectors as the base board.
 
 2-layer, all through-hole, **116 × 93.5 mm**, built in KiCad 10 from `gen/design.py`.
 
@@ -116,7 +115,7 @@ to the box wall.
 - **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Six warnings: GND pads (A3, U2, A1, C4) with a
   partial pour connection, and two pin labels that touch a pad or an outline.
 - Teensy nets compared with the hub carrier rev C: the same, apart from the dropped I2C pins and the renamed 3.3 V net.
-  Display hole positions and pinout are the same as the hub daughter's.
+  Display hole positions and pinout are the same as the earlier hub daughter board's.
 - **Not built or checked against real parts.**
 
 ## Regenerating
