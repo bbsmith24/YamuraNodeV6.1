@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "YamuraLog hub - single board")
-		(date "2026-12-29")
-		(rev "E")
+		(date "2026-12-30")
+		(rev "F")
 		(company "Yamura Motors LLC")
 		(comment 1 "Teensy 4.1, AirLift, 5V/3V3, CAN FD, 4in display")
 	)
@@ -4981,6 +4981,435 @@
 					(length 1.27)
 					(name
 						""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Switch:SW_Push"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"SW"
+				(at 1.27 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property
+				"Value"
+				"SW_Push"
+				(at 0 -1.524 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Push button switch, generic, two pins"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"switch normally-open pushbutton push-button"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"SW_Push_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27)
+						(xy 0 3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.27)
+						(xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Device:LED"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"LED"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Light emitting diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Sim.Pins"
+				"1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"LED diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"LED_0_1"
+				(polyline
+					(pts
+						(xy -3.048 -0.762)
+						(xy -4.572 -2.286)
+						(xy -3.81 -2.286)
+						(xy -4.572 -2.286)
+						(xy -4.572 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -0.762)
+						(xy -3.302 -2.286)
+						(xy -2.54 -2.286)
+						(xy -3.302 -2.286)
+						(xy -3.302 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0)
+						(xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27)
+						(xy -1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27)
+						(xy 1.27 1.27)
+						(xy -1.27 0)
+						(xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol
+				"LED_1_1"
+				(pin
+					passive
+					line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name
+						"K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name
+						"A"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -10165,6 +10594,596 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 386.08 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9a2e89f9-ec0a-5def-a533-5f5f56083852")
+		(property
+			"Reference"
+			"SW1"
+			(at 386.08 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"SEL: 6x6 mm tactile, 13 mm high"
+			(at 386.08 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Button_Switch_THT:SW_PUSH_6mm_H13mm"
+			(at 386.08 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 386.08 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "03b99ea2-c245-56fe-a5e1-3fe795c8469c")
+		)
+		(pin
+			"2"
+			(uuid "0aa8d72e-99a6-54a8-aa2e-7a397a682eeb")
+		)
+		(instances
+			(project
+				"YamuraHubSB_T41"
+				(path
+					"/47f64426-66bb-5cd5-9e9a-c5ca36a7a8ae"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"BTN_SELECT"
+		(shape passive)
+		(at 381 144.78 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3eec4cf7-0641-591a-ac58-e99ee474ae58")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 381 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 391.16 144.78 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9279df1a-9c89-5a85-97dc-ca16999de24d")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 391.16 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 386.08 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "54f2a23d-dd71-50e9-b453-1cbf268d54dd")
+		(property
+			"Reference"
+			"SW2"
+			(at 386.08 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"UP: 6x6 mm tactile, 13 mm high"
+			(at 386.08 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Button_Switch_THT:SW_PUSH_6mm_H13mm"
+			(at 386.08 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 386.08 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "9848f1b7-2835-5468-8d9f-ade4c4b6f168")
+		)
+		(pin
+			"2"
+			(uuid "dd0dc903-6f8d-57aa-a67c-3705323a3283")
+		)
+		(instances
+			(project
+				"YamuraHubSB_T41"
+				(path
+					"/47f64426-66bb-5cd5-9e9a-c5ca36a7a8ae"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"BTN_UP"
+		(shape passive)
+		(at 381 157.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2a72f050-31e9-502f-bfbc-e6f2ab134653")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 381 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 391.16 157.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1af83ca6-1fa0-5956-8f21-613b67fdfcf8")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 391.16 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 386.08 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "acf335e4-7669-588b-8fa0-212901e0cd78")
+		(property
+			"Reference"
+			"SW3"
+			(at 386.08 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"DOWN: 6x6 mm tactile, 13 mm high"
+			(at 386.08 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Button_Switch_THT:SW_PUSH_6mm_H13mm"
+			(at 386.08 170.18 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 386.08 170.18 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "8458b0bb-2575-5902-8773-6dde7a23b9a2")
+		)
+		(pin
+			"2"
+			(uuid "3b591722-5264-525e-a338-33bf03aa1068")
+		)
+		(instances
+			(project
+				"YamuraHubSB_T41"
+				(path
+					"/47f64426-66bb-5cd5-9e9a-c5ca36a7a8ae"
+					(reference "SW3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"BTN_DOWN"
+		(shape passive)
+		(at 381 170.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "91f42c73-a64f-5c77-a224-5a1373740771")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 381 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 391.16 170.18 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4c758364-2917-52a5-8cf3-eba85b3136f1")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 391.16 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 386.08 185.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b1a148d5-722e-5790-9fcf-3bd49ed4fa7f")
+		(property
+			"Reference"
+			"D3"
+			(at 386.08 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"REC, red 5 mm LED"
+			(at 386.08 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"LED_THT:LED_D5.0mm"
+			(at 386.08 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 386.08 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "01ecc4f0-c84b-5dc0-8127-f074613ba3db")
+		)
+		(pin
+			"2"
+			(uuid "7b480a8d-5f57-5eda-adf9-8136e9e76d95")
+		)
+		(instances
+			(project
+				"YamuraHubSB_T41"
+				(path
+					"/47f64426-66bb-5cd5-9e9a-c5ca36a7a8ae"
+					(reference "D3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 382.27 185.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "99a6f9a9-14d9-5cbe-9179-a94003ce6273")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 382.27 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"LED_REC"
+		(shape passive)
+		(at 389.89 185.42 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e5876ad0-3292-5546-af61-e68658eabfe5")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 389.89 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 386.08 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "03ba6c30-33d2-5daf-afa6-a3a543390241")
+		(property
+			"Reference"
+			"D4"
+			(at 386.08 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"GPS, green 5 mm LED"
+			(at 386.08 201.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"LED_THT:LED_D5.0mm"
+			(at 386.08 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 386.08 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "ec81b4db-4da3-5e19-a480-ed9765cb792c")
+		)
+		(pin
+			"2"
+			(uuid "7f98b558-e0e6-5b6a-bcdc-64455fc14848")
+		)
+		(instances
+			(project
+				"YamuraHubSB_T41"
+				(path
+					"/47f64426-66bb-5cd5-9e9a-c5ca36a7a8ae"
+					(reference "D4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 382.27 198.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "be8402e8-5c5b-5b3a-a3f6-28f024ad31fa")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 382.27 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"LED_GPS"
+		(shape passive)
+		(at 389.89 198.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ab30a4c0-16e3-56ff-90ea-8e1bfd804469")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 389.89 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Mechanical:MountingHole")
 		(at 340.36 251.46 0)
 		(unit 1)
@@ -10172,7 +11191,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "9a2e89f9-ec0a-5def-a533-5f5f56083852")
+		(uuid "6d25b2f8-571d-54f3-9f83-a7797d2dcc7d")
 		(property
 			"Reference"
 			"H1"
@@ -10234,7 +11253,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "03b99ea2-c245-56fe-a5e1-3fe795c8469c")
+		(uuid "641cf347-fe12-57ff-b895-a52d7329187d")
 		(property
 			"Reference"
 			"H2"
@@ -10296,7 +11315,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "0aa8d72e-99a6-54a8-aa2e-7a397a682eeb")
+		(uuid "2c23d852-1646-5744-92da-f018d78649bb")
 		(property
 			"Reference"
 			"H3"
@@ -10358,7 +11377,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "3eec4cf7-0641-591a-ac58-e99ee474ae58")
+		(uuid "3815a3a9-1325-5945-8c76-e02d701a2d7e")
 		(property
 			"Reference"
 			"H4"
@@ -10420,7 +11439,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "9279df1a-9c89-5a85-97dc-ca16999de24d")
+		(uuid "bded8c3f-c73b-54ae-8775-6609065db4cb")
 		(property
 			"Reference"
 			"H5"
@@ -10482,7 +11501,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "54f2a23d-dd71-50e9-b453-1cbf268d54dd")
+		(uuid "d293ff7b-eba8-5fca-8048-5848781ca33a")
 		(property
 			"Reference"
 			"H6"
@@ -10537,6 +11556,192 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 320.04 251.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "d385ebf9-96af-51fd-9de9-8fa3bb64d4fa")
+		(property
+			"Reference"
+			"H7"
+			(at 320.04 247.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"M3"
+			(at 320.04 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"MountingHole:MountingHole_3.2mm_M3"
+			(at 320.04 251.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 320.04 251.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project
+				"YamuraHubSB_T41"
+				(path
+					"/47f64426-66bb-5cd5-9e9a-c5ca36a7a8ae"
+					(reference "H7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 330.2 251.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "f858293f-e9a3-5c9b-a439-04389cf39b63")
+		(property
+			"Reference"
+			"H8"
+			(at 330.2 247.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"M3"
+			(at 330.2 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"MountingHole:MountingHole_3.2mm_M3"
+			(at 330.2 251.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 330.2 251.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project
+				"YamuraHubSB_T41"
+				(path
+					"/47f64426-66bb-5cd5-9e9a-c5ca36a7a8ae"
+					(reference "H8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 309.88 251.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "344c631c-4009-53e4-8e0c-aea1a65b6811")
+		(property
+			"Reference"
+			"H9"
+			(at 309.88 247.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Wire hole"
+			(at 309.88 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"MountingHole:MountingHole_4.5mm"
+			(at 309.88 251.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 309.88 251.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project
+				"YamuraHubSB_T41"
+				(path
+					"/47f64426-66bb-5cd5-9e9a-c5ca36a7a8ae"
+					(reference "H9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 30.48 30.48 0)
 		(unit 1)
@@ -10544,7 +11749,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "9848f1b7-2835-5468-8d9f-ade4c4b6f168")
+		(uuid "3a01c912-493b-5dba-b17b-24bd255b3004")
 		(property
 			"Reference"
 			"#FLG01"
@@ -10589,7 +11794,7 @@
 		)
 		(pin
 			"1"
-			(uuid "dd0dc903-6f8d-57aa-a67c-3705323a3283")
+			(uuid "39d7e0d5-b400-52de-9ed0-cf4fcd1974bf")
 		)
 		(instances
 			(project
@@ -10613,7 +11818,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2a72f050-31e9-502f-bfbc-e6f2ab134653")
+		(uuid "ff254926-869f-582c-bcdf-e0b14cedddd0")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -10634,7 +11839,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "1af83ca6-1fa0-5956-8f21-613b67fdfcf8")
+		(uuid "960bfa7a-d7eb-5403-be7c-e00e447c3605")
 		(property
 			"Reference"
 			"#FLG02"
@@ -10679,7 +11884,7 @@
 		)
 		(pin
 			"1"
-			(uuid "acf335e4-7669-588b-8fa0-212901e0cd78")
+			(uuid "730a1f76-2501-52ea-a987-201d04340ae1")
 		)
 		(instances
 			(project
@@ -10703,7 +11908,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8458b0bb-2575-5902-8773-6dde7a23b9a2")
+		(uuid "07ac7a45-10a3-5b14-af72-40529d3f8714")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -10724,7 +11929,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "3b591722-5264-525e-a338-33bf03aa1068")
+		(uuid "b44df981-60fd-55da-93d9-c024729dab93")
 		(property
 			"Reference"
 			"#FLG03"
@@ -10769,7 +11974,7 @@
 		)
 		(pin
 			"1"
-			(uuid "91f42c73-a64f-5c77-a224-5a1373740771")
+			(uuid "d4f51c21-d75f-5427-aa05-4ff848760212")
 		)
 		(instances
 			(project
@@ -10793,7 +11998,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4c758364-2917-52a5-8cf3-eba85b3136f1")
+		(uuid "8c5d5d66-465e-5311-90cd-f14862cecd07")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -10816,7 +12021,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b1a148d5-722e-5790-9fcf-3bd49ed4fa7f")
+		(uuid "97a37721-a3dd-5b12-a588-b68f5fb086bb")
 	)
 	(text
 		"CAN FD = FlexCAN_T4FD<CAN3> on pins 30 (CRX3) / 31 (CTX3) -> A2 SN65HVD230 breakout. Remove A2's R2 (120R): the bus is terminated by external plugs at its two ends."
@@ -10828,7 +12033,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "01ecc4f0-c84b-5dc0-8127-f074613ba3db")
+		(uuid "56336c2a-c51a-5492-82d5-a0ac49779473")
 	)
 	(text
 		"Bus connectors J3/J4 (DB9 female, parallel): 2 CANL, 7 CANH, 3/6/shell GND, 9 +12V bus. Power comes in on pin 9: bus -> F1 -> J7 (panel power switch, hub only) -> D1 -> +12V."
@@ -10840,7 +12045,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7b480a8d-5f57-5eda-adf9-8136e9e76d95")
+		(uuid "a11345cf-c3c2-50d3-ab60-7048a11e6073")
 	)
 	(text
 		"Teensy 4.1: cut the VUSB-VIN pad. +3V3_T (Teensy's own 3.3 V) is local, with C7/C8 hold-up for microSD hot-insert; +3V3 for the CAN module comes from U2."
@@ -10852,7 +12057,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "99a6f9a9-14d9-5cbe-9179-a94003ce6273")
+		(uuid "8510be34-cfbe-5778-b545-3ff69a11c5a6")
 	)
 	(sheet_instances
 		(path

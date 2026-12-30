@@ -1,5 +1,5 @@
 Group,Qty,Part,Part number / spec,Board refs,Where / notes
-Board and modules,1,Hub PCB,fab/YamuraHubSB_T41_gerbers.zip,,"2-layer, 122 x 93 mm"
+Board and modules,1,Hub PCB,fab/YamuraHubSB_T41_gerbers.zip,,"2-layer, 122 x 85 mm"
 Board and modules,1,Teensy 4.1,PJRC Teensy 4.1,A1,Cut the VUSB-VIN pad
 Board and modules,1,SN65HVD230 CAN breakout (VP230),"Generic 6-pin: 3V3, GND, CTX, CRX, CANH, CANL",A2,Remove R2 (120 ohm)
 Board and modules,1,Adafruit AirLift breakout,Adafruit 4201,A3,Check pin order before ordering the PCB
@@ -33,17 +33,17 @@ Power pigtail (one per bus),1,120 ohm 1/4 W 1% resistor,,,"In the hood, pins 2 t
 Power pigtail (one per bus),1,"Inline fuse holder with 3 A fuse, 12 V automotive",Blade type (ATO/ATC or mini),,Close to the battery or fuse box
 Power pigtail (one per bus),1,"Power switch, on/off (SPST)","3 A or more at 12 V DC; guarded or locking preferred",,"Optional: in the +12V wire, turns off the hub and all nodes. J7's switch turns off only the hub"
 Power pigtail (one per bus),1,"Wire, 18-20 AWG, red and black",,,Length to suit
-Panel parts,1,"Hookup wire, 22-24 AWG",,,Buttons and LEDs. Length to suit
-Panel parts,3,"Momentary push button, normally open, panel mount","9.5 mm maximum depth behind the lid, terminals included",,"SEL, UP, DOWN: J5"
-Panel parts,1,"Red LED, 5 mm, with panel holder",,,REC: J6
-Panel parts,1,"Green LED, 5 mm, with panel holder",,,GPS fix: J6
-Panel parts,1,"JST XH 4-pin housing",JST XHP-4,,Plugs into J5
-Panel parts,1,"JST XH 3-pin housing",JST XHP-3,,Plugs into J6
-Panel parts,1,"On/off switch (SPST), panel mount",2 A or more at 12 V DC,,"Hub power: J7. Lid space is 9.5 mm deep; a deeper one can go in a box side wall"
+Panel parts,1,"Hookup wire, 22-24 AWG",,,"Power switch, about 150 mm"
+Board parts,3,"Tactile switch, 6 x 6 mm, 13 mm high, 4-pin through-hole",,,"SW1-SW3: SEL, UP, DOWN"
+Board parts,1,"Red LED, 5 mm",,,D3: REC
+Board parts,1,"Green LED, 5 mm",,,D4: GPS fix
+Panel parts,1,"JST XH 4-pin housing",JST XHP-4,,"Optional: J5, only for buttons on the panel"
+Panel parts,1,"JST XH 3-pin housing",JST XHP-3,,"Optional: J6, only for LEDs on the panel"
+Panel parts,1,"Mini rocker switch, SPST, KCD11 type","about 10.5 x 15 mm, 18 mm deep; 2 A or more at 12 V DC",,"Hub power: J7. In the box wall beside the DB9s; measure before cutting"
 Panel parts,1,"JST XH 2-pin housing",JST XHP-2,,Plugs into J7
-Panel parts,12,"JST XH crimp contact, 22-28 AWG",JST SXH-001T-P0.6,,"9 used (J5, J6, J7) + spares"
-Mounting,4,"M3 male-female standoff, 5 mm",,,Board to display; check the display's pin length first
-Mounting,6,"M3 female-female standoff, 15 mm",,,Box floor to board; the fifth and sixth go under H5 and H6
-Mounting,6,M3 x 6 screw,,,Box floor
-Mounting,2,M3 x 6 screw,,,"Board strip, H5 and H6"
-Mounting,4,M3 x 6 screw,,,Display
+Panel parts,12,"JST XH crimp contact, 22-28 AWG",JST SXH-001T-P0.6,,"2 used for J7, 7 more if J5 and J6 are used, rest spare"
+Mounting,4,"M3 female-female standoff, 5 mm",,,"Board to display, H1-H4; check the display's pin length first"
+Mounting,4,"M3 female-female standoff, 15 mm",,,"Box floor to board, H5-H8"
+Mounting,4,M3 x 6 screw,,,Box floor
+Mounting,4,M3 x 6 screw,,,"Board to box, H5-H8, from the front"
+Mounting,8,M3 x 4 screw,,,"Display standoffs, 4 from each side: 2 x 4 mm has to fit in 5 mm standoff + 3.2 mm of boards"

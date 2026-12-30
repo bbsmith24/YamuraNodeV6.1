@@ -48,6 +48,9 @@ MODELS = {
         "A3": (False, [(OURS % "AirLift_4201_LP", (0, 0, 0), (0, 0, 0))]),
         "J2": (False, [(OURS % "Display_MSP4031_soldered", (0, 0, 0), (0, 0, 0))]),
         "F1": (False, [(OURS % "PTC_MF-R110_flat", (0, 0, 0), (0, 0, 0))]),
+        # LEDs stand 4 mm off the board so their domes reach through the lid
+        **{r: (False, [(LIB % "LED_THT.3dshapes/LED_D5.0mm", (0, 0, 4), (0, 0, 0))]) for r in ("D3", "D4")},
+        "H9": (False, [(OURS % "Rocker_KCD11", (0, 0, 0), (0, 0, 0))]),
     },
 }
 

@@ -14,6 +14,7 @@ envelopes, not accurate models.
 |---|---|
 | Display MSP4031 | LCD wiki: PCB 108 × 60.88, LCD 94.57 × 60.88 × 2.5, touch glass 1.35 mm. **Glass and active area assumed centred along the length: measure before cutting the window** |
 | PTC MF-R110 (F1) | Bourns: 8.9 wide × 14.0 long × 3.0 mm thick, folded flat (hub only) |
+| Rocker switch (KCD11 type) | About 10.5 × 15 × 18 mm deep from shop listings; cut-out not confirmed (hub only) |
 | AirLift | Adafruit outline 33.0 × 31.8 mm; ESP32 position estimated |
 | Teensy 4.1 | 61 × 17.8 mm outline; USB, SD slot and chip positions estimated |
 | CAN module | the zone reserved for it in the base design; **measure yours** |

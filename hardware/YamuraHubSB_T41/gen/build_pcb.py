@@ -194,7 +194,9 @@ def main():
     text(board, D.TITLE + "  rev " + D.REV, 48.0, 14.0, 1.0, F)
     text(board, "DISPLAY MSP4031 (4.0in ST7796S) - solder into J2", 48.0, 17.0, 0.8, F)
     text(board, "Trim all leads here to 1.5 mm max", 48.0, 19.5, 0.8, F)
-    text(board, "PWR SW", 71.65, 66.2, 0.8, B)
+    for s_, x_ in (("SEL", 20.0), ("UP", 35.6), ("DN", 51.6), ("REC", 60.9), ("GPS", 68.8)):
+        text(board, s_, x_, D.BTN_Y, 0.8, F, 90)
+    text(board, "PWR SW", 72.35, 76.8, 0.8, B)
     # back: module outlines and assembly notes (mirrored so they read correctly from the back)
     rect(pcbnew.B_Fab, *D.CANMOD_ZONE, 0.1)
     rect(pcbnew.B_Fab, *D.AIRLIFT_BODY, 0.1)

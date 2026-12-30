@@ -1,4 +1,4 @@
-# YamuraLog hub, single board (rev E)
+# YamuraLog hub, single board (rev F)
 
 The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CAN FD transceiver, 5 V and
 3.3 V supplies, and the 4.0" display, soldered in. It replaces the
@@ -6,22 +6,27 @@ The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CA
 stack where height matters. Pins come from `YamuraHubV6.1/src/main.h` (teensy41 branch), so the hub
 firmware runs unchanged. It has the same DB9 female bus connectors as the base board.
 
-2-layer, all through-hole, **122 × 93 mm**, built in KiCad 10 from `gen/design.py`.
+2-layer, all through-hole, **122 × 85 mm**, built in KiCad 10 from `gen/design.py`.
 
 ## Box size (inside, approximate)
 
-**127 × 96 × 30 mm** (length × width × height). The board is 24.2 mm thick overall with the display on it
-(12.1 back parts + 1.6 board + 5 display gap + 5.45 display), plus about 5 mm clearance. The bottom long edge goes
-**against the box wall**, with cut-outs for the two DB9s.
+**127 × 88 × 27.5 mm** (length × width × height): 15 mm standoffs + 1.6 board + 5 display gap + 5.45 display + about
+0.5 clearance under the lid. The bottom long edge goes **against the box wall**, with cut-outs for the two DB9s and the
+power switch.
 
-The buttons and LEDs mount in the lid over the 25 mm strip below the display. They're above the board there, so
-panel buttons can be about **9.5 mm deep** behind the lid, terminals included (rev B: 12 mm). The front of the
-strip is clear: J5, J6 and J7 are on the back. Over the DB9 and J5-J7 solder joints, allow for the trimmed leads and keep
-buttons to about 8 mm deep.
+**Buttons and LEDs are on the board**, below the display, and reach through holes in a 2 mm lid: SW1-SW3 are 13 mm tall, so
+their tops come about level with the outside of the lid; D3 and D4 stand 4 mm off the board. Hole centres, in mm from the
+board's top-left corner, seen from the front:
 
-**Panel wires:** the buttons, LEDs and switch are in front of the board and their connectors behind it, so the wires go
-round the board's edge. There's only about 2.5 mm between the board and the box at each end: use thin wire (24-28 AWG),
-or make the box a few mm longer at the right-hand end.
+| | x | y |
+|---|---|---|
+| SEL, UP, DOWN | 14, 30, 46 | 68.8 |
+| REC, GPS LEDs | 57, 64.8 | 68.8 |
+| Box screws H5-H8 | 3.5, 118.5, 3.5, 118.5 | 3.9, 3.9, 66, 80 |
+
+**Power switch:** a mini rocker (KCD11 type, about 10.5 × 15 mm, 18 mm deep) lies flat in front of the board and goes
+through the same wall as the DB9s, centred at x = 101, 5.25 mm above the board's front. Its wires go through hole H9 to J7
+on the back. **Size and cut-out are approximate: measure the switch before cutting.**
 
 `../step/YamuraHubSB_box.step` is the model to design the box around.
 
@@ -29,14 +34,18 @@ or make the box a few mm longer at the right-hand end.
 
 | Where | What |
 |---|---|
-| Front | the display, soldered into J2; it covers the top 68 mm of the board on 4 M3 holes (102 × 54.88 mm), shared with the box standoffs. The strip below it has no parts on this side |
-| Back | everything else, including J5 buttons, J6 LEDs and J7 power switch, right of the DB9s with a gap for the Teensy's USB plug; 12.5 mm maximum height |
+| Front | the display, soldered into J2; it covers the top 68 mm of the board on 4 M3 holes (102 × 54.88 mm). Below it: SW1-SW3 buttons and D3/D4 LEDs |
+| Back | everything else, including J7 power switch and the optional J5 buttons and J6 LEDs, right of the DB9s with a gap for the Teensy's USB plug; 12.5 mm maximum height |
 | Bottom long edge | J3/J4, the CAN DB9s (back side), 34 mm apart, through the box wall |
 | Top edge | Teensy's microSD slot |
-| Above the bottom edge, right | Teensy's USB, about 30 mm from the box wall: open the box to plug in |
+| Above the bottom edge, right | Teensy's USB, about 22 mm from the box wall: open the box to plug in; a right-angle cable may be needed |
 | Left edge | AirLift antenna, no copper under it: keep metal away from this end of the box |
 
-Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that edge to the box wall.
+**Box mounting:** four M3 holes, H5-H8, outside the display, so their screws go in **from the front with the display fitted**.
+The display's own holes, H1-H4, only hold the display. The DB9 jackscrews hold the DB9 edge to the box wall.
+
+**J5 and J6 are only needed for buttons or LEDs on the panel instead.** Extra buttons work alongside SW1-SW3, but fit LEDs in
+one place only: D3/D4 or J6.
 
 ## Connectors
 
@@ -75,10 +84,10 @@ Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that ed
 | 1 | 1x12 female header, **5 mm tall** | AirLift |
 | 2, 1 | 1x24 and 1x12 male pin strips | Teensy, AirLift |
 | 1 | DB9 power pigtail: DB9 male, 120 Ω, 3 A inline fuse, on/off switch | whole bus |
-| 4 | M3 standoff, 5 mm | board to display |
-| 6 | M3 standoff, 14 mm or longer | box floor to board |
-| 1 | JST XHP-2 housing + 2 SXH-001T-P0.6 crimps, and an SPST panel switch | J7 power switch |
-| 1 each | JST XHP-4 and XHP-3 housings + 7 SXH-001T-P0.6 crimps (22-28 AWG) | J5 buttons, J6 LEDs |
+| 4 | M3 standoff, 5 mm, female-female, with 8 screws | board to display, H1-H4 |
+| 4 | M3 standoff, 15 mm | box floor to board, H5-H8, screwed from the front |
+| 1 | JST XHP-2 housing + 2 SXH-001T-P0.6 crimps, and a KCD11-type SPST rocker switch | J7 power switch |
+| 1 each | JST XHP-4 and XHP-3 housings + 7 SXH-001T-P0.6 crimps (22-28 AWG) | J5, J6: only for buttons or LEDs on the panel |
 | 2 pairs | 4-40 jackscrews | DB9s to the box wall |
 
 ## Assembly
@@ -89,6 +98,9 @@ Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that ed
   parts hang up to 2.2 mm down.
 - **Fitting the display:** unplug the AirLift, bolt the display on with the 5 mm standoffs, then solder its 14 pins from the
   back. Trim them to about 1 mm and cover them with Kapton tape before plugging the AirLift back in.
+- **LEDs:** solder D3 and D4 with their bodies 4 mm off the board; flat side and short lead to the square pad.
+- **Power switch:** plug its wires into J7, pass them through H9 and out of the switch's cut-out before fitting the board, then
+  connect the switch and push it in from outside. J7 can't be reached once the board is screwed down.
 - **Fold F1 flat** over its outline on the board, body just clear of the surface. Standing up it is 14 mm tall.
 - Low-profile sockets are shallow: trim the modules' pins if they don't seat fully.
 
@@ -102,11 +114,11 @@ Two more M3 holes, H5 and H6, support the strip. The DB9 jackscrews hold that ed
    below the display's PCB, counting the plastic strip; about 8.5 mm is assumed. Use 4 mm standoffs if they're short, as
    long as the parts on the display's back clear the trimmed leads.
 
-## Check results (rev E)
+## Check results (rev F)
 
 - **ERC:** 0 errors, 0 warnings.
-- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Two warnings: GND pads (U2, J6) with a
-  partial pour connection, also connected by tracks.
+- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Two warnings: GND pads (J6, SW3) with a
+  partial pour connection.
 - Teensy nets compared with the hub carrier rev C: the same, apart from the dropped I2C pins and the renamed 3.3 V net.
   Display hole positions and pinout are the same as the hub daughter's.
 - **Not built or checked against real parts.**
