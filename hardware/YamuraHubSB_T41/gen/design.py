@@ -9,14 +9,14 @@ Layout (coordinates are the top view, display side):
   * BACK: everything else, no taller than about 12.5 mm (low-profile 5 mm sockets, fuse folded flat).
   * The board runs 22 mm on below the display. The CAN DB9s (back) sit on that bottom edge, through the
     box wall. The buttons and power switch are on the panel; J5 and J7 are on the BACK, beside the
-    DB9s; keep x 89-100 clear between them for the Teensy's USB plug.
+    DB9s; keep x 86-98 clear between them for the Teensy's USB plug.
   * microSD slot at the top edge, USB towards the bottom edge, over the strip.
 """
 
 BOARD_W, MAIN_H = 116.0, 71.5           # display 108 x 60.88, + 4 mm each side and 3.5 mm on top for the corner screws
 BOARD_H = MAIN_H + 22.0                 # + the strip with the LEDs and DB9s
 TITLE = "YamuraLog hub - single board"
-REV = "K"                               # K: 116 mm wide, box screws in the 4 corners, buttons back on the panel (J5), LEDs centred under the display. J (no I): buttons 25 mm apart for race gloves. H: panel button and LED connectors J5/J6 removed, 11.5 mm buttons. G: strip 5 mm further from the display. F: 8 mm shorter, box screws clear of the display, buttons and LEDs on board. E: J5-J7 on the back. D: power switch connector J7. C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
+REV = "L"                               # L: J5 and J7 up against the Teensy, more room for their plugs. K: 116 mm wide, box screws in the 4 corners, buttons back on the panel (J5), LEDs centred under the display. J (no I): buttons 25 mm apart for race gloves. H: panel button and LED connectors J5/J6 removed, 11.5 mm buttons. G: strip 5 mm further from the display. F: 8 mm shorter, box screws clear of the display, buttons and LEDs on board. E: J5-J7 on the back. D: power switch connector J7. C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
 NAME = "YamuraHubSB_T41"
 LIB = "YamuraHubSB"
 
@@ -66,7 +66,7 @@ DISP_HDR_X, DISP_HDR_PIN1_Y = DISP_X0 + 2.0, DISP_Y0 + 13.93 + 33.02
 # Box mounting: M3 holes in the board's 4 corners, outside the display, so the screws can be reached from the front with
 # the display soldered on. The display's own holes only hold the display.
 BOX_HOLES = [(3.5, 3.5), (BOARD_W - 3.5, 3.5), (3.5, BOARD_H - 3.5), (BOARD_W - 3.5, BOARD_H - 3.5)]
-WIRE_HOLE = (94.6, 83.5)        # 6 mm: panel wires, from the front to J5 and J7 on the back
+WIRE_HOLE = (92.0, 84.0)        # 6 mm: panel wires, from the front to J5 and J7 on the back
 # LEDs on the front of the strip, centred under the display; pads stay above the DB9 bodies on the back (y 81.1)
 LED_Y = 77.3
 
@@ -77,8 +77,8 @@ _ax = AIRLIFT_PIN1_X - 13.97
 AIRLIFT_BODY = (_ax - 16.5, AIRLIFT_Y - 30.5, _ax + 16.5, AIRLIFT_Y + 1.3)
 KEEPOUTS = [(AIRLIFT_BODY[0], 0.0, AIRLIFT_BODY[2], 7.3)]
 
-TEENSY_X, TEENSY_Y = 94.615, 31.75
-CANMOD_X, CANMOD_Y = 40.64, 36.195
+TEENSY_X, TEENSY_Y = 92.075, 31.75
+CANMOD_X, CANMOD_Y = 38.1, 36.195
 CANMOD_ZONE = (CANMOD_X + 1.8, CANMOD_Y - 2.5, CANMOD_X + 19.5, CANMOD_Y + 17.0)
 
 # Side "B" parts are flipped (mirrored in x) after rotating. A pad at local (lx, ly) lands at
@@ -127,41 +127,41 @@ PARTS = [
          ref_pos=(23.14, 89.0), sym=DB9_SYM, pins=BUS_PINS),
     dict(ref="J4", value="CAN bus B (DB9 female)", fp=DB9, pos=(51.6, DB9_Y), rot=0, side="B",
          ref_pos=(57.14, 89.0), sym=DB9_SYM, pins=BUS_PINS),
-    dict(ref="J5", value="Panel buttons (JST XH, 4-pin)", fp=XH % (4, 4), pos=(83.9, 74.5), rot=0, side="B",
-         ref_pos=(88.6, 76.5), sym="Connector_Generic:Conn_01x04",
+    dict(ref="J5", value="Panel buttons (JST XH, 4-pin)", fp=XH % (4, 4), pos=(83.2, 65.9), rot=0, side="B",
+         ref_pos=(70.6, 68.5), sym="Connector_Generic:Conn_01x04",
          pins={"1": "BTN_SELECT", "2": "BTN_UP", "3": "BTN_DOWN", "4": "GND"},
          pinnames=["SEL", "UP", "DN", "GND"], label_side="below", label_off=9.9),
     # Panel power switch, in series after the fuse: hub only, the nodes stay on.
     dict(ref="J7", value="Power switch (JST XH, right-angle)", fp=XH % (2, 2),
-         pos=(106.0, 74.5), rot=0, side="B", ref_pos=(98.8, 76.5), sym="Connector_Generic:Conn_01x02",
+         pos=(102.95, 65.9), rot=0, side="B", ref_pos=(108.0, 71.0), sym="Connector_Generic:Conn_01x02",
          pins={"1": "+12V_SW", "2": "+12V_IN"}),
     # 12 V: bus (DB9 pin 9) -> F1 -> J7 (panel power switch) -> D1 (reverse polarity) -> +12V. Pin 9 runs straight through J3-J4 to the nodes
-    dict(ref="D1", value="1N5822", fp="Diode_THT:D_DO-201AD_P15.24mm_Horizontal", pos=(79.375, 44.45), rot=270,
+    dict(ref="D1", value="1N5822", fp="Diode_THT:D_DO-201AD_P15.24mm_Horizontal", pos=(76.835, 44.45), rot=270,
          side="B", sym="Device:D_Schottky", pins={"1": "+12V", "2": "+12V_IN"}),        # pad1 = cathode
     dict(ref="D2", value="1.5KE20A (TVS)", fp="Diode_THT:D_DO-201AE_P5.08mm_Vertical_CathodeUp",
-         pos=(71.755, 41.275), rot=0, side="B", sym="Device:D_TVS", pins={"1": "+12V", "2": "GND"}),
-    dict(ref="F1", value="MF-R110 (1.1A PTC)", fp=LIB + ":PTC_MF-R110_FoldedFlat", pos=(68.58, 35.56), rot=0,
-         side="B", ref_pos=(66.11, 30.0), sym="Device:Polyfuse", pins={"1": "+12V_SW", "2": "+12V_BUS"}),
-    dict(ref="U1", value="R-78E5.0-1.0", fp=R78, pos=(80.645, 35.56), rot=0, side="B",
-         sym="Converter_DCDC:R-78E5.0-1.0", ref_pos=(78.11, 32.0), pins={"1": "+12V", "2": "GND", "3": "+5V"}),
-    dict(ref="U2", value="R-78E3.3-1.0", fp=R78, pos=(80.645, 24.13), rot=0, side="B",
-         sym="Converter_DCDC:R-78E3.3-1.0", ref_pos=(78.11, 20.5), pins={"1": "+12V", "2": "GND", "3": "+3V3"}),
-    cap("C1", "47uF 35V", CP8, (81.915, 12.065), "+12V", ref_pos=(82.01, 9.8)),
-    cap("C6", "100nF", DISC, (82.55, 5.08), "+12V"),
-    cap("C2", "47uF 16V", CP6, (64.135, 12.065), "+5V"),
-    cap("C3", "100nF", DISC, (64.135, 5.08), "+5V"),
-    cap("C4", "47uF 16V", CP6, (72.39, 12.065), "+3V3"),
-    cap("C5", "100nF", DISC, (73.025, 5.08), "+3V3"),
-    # Teensy 3V3 hold-up for microSD hot-insert, next to its 3V3 pad 46 at (102.235, 55.88)
-    cap("C7", "220uF 10V low-ESR", CP6, (106.21, 51.435), "+3V3_T", rot=180),
-    cap("C8", "10uF X7R", DISC, (105.21, 45.085), "+3V3_T", rot=180),
+         pos=(69.215, 41.275), rot=0, side="B", sym="Device:D_TVS", pins={"1": "+12V", "2": "GND"}),
+    dict(ref="F1", value="MF-R110 (1.1A PTC)", fp=LIB + ":PTC_MF-R110_FoldedFlat", pos=(66.04, 35.56), rot=0,
+         side="B", ref_pos=(63.57, 30.0), sym="Device:Polyfuse", pins={"1": "+12V_SW", "2": "+12V_BUS"}),
+    dict(ref="U1", value="R-78E5.0-1.0", fp=R78, pos=(78.105, 35.56), rot=0, side="B",
+         sym="Converter_DCDC:R-78E5.0-1.0", ref_pos=(75.57, 32.0), pins={"1": "+12V", "2": "GND", "3": "+5V"}),
+    dict(ref="U2", value="R-78E3.3-1.0", fp=R78, pos=(78.105, 24.13), rot=0, side="B",
+         sym="Converter_DCDC:R-78E3.3-1.0", ref_pos=(75.57, 20.5), pins={"1": "+12V", "2": "GND", "3": "+3V3"}),
+    cap("C1", "47uF 35V", CP8, (79.375, 12.065), "+12V", ref_pos=(79.47, 9.8)),
+    cap("C6", "100nF", DISC, (80.01, 5.08), "+12V"),
+    cap("C2", "47uF 16V", CP6, (61.595, 12.065), "+5V"),
+    cap("C3", "100nF", DISC, (61.595, 5.08), "+5V"),
+    cap("C4", "47uF 16V", CP6, (69.85, 12.065), "+3V3"),
+    cap("C5", "100nF", DISC, (70.485, 5.08), "+3V3"),
+    # Teensy 3V3 hold-up for microSD hot-insert, next to its 3V3 pad 46 at (99.695, 55.88)
+    cap("C7", "220uF 10V low-ESR", CP6, (103.67, 51.435), "+3V3_T", rot=180),
+    cap("C8", "10uF X7R", DISC, (102.67, 45.085), "+3V3_T", rot=180),
     # +5V at the AirLift (transmit bursts) and at the display (backlight)
-    cap("C9", "47uF 16V", CP6, (34.29, 40.64), "+5V"),
-    cap("C10", "100nF", DISC, (26.67, 40.64), "+5V"),
+    cap("C9", "47uF 16V", CP6, (31.75, 40.64), "+5V"),
+    cap("C10", "100nF", DISC, (24.13, 40.64), "+5V"),
     cap("C11", "100nF", DISC, (16.51, 52.07), "+5V"),
-    dict(ref="R1", value="330", fp=R_AX, pos=(57.15, 57.15), rot=0, side="B", sym="Device:R",
+    dict(ref="R1", value="330", fp=R_AX, pos=(54.61, 57.15), rot=0, side="B", sym="Device:R",
          pins={"1": "LED_REC_DRV", "2": "LED_REC"}),
-    dict(ref="R2", value="330", fp=R_AX, pos=(57.15, 61.595), rot=0, side="B", sym="Device:R",
+    dict(ref="R2", value="330", fp=R_AX, pos=(54.61, 61.595), rot=0, side="B", sym="Device:R",
          pins={"1": "LED_GPS_DRV", "2": "LED_GPS"}),
 ] + [dict(ref=ref, value=val, fp="LED_THT:LED_D5.0mm", hide_ref=True, pos=(x - 1.27, LED_Y), rot=0, side="F",
           sym="Device:LED", pins={"1": "GND", "2": net})

@@ -1,4 +1,4 @@
-# YamuraLog hub, single board (rev K)
+# YamuraLog hub, single board (rev L)
 
 The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CAN FD transceiver, 5 V and
 3.3 V supplies, and the 4.0" display, soldered in. It replaces the
@@ -28,7 +28,7 @@ wall. For race gloves, keep buttons at least 25 mm apart, centre to centre.
 | Where | What |
 |---|---|
 | Front | the display, soldered into J2, on its own 4 M3 holes, H1-H4 (102 × 54.88 mm). Below it: D3 and D4 LEDs |
-| Back | everything else, including J5 buttons and J7 power switch, either side of the Teensy's USB plug; 12.5 mm maximum height |
+| Back | everything else, including J5 buttons and J7 power switch, close to the Teensy's end on either side of its USB plug, with about 18 mm in front of them for their plugs; 12.5 mm maximum height |
 | Bottom long edge | J3/J4, the CAN DB9s (back side), 34 mm apart, through the box wall |
 | Top edge | Teensy's microSD slot |
 | Above the bottom edge, right | Teensy's USB, about 27 mm from the box wall: open the box to plug in |
@@ -105,11 +105,11 @@ to the box wall.
    below the display's PCB, counting the plastic strip; about 8.5 mm is assumed. Use 4 mm standoffs if they're short, as
    long as the parts on the display's back clear the trimmed leads.
 
-## Check results (rev K)
+## Check results (rev L)
 
 - **ERC:** 0 errors, 0 warnings.
-- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Two warnings: a GND pad (U2) with a
-  partial pour connection, and a pin label under the display that touches a pad.
+- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Six warnings: GND pads (A3, U2, A1, C4) with a
+  partial pour connection, and two pin labels that touch a pad or an outline.
 - Teensy nets compared with the hub carrier rev C: the same, apart from the dropped I2C pins and the renamed 3.3 V net.
   Display hole positions and pinout are the same as the hub daughter's.
 - **Not built or checked against real parts.**
