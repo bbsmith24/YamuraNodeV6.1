@@ -1,4 +1,4 @@
-// YamuraLog V6.1 (Teensy 4.0 CAN FD wheel speed node)
+// YamuraLog V6.1 (Teensy 4.0 / 4.1 CAN FD wheel speed node)
 // Teensy 4.0/CAN FD
 //
 // Brian B. Smith
@@ -31,13 +31,33 @@ int canIDnode = 0;
   // CAN       0001010 0000      (only one allowed) 0xA0
 //#define VERBOSE // uncomment for output to serial
 
-// pins 5-8 falling edge interrupts for wheel speed sensors
-// 'speed' value is the milliseconds since last falling edge
-// convert to speed on analysis side
-unsigned long lastSample[4];
-unsigned long curSpeed[4];
-bool sendSpeed[4];
-unsigned long millisNow;
+// pins 5-8 rising edge interrupts for wheel speed sensors
+// the value sent is the time in microseconds since that wheel's previous pulse, with SPEED_PERIOD_US
+// set (see YamuraLog_Structures.h). Converted to speed on the analysis side
+#define NUM_WHEELS 4
+// first wheel sensor pin
+#define WHEEL_PIN 5
+// pulses closer together than this are noise (four magnets at 200 mph are about 5000 us apart)
+#define MIN_PERIOD_US 200
+// no pulse for this long = stopped (four magnets on a 1.84 m tire: slower than about 1 mph)
+#define STOP_US 1000000UL
+// while stopped, repeat the zero this often, so a log started on the grid has it
+#define STOP_REPEAT_US 1000000UL
+
+// written by the interrupts
+struct WheelPulse
+{
+  uint32_t lastUs;      // micros() at the latest pulse
+  uint32_t lastMs;      // millis() at the latest pulse
+  uint32_t periodUs;    // time between the latest two pulses
+  bool     hasPulse;    // lastUs is valid: false until the first pulse, and again once stopped
+  bool     newPeriod;   // periodUs hasn't been sent yet
+};
+volatile WheelPulse wheelPulse[NUM_WHEELS];
+// used by loop() only
+uint32_t slowUs[NUM_WHEELS];       // send a falling speed when this long has passed without a pulse, 0 = off
+bool     stopped[NUM_WHEELS];      // was turning, now stopped
+uint32_t stopSentUs[NUM_WHEELS];
 //
 // flexcan FD port
 //
@@ -51,7 +71,9 @@ char buffer512[512];
 // adjust for local to hub time
 uint32_t deltaTime = 0;
 // forward declarations
-void SendSensorValues(int wheelNum);
+void SendSensorValues(int wheelNum, uint32_t timeMs, uint32_t periodUs);
+void CheckWheel(int wheelNum);
+void WheelInt(int wheelNum);
 void Speed0Int();
 void Speed1Int();
 void Speed2Int();
@@ -95,19 +117,15 @@ void setup(void)
   // 
   // digital pin configuration
   // set to INPUT_PULLUP for all digital pins
-  // zero counters
-  // attach falling edge interrupts
-  for(int idx = 0; idx < 4; idx++)
+  // attach rising edge interrupts
+  for(int idx = 0; idx < NUM_WHEELS; idx++)
   {
-    pinMode(idx+5, INPUT_PULLUP);
-    curSpeed[idx] = 0;
-    lastSample[idx] = 0;
-    sendSpeed[idx] = false;
+    pinMode(idx + WHEEL_PIN, INPUT_PULLUP);
   }
-  attachInterrupt(5, Speed0Int, RISING);
-  attachInterrupt(6, Speed1Int, RISING);
-  attachInterrupt(7, Speed2Int, RISING);
-  attachInterrupt(8, Speed3Int, RISING);
+  attachInterrupt(WHEEL_PIN,     Speed0Int, RISING);
+  attachInterrupt(WHEEL_PIN + 1, Speed1Int, RISING);
+  attachInterrupt(WHEEL_PIN + 2, Speed2Int, RISING);
+  attachInterrupt(WHEEL_PIN + 3, Speed3Int, RISING);
   // CAN-FD setup
   //
   canFD.begin();
@@ -129,15 +147,14 @@ void setup(void)
 //
 // send sensor data
 //
-void SendSensorValues(int wheelNum)
+void SendSensorValues(int wheelNum, uint32_t timeMs, uint32_t periodUs)
 {
-  // latest speed readings already in structure
   CANFD_message_t msg;
   msg.len = SPEED_SIZE;
   msg.id = canIDnode + wheelNum;
   msg.seq = 1;
-  speedData.dataStructure.timestamp = lastSample[wheelNum] + deltaTime;
-  speedData.dataStructure.speedVal = curSpeed[wheelNum];
+  speedData.dataStructure.timestamp = timeMs + deltaTime;
+  speedData.dataStructure.speedVal = periodUs | SPEED_PERIOD_US;
   // load the message payload (copy from speedData.dataBuffer
   for(int idx = 0; idx < SPEED_SIZE; idx++)
   {
@@ -146,11 +163,62 @@ void SendSensorValues(int wheelNum)
   // write to can3
   canFD.write(msg);         
   #ifdef VERBOSE 
-  sprintf(buffer512, "%d\t0x%X\tSpeed\t%05d", speedData.dataStructure.timestamp,
-                                              msg.id,
-                                              speedData.dataStructure.speedVal);
+  sprintf(buffer512, "%lu\t0x%X\tSpeed\t%lu us", (unsigned long)speedData.dataStructure.timestamp,
+                                              (unsigned int)msg.id,
+                                              (unsigned long)periodUs);
   Serial.println(buffer512);
   #endif
+}
+//
+// send a wheel's new pulse time, or notice that its pulses have stopped
+//
+// A wheel that locks sends no more pulses. The time already waited is then the shortest its next
+// period can be, so it goes out as the period each time it doubles: the speed falls quickly instead of
+// sticking at the last value. After STOP_US the speed is zero.
+//
+void CheckWheel(int wheelNum)
+{
+  // copy what the interrupt writes, with the time, in one piece
+  noInterrupts();
+  uint32_t nowUs = micros();
+  uint32_t nowMs = millis();
+  uint32_t lastUs = wheelPulse[wheelNum].lastUs;
+  uint32_t lastMs = wheelPulse[wheelNum].lastMs;
+  uint32_t periodUs = wheelPulse[wheelNum].periodUs;
+  bool hasPulse = wheelPulse[wheelNum].hasPulse;
+  bool newPeriod = wheelPulse[wheelNum].newPeriod;
+  wheelPulse[wheelNum].newPeriod = false;
+  bool stopNow = hasPulse && (nowUs - lastUs) >= STOP_US;
+  if(stopNow)
+  {
+    // the next pulse only starts the timing again
+    wheelPulse[wheelNum].hasPulse = false;
+  }
+  interrupts();
+
+  if(newPeriod)
+  {
+    SendSensorValues(wheelNum, lastMs, periodUs);
+    slowUs[wheelNum] = 2 * periodUs;
+    stopped[wheelNum] = false;
+  }
+  if(stopNow)
+  {
+    SendSensorValues(wheelNum, nowMs, 0);
+    slowUs[wheelNum] = 0;
+    stopped[wheelNum] = true;
+    stopSentUs[wheelNum] = nowUs;
+  }
+  else if(hasPulse && slowUs[wheelNum] != 0 && (nowUs - lastUs) >= slowUs[wheelNum])
+  {
+    SendSensorValues(wheelNum, nowMs, nowUs - lastUs);
+    slowUs[wheelNum] = 2 * (nowUs - lastUs);
+  }
+  else if(stopped[wheelNum] && (nowUs - stopSentUs[wheelNum]) >= STOP_REPEAT_US)
+  {
+    SendSensorValues(wheelNum, nowMs, 0);
+    stopSentUs[wheelNum] = nowUs;
+  }
 }
 //
 // loop - check for received messages, check for new sensor values to send
@@ -159,14 +227,9 @@ void loop()
 {
   // needed for sequential frame transmit and callback queues
   canFD.events();
-  // sendSpeed set in pin change handlers, call SendSensorValues(idx) here to minimize time in handlers
-  for(int idx = 0; idx < 4; idx++)
+  for(int idx = 0; idx < NUM_WHEELS; idx++)
   {
-    if(sendSpeed[idx] == true)
-    {
-      SendSensorValues(idx);
-      sendSpeed[idx] = false;
-    }
+    CheckWheel(idx);
   }
   CANFD_message_t msg;
   if (  canFD.readMB(msg) ) 
@@ -213,31 +276,32 @@ void loop()
     }
   }
 }
-void Speed0Int()
+//
+// sensor interrupts
+//
+void WheelInt(int wheelNum)
 {
-  millisNow = millis();
-  curSpeed[0] = millisNow - lastSample[0]; 
-  lastSample[0] = millisNow;
-  sendSpeed[0] = true;
+  uint32_t nowUs = micros();
+  volatile WheelPulse &pulse = wheelPulse[wheelNum];
+  if(pulse.hasPulse)
+  {
+    uint32_t period = nowUs - pulse.lastUs;
+    if(period < MIN_PERIOD_US)
+    {
+      return;
+    }
+    // no period from the first pulse after a stop: the wait says nothing about the speed now
+    if(period < STOP_US)
+    {
+      pulse.periodUs = period;
+      pulse.newPeriod = true;
+    }
+  }
+  pulse.lastUs = nowUs;
+  pulse.lastMs = millis();
+  pulse.hasPulse = true;
 }
-void Speed1Int()
-{
-  millisNow = millis();
-  curSpeed[1] = millisNow - lastSample[1]; 
-  lastSample[1] = millisNow;
-  sendSpeed[1] = true;
-}
-void Speed2Int()
-{
-  millisNow = millis();
-  curSpeed[2] = millisNow - lastSample[2]; 
-  lastSample[2] = millisNow;
-  sendSpeed[2] = true;
-}
-void Speed3Int()
-{
-  millisNow = millis();
-  curSpeed[3] = millisNow - lastSample[3];
-  lastSample[3] = millisNow;
-  sendSpeed[3] = true;
-}
+void Speed0Int() { WheelInt(0); }
+void Speed1Int() { WheelInt(1); }
+void Speed2Int() { WheelInt(2); }
+void Speed3Int() { WheelInt(3); }

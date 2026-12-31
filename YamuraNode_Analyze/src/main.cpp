@@ -666,10 +666,13 @@ void CAN_WheelSpeedMessage(const CANFD_message_t &msg)
     speedData.dataBuffer[idx] = msg.buf[idx];
   }
   char dt[16];
-  sprintf(buffer512, "%08d\t0x%02X\tSpeed\t%s\t%05d", speedData.dataStructure.timestamp,
-                                                  msg.id,
+  // time between pulses: microseconds with SPEED_PERIOD_US set (0 = stopped), else milliseconds
+  uint32_t speedVal = speedData.dataStructure.speedVal;
+  sprintf(buffer512, "%08lu\t0x%02X\tSpeed\t%s\t%05lu %s", (unsigned long)speedData.dataStructure.timestamp,
+                                                  (unsigned int)msg.id,
                                                   SampleDelta(msg.id, speedData.dataStructure.timestamp, dt),
-                                                  speedData.dataStructure.speedVal);
+                                                  (unsigned long)(speedVal & ~SPEED_PERIOD_US),
+                                                  (speedVal & SPEED_PERIOD_US) ? "us" : "ms");
   Serial.println(buffer512);
 }
 //

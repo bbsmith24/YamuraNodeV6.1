@@ -317,7 +317,12 @@ union IR_Data
 //
 // WheelSpd structures
 //
+// speedVal is the time between pulses. SPEED_PERIOD_US set: the other bits are microseconds,
+// 0 = wheel stopped. Clear (older nodes and logs): milliseconds. Same size either way, so the hub
+// logs both.
+//
 #define SPEED_SIZE 8
+#define SPEED_PERIOD_US 0x80000000UL
 struct __attribute__((packed)) SPEED_Structure
 {
   unsigned long timestamp;   // 1*4 =  4 bytes
