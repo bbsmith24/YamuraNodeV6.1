@@ -16,11 +16,14 @@
 // The ESP32 looks after itself: a 30 s watchdog restarts it if loop() ever hangs, so the
 // Teensy needs no reset line.
 //
-// Wiring, all 3.3 V logic:
-//   GPIO17 (TX2) -> F9P breakout RX2   RTCM3 in (take the LoRa radio's TX off RX2 first)
-//   GPIO16 (RX2) <- F9P breakout TX2   NMEA GGA out (the Teensy firmware turns it on)
-//   GPIO26 (TX1) -> 1k -> Teensy 7     link to the Teensy (1k at the Teensy end)
-//   GPIO25 (RX1) <- 1k <- Teensy 8     link from the Teensy (1k at this end)
+// Two boards, picked by the PlatformIO environment: an ESP32 DevKit (esp32dev) or the Seeed XIAO
+// ESP32-S3 on the GPS-RTK daughter board (xiao_s3). Only the pins, the LED and USB differ.
+//
+// Wiring, all 3.3 V logic (DevKit pin / XIAO pad):
+//   GPIO17 / D3  -> F9P breakout RX2   RTCM3 in (take the LoRa radio's TX off RX2 first)
+//   GPIO16 / D4  <- F9P breakout TX2   NMEA GGA out (the Teensy firmware turns it on)
+//   GPIO26 / D5  -> 1k -> Teensy 7     link to the Teensy (1k at the Teensy end)
+//   GPIO25 / D10 <- 1k <- Teensy 8     link from the Teensy (1k at this end)
 //   GND          -- GND (breakout and Teensy)
 //
 // Settings come from two places only - nothing is set on the ESP32 itself:
@@ -46,16 +49,29 @@
 #endif
 
 #define FIRMWARE_VERSION   3
+#ifdef BOARD_XIAO_S3                 // Seeed XIAO ESP32-S3 on YamuraGPSRTKDaughter_T41
+#define BOARD_NAME         "XIAO ESP32-S3"
+#define F9P_RX_PIN         5         // D4:  ESP32 RX  <- F9P TX2 (GGA)
+#define F9P_TX_PIN         4         // D3:  ESP32 TX  -> F9P RX2 (RTCM3)
+#define TEENSY_RX_PIN      9         // D10: ESP32 RX  <- Teensy 8 (TX2)
+#define TEENSY_TX_PIN      6         // D5:  ESP32 TX  -> Teensy 7 (RX2)
+#define LED_PIN            21        // the XIAO's user LED, lit when low
+#define LED_ON             LOW
+#else                                // ESP32 DevKit
+#define BOARD_NAME         "ESP32"
 #define F9P_RX_PIN         16        // ESP32 RX  <- F9P TX2 (GGA)
 #define F9P_TX_PIN         17        // ESP32 TX  -> F9P RX2 (RTCM3)
-#define F9P_BAUD           57600     // the F9P's UART2 baud (RTCM_UART2_BAUD in the Teensy firmware)
-#define TEENSY_SERIAL      Serial1
 #define TEENSY_RX_PIN      25        // ESP32 RX  <- Teensy 8 (TX2)
 #define TEENSY_TX_PIN      26        // ESP32 TX  -> Teensy 7 (RX2)
+#define LED_PIN            2         // blue LED
+#define LED_ON             HIGH
+#endif
+// LED: on streaming, slow blink WiFi up, fast blink no WiFi
+#define F9P_BAUD           57600     // the F9P's UART2 baud (RTCM_UART2_BAUD in the Teensy firmware)
+#define TEENSY_SERIAL      Serial1
 #define WATCHDOG_S         30        // loop() silent this long: restart. Its longest blocking
                                      // calls (WiFi scan + connect, caster connect) stay well
                                      // under this
-#define LED_PIN            2         // DevKit blue LED: on streaming, slow blink WiFi up, fast blink no WiFi
 
 #define MAX_WIFI           3         // networks from each source (e.g. two phones and the shop)
 #define WIFI_RETRY_MS      5000      // between connect attempts while WiFi is down
@@ -265,9 +281,15 @@ const char *StateText();
 void setup()
 {
   pinMode(LED_PIN, OUTPUT);
+#ifdef BOARD_XIAO_S3
+  // The XIAO's Serial is the chip's own USB. With no PC attached (in the car) nothing empties its
+  // buffer, so never wait for room in it: drop the text instead of stalling loop().
+  Serial.setTxBufferSize(2048);
+  Serial.setTxTimeoutMs(0);
+#endif
   Serial.begin(115200);
   delay(500);
-  Serial.printf("\nYamuraLog GPS-RTK NTRIP bridge (ESP32) v%d\n", FIRMWARE_VERSION);
+  Serial.printf("\nYamuraLog GPS-RTK NTRIP bridge (%s) v%d\n", BOARD_NAME, FIRMWARE_VERSION);
 
   Serial2.setRxBufferSize(1024);
   Serial2.setTxBufferSize(2048);
@@ -834,7 +856,9 @@ void HandleTeensyFrame()
   prefs.putString("text", text);
   prefs.end();
   Log("Settings from the hub saved (%u bytes, CRC %04X) - restarting to use them", end.length, end.crc);
-  Serial.flush();
+#ifndef BOARD_XIAO_S3
+  Serial.flush();                // on the XIAO this never returns with no PC on its USB
+#endif
   TEENSY_SERIAL.flush();
   delay(100);
   ESP.restart();
@@ -950,7 +974,7 @@ void UpdateLed()
   {
     on = (millis() / 125) % 2;
   }
-  digitalWrite(LED_PIN, on ? HIGH : LOW);
+  digitalWrite(LED_PIN, on ? LED_ON : !LED_ON);
 }
 
 //

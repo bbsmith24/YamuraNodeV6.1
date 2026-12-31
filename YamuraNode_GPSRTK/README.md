@@ -167,13 +167,16 @@ is drawn in [docs/wiring.svg](docs/wiring.svg):
 
 ![Bench wiring: Teensy 4.1, ZED-F9P breakout and ESP32](docs/wiring.svg)
 
-| ESP32 DevKit | Connects to | |
-|---|---|---|
-| GPIO17 (TX2) | F9P breakout RX2 | RTCM3 in, 57,600 baud |
-| GPIO16 (RX2) | F9P breakout TX2 | GGA out, 1 Hz |
-| GPIO26 (TX1) | **1 kΩ** → Teensy 7 (RX2) | link to the Teensy, 115,200 baud |
-| GPIO25 (RX1) | **1 kΩ** ← Teensy 8 (TX2) | link from the Teensy (settings from the hub) |
-| GND | breakout GND and Teensy GND | |
+| ESP32 DevKit | XIAO ESP32-S3 | Connects to | |
+|---|---|---|---|
+| GPIO17 (TX2) | D3 | F9P breakout RX2 | RTCM3 in, 57,600 baud |
+| GPIO16 (RX2) | D4 | F9P breakout TX2 | GGA out, 1 Hz |
+| GPIO26 (TX1) | D5 | **1 kΩ** → Teensy 7 (RX2) | link to the Teensy, 115,200 baud |
+| GPIO25 (RX1) | D10 | **1 kΩ** ← Teensy 8 (TX2) | link from the Teensy (settings from the hub) |
+| GND | GND | breakout GND and Teensy GND | |
+
+The XIAO column is the [GPS-RTK daughter board](../hardware/YamuraGPSRTKDaughter_T41/README.md), which has
+these connections and the resistors on it.
 
 Three wires go between the ESP32 and the Teensy: one data wire each way and
 ground. Each data wire has a 1 kΩ resistor in series at its receiving end.
@@ -263,7 +266,15 @@ The channels other than Bridge and Rate are only written while the ESP32 is
 answering. Put NTRIP-Age next to GPS-RTK to see whether a drop from fixed to
 float lines up with the corrections stopping.
 
-Build and upload from `esp32/` (`pio run -t upload`). At start-up the ESP32
+Build and upload from `esp32/`:
+
+```bash
+pio run -t upload               # ESP32 DevKit
+pio run -e xiao_s3 -t upload    # Seeed XIAO ESP32-S3 (compiled, not yet run on one)
+```
+
+The first XIAO build downloads the ESP32-S3 compiler. If the XIAO's port doesn't appear or the upload
+fails, hold its BOOT button while plugging in the USB cable, then upload again. At start-up the ESP32
 prints where each setting comes from (hub or secrets.h - never a password) on
 its own USB (115200), and once a second a status line:
 
@@ -304,7 +315,7 @@ With no ESP32 at all (radio setup) nothing is added.
 
 It recovers by itself: no corrections for 10 s → reconnect to the caster
 (backing off 5, 10, then 30 s); refused → retry after 60 s; WiFi down 30 s →
-restart WiFi. The DevKit's blue LED is on while streaming, blinks slowly with
+restart WiFi. The DevKit's blue LED (the XIAO's user LED) is on while streaming, blinks slowly with
 WiFi up but no stream, and fast with no WiFi.
 
 Phone hotspot notes:
