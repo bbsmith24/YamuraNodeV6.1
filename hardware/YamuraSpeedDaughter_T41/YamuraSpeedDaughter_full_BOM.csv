@@ -1,0 +1,22 @@
+Group,Qty,Part,Part number / spec,Board refs,Where / notes
+PCB,1,"Wheel speed daughter board, 99.5 x 68 mm, 2 layers, 1.6 mm",fab/YamuraSpeedDaughter_T41_gerbers.zip,,Fabricators usually sell 5 or more
+Semiconductors,1,"74HC14 hex Schmitt inverter, DIP-14",TI SN74HC14N or similar,U1,"HC type, not HCT or LS"
+Semiconductors,4,"LED 3 mm, red",,"D10, D11, D12, D13",Magnet in range
+Resistors,4,4.7 k 1/4 W axial,,"R101, R111, R121, R131",1% or 5%
+Resistors,4,2.2 k 1/4 W axial,,"R102, R112, R122, R132",1% or 5%
+Resistors,8,1 k 1/4 W axial,,"R103, R104, R113, R114, R123, R124, R133, R134",1% or 5%
+Capacitors,4,"10 nF ceramic disc, 50 V, 5 mm lead spacing",,"C101, C111, C121, C131",
+Capacitors,5,"100 nF ceramic disc, 50 V, 5 mm lead spacing",,"C1, C102, C112, C122, C132",
+Fuses,4,"Resettable fuse (PTC), 0.25 A hold, 60 V",Bourns MF-R025,"F0, F1, F2, F3",One per sensor supply
+Board connectors,1,"Male pin header 2x25, 2.54 mm",,J1,"On the underside, into the base board's J5"
+Board connectors,1,"DIP-14 socket, 7.62 mm",,U1,
+Board connectors,4,"Micro-Fit 3.0 right-angle header, 3 circuit, with PCB peg",Molex 43650-0300,"J10, J11, J12, J13",Sensor connectors. Through the box wall
+Board connectors,1,"Male pin strip, 2.54 mm: 3 + 2 + 2 + 2 pins",,"JP1, JP2, JP3, JP4",
+Board connectors,4,"Jumper cap, 2.54 mm",,"JP1, JP2, JP3, JP4",
+Sensors,4,"Hall switch, 3-wire, open-collector (NPN), sealed, 5 V or 12 V",Your choice,,"A switch, not a latch"
+Sensors,16,"Magnet, to suit the sensor and rated for the heat",Your choice,,4 per wheel
+Sensor cables,4,"Micro-Fit 3.0 plug housing (receptacle), 3 circuit",Molex 43645-0300,,
+Sensor cables,16,"Micro-Fit 3.0 female crimp terminal, 20-24 AWG",Molex 43030-0007,,12 used + spares
+Sensor cables,1,"Shielded 3-wire cable, 20-24 AWG",,,Lengths to suit; shield to GND at the box end only
+Hardware,4,"M3 standoff, 11 mm, female-female",,,Base board to this board. Also on the base board's list: buy one set
+Hardware,4,"M3 screw, 6 mm",,,Top of the standoffs. The base board's box standoffs hold the bottom

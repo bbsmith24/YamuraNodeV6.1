@@ -1,0 +1,9495 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "afcea072-7f22-5287-983f-fead3b557a57")
+	(paper "A3")
+	(title_block
+		(title "YamuraLog wheel speed daughter - 4 hall sensors")
+		(date "2026-12-30")
+		(rev "A")
+		(company "Yamura Motors LLC")
+		(comment 1 "2-layer through-hole daughter: 4 hall sensors, Schmitt inputs, target LEDs")
+	)
+	(lib_symbols
+		(symbol
+			"YamuraSPD:DaughterHeader"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property
+				"Reference"
+				"J"
+				(at -10.16 34.29 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property
+				"Value"
+				"Base board header 2x25"
+				(at -10.16 -31.75 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property
+				"Description"
+				"Plugs into YamuraBase_T41 J5 (male 2x25 on the daughter underside)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol
+				"DaughterHeader_0_1"
+				(rectangle
+					(start -10.16 33.02)
+					(end 10.16 -30.48)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol
+				"DaughterHeader_1_1"
+				(pin
+					passive
+					line
+					(at -12.7 30.48 0)
+					(length 2.54)
+					(name
+						"+12V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 30.48 180)
+					(length 2.54)
+					(name
+						"GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 27.94 0)
+					(length 2.54)
+					(name
+						"GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 27.94 180)
+					(length 2.54)
+					(name
+						"+5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 25.4 0)
+					(length 2.54)
+					(name
+						"+5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 25.4 180)
+					(length 2.54)
+					(name
+						"GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 22.86 0)
+					(length 2.54)
+					(name
+						"D0/RX1/CRX2/CS1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 22.86 180)
+					(length 2.54)
+					(name
+						"D1/TX1/CTX2/MISO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 20.32 0)
+					(length 2.54)
+					(name
+						"D2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 20.32 180)
+					(length 2.54)
+					(name
+						"D3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 17.78 0)
+					(length 2.54)
+					(name
+						"D4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 17.78 180)
+					(length 2.54)
+					(name
+						"D5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 15.24 0)
+					(length 2.54)
+					(name
+						"D6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 15.24 180)
+					(length 2.54)
+					(name
+						"D7/RX2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 12.7 0)
+					(length 2.54)
+					(name
+						"D8/TX2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 12.7 180)
+					(length 2.54)
+					(name
+						"D9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 10.16 0)
+					(length 2.54)
+					(name
+						"D10/CS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 10.16 180)
+					(length 2.54)
+					(name
+						"D11/MOSI"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 7.62 0)
+					(length 2.54)
+					(name
+						"D12/MISO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name
+						"D13/SCK/LED"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name
+						"D14/A0/TX3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name
+						"D15/A1/RX3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name
+						"D16/A2/RX4/SCL1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name
+						"D17/A3/TX4/SDA1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 0 0)
+					(length 2.54)
+					(name
+						"D18/A4/SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name
+						"D19/A5/SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name
+						"D20/A6/TX5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name
+						"D21/A7/RX5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name
+						"D22/A8/CTX1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name
+						"D23/A9/CRX1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -7.62 0)
+					(length 2.54)
+					(name
+						"D24/A10/TX6/SCL2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"31"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -7.62 180)
+					(length 2.54)
+					(name
+						"D25/A11/RX6/SDA2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"32"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -10.16 0)
+					(length 2.54)
+					(name
+						"D26/A12/MOSI1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"33"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -10.16 180)
+					(length 2.54)
+					(name
+						"D27/A13/SCK1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"34"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -12.7 0)
+					(length 2.54)
+					(name
+						"D28/RX7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"35"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -12.7 180)
+					(length 2.54)
+					(name
+						"D29/TX7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"36"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -15.24 0)
+					(length 2.54)
+					(name
+						"D32"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"37"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -15.24 180)
+					(length 2.54)
+					(name
+						"D33"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"38"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -17.78 0)
+					(length 2.54)
+					(name
+						"D34/RX8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"39"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -17.78 180)
+					(length 2.54)
+					(name
+						"D35/TX8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"40"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -20.32 0)
+					(length 2.54)
+					(name
+						"D36"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"41"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -20.32 180)
+					(length 2.54)
+					(name
+						"D37"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"42"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -22.86 0)
+					(length 2.54)
+					(name
+						"D38/A14/CS1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"43"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -22.86 180)
+					(length 2.54)
+					(name
+						"D39/A15/MISO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"44"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -25.4 0)
+					(length 2.54)
+					(name
+						"D40/A16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"45"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -25.4 180)
+					(length 2.54)
+					(name
+						"D41/A17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"46"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -27.94 0)
+					(length 2.54)
+					(name
+						"+3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"47"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -27.94 180)
+					(length 2.54)
+					(name
+						"+3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"48"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -12.7 -30.48 0)
+					(length 2.54)
+					(name
+						"GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"49"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 12.7 -30.48 180)
+					(length 2.54)
+					(name
+						"GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"50"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol
+			"Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name
+						"Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name
+						"Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name
+						"Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Device:Polyfuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"F"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"Polyfuse"
+				(at 2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 1.27 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Resettable fuse, polymeric positive temperature coefficient"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"resettable fuse PTC PPTC polyfuse polyswitch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"*polyfuse* *PTC*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"Polyfuse_0_1"
+				(polyline
+					(pts
+						(xy -1.524 2.54)
+						(xy -1.524 1.524)
+						(xy 1.524 -1.524)
+						(xy 1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 2.54)
+					(end 0.762 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol
+				"Polyfuse_1_1"
+				(pin
+					passive
+					line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name
+						""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name
+						""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol
+				"R_1_1"
+				(pin
+					passive
+					line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name
+						""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name
+						""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property
+				"Value"
+				"C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol
+				"C_1_1"
+				(pin
+					passive
+					line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name
+						""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name
+						""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Device:LED"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"LED"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Light emitting diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Sim.Pins"
+				"1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"LED diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"LED_0_1"
+				(polyline
+					(pts
+						(xy -3.048 -0.762)
+						(xy -4.572 -2.286)
+						(xy -3.81 -2.286)
+						(xy -4.572 -2.286)
+						(xy -4.572 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -0.762)
+						(xy -3.302 -2.286)
+						(xy -2.54 -2.286)
+						(xy -3.302 -2.286)
+						(xy -3.302 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0)
+						(xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27)
+						(xy -1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27)
+						(xy 1.27 1.27)
+						(xy -1.27 0)
+						(xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol
+				"LED_1_1"
+				(pin
+					passive
+					line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name
+						"K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name
+						"A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"YamuraSPD:74HC14"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property
+				"Reference"
+				"U"
+				(at -10.16 19.05 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property
+				"Value"
+				"74HC14"
+				(at -10.16 -19.05 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property
+				"Description"
+				"Hex Schmitt-trigger inverter, DIP-14"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol
+				"74HC14_0_1"
+				(rectangle
+					(start -10.16 17.78)
+					(end 10.16 -17.78)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol
+				"74HC14_1_1"
+				(pin
+					input
+					line
+					(at -12.7 15.24 0)
+					(length 2.54)
+					(name
+						"A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					output
+					line
+					(at 12.7 15.24 180)
+					(length 2.54)
+					(name
+						"~{Y1}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -12.7 10.16 0)
+					(length 2.54)
+					(name
+						"A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					output
+					line
+					(at 12.7 10.16 180)
+					(length 2.54)
+					(name
+						"~{Y2}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name
+						"A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					output
+					line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name
+						"~{Y3}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -12.7 0 0)
+					(length 2.54)
+					(name
+						"A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					output
+					line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name
+						"~{Y4}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name
+						"A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					output
+					line
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name
+						"~{Y5}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -12.7 -10.16 0)
+					(length 2.54)
+					(name
+						"A6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					output
+					line
+					(at 12.7 -10.16 180)
+					(length 2.54)
+					(name
+						"~{Y6}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					power_in
+					line
+					(at -12.7 -15.24 0)
+					(length 2.54)
+					(name
+						"VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					power_in
+					line
+					(at 12.7 -15.24 180)
+					(length 2.54)
+					(name
+						"GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol
+			"Connector_Generic:Conn_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"Conn_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"Conn_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name
+						"Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					passive
+					line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name
+						"Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"PWR_FLAG_0_0"
+				(pin
+					power_out
+					line
+					(at 0 0 90)
+					(length 0)
+					(name
+						""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol
+				"PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 1.27)
+						(xy -1.016 1.905)
+						(xy 0 2.54)
+						(xy 1.016 1.905)
+						(xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol
+		(lib_id "YamuraSPD:DaughterHeader")
+		(at 71.12 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d1bfb87b-115d-5fb2-b485-af499f5c5657")
+		(property
+			"Reference"
+			"J1"
+			(at 71.12 54.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"To base J5: 2x25 male header, underside"
+			(at 71.12 128.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"YamuraSPD:Daughter_Interface"
+			(at 71.12 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 71.12 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "3cd4296e-57e2-54b5-81e1-01396d6d90ca")
+		)
+		(pin
+			"2"
+			(uuid "f5248c2a-2fda-5881-b43b-74ce38ce9395")
+		)
+		(pin
+			"3"
+			(uuid "64f51d90-523f-5514-b777-065863f16d74")
+		)
+		(pin
+			"4"
+			(uuid "4fafc881-0c67-5f13-ba04-7c2c0b1534c1")
+		)
+		(pin
+			"5"
+			(uuid "456eddcc-3093-58bc-b8a6-b024f7e1f0ea")
+		)
+		(pin
+			"6"
+			(uuid "107183d0-792f-5ac6-93d4-aeba143d06e6")
+		)
+		(pin
+			"7"
+			(uuid "20aee2c5-390a-538a-b823-9ed13f232803")
+		)
+		(pin
+			"8"
+			(uuid "7468f2e3-88e4-5d47-a305-695ffe63f32a")
+		)
+		(pin
+			"9"
+			(uuid "25d503dd-a31c-5f1f-996a-eb290db73129")
+		)
+		(pin
+			"10"
+			(uuid "93b06de9-e76a-59fe-bf02-405f3feed820")
+		)
+		(pin
+			"11"
+			(uuid "0e1f4643-c16f-5194-b5ce-c8ee6c638f94")
+		)
+		(pin
+			"12"
+			(uuid "e2fd6547-ac7c-5182-ab8e-774d699cf25a")
+		)
+		(pin
+			"13"
+			(uuid "c76d4c9d-25cb-5635-88b4-23d5b58e836c")
+		)
+		(pin
+			"14"
+			(uuid "68f3f1e1-0c43-5134-80c9-17bfc1e8e79a")
+		)
+		(pin
+			"15"
+			(uuid "eb7cd638-69e6-5fbf-b02d-aa2202bc44c5")
+		)
+		(pin
+			"16"
+			(uuid "1c7b1755-8fef-58ae-93d5-9682a0829936")
+		)
+		(pin
+			"17"
+			(uuid "aa50488c-ec64-5acd-b120-23939f95b9eb")
+		)
+		(pin
+			"18"
+			(uuid "faf44a54-d525-5407-8a02-7f092ca0f523")
+		)
+		(pin
+			"19"
+			(uuid "3bb52690-9b68-529c-ae82-123c751fb04c")
+		)
+		(pin
+			"20"
+			(uuid "5a5948e9-fd68-58bb-b202-510bb91be7e3")
+		)
+		(pin
+			"21"
+			(uuid "f75cb408-e0df-5783-9296-2a51c4087ea7")
+		)
+		(pin
+			"22"
+			(uuid "8b9d15f0-73dc-5dc8-9018-ec85559c8e02")
+		)
+		(pin
+			"23"
+			(uuid "640feac1-e305-585c-8706-42b7b59b81c1")
+		)
+		(pin
+			"24"
+			(uuid "24512ed3-b4a1-5a07-88eb-a593d9862312")
+		)
+		(pin
+			"25"
+			(uuid "5faf36b4-80d9-5125-b606-eb3323662ebb")
+		)
+		(pin
+			"26"
+			(uuid "2c79c150-0f66-5b53-b4f6-31f985a629a9")
+		)
+		(pin
+			"27"
+			(uuid "3648c4ac-949c-55ec-8f18-0989d670edff")
+		)
+		(pin
+			"28"
+			(uuid "ae998596-e7b0-57e6-a58b-e866c29ad528")
+		)
+		(pin
+			"29"
+			(uuid "cc786b78-9e54-55a1-812b-e6cf2b502448")
+		)
+		(pin
+			"30"
+			(uuid "2a4fff4d-72d0-5a52-936a-9b719008a9f1")
+		)
+		(pin
+			"31"
+			(uuid "8cf0a0b2-e7fb-57e0-b234-915913910500")
+		)
+		(pin
+			"32"
+			(uuid "7193d8b3-71ba-52a7-a534-a206534c023c")
+		)
+		(pin
+			"33"
+			(uuid "ebd96ea6-23ed-5652-bdf6-188d1dc8df2a")
+		)
+		(pin
+			"34"
+			(uuid "6a60d165-a579-5c5e-bbbc-727652878ddb")
+		)
+		(pin
+			"35"
+			(uuid "4a78b5c4-a20f-5130-9ba4-23c0611cb474")
+		)
+		(pin
+			"36"
+			(uuid "0978d30a-13b4-5cdf-b4f2-d7c01bc2b068")
+		)
+		(pin
+			"37"
+			(uuid "36153ef8-c097-5bd6-b43d-91ffd37e79d0")
+		)
+		(pin
+			"38"
+			(uuid "3aeb33bb-9f8d-5dab-b5f0-15faae86f87c")
+		)
+		(pin
+			"39"
+			(uuid "20d2ce37-ebe7-5dd2-a607-00b6b85de0d1")
+		)
+		(pin
+			"40"
+			(uuid "facbb858-7c7f-5c97-b8fe-9557b9430b71")
+		)
+		(pin
+			"41"
+			(uuid "f0239e06-a7d5-5fd4-933f-fca1908f984e")
+		)
+		(pin
+			"42"
+			(uuid "bffa8323-8e72-59ca-b42d-efc55bb0480d")
+		)
+		(pin
+			"43"
+			(uuid "53262e23-066d-5988-8664-022d7b5809de")
+		)
+		(pin
+			"44"
+			(uuid "b128bc93-a4d0-50eb-99d5-85b0874af1b9")
+		)
+		(pin
+			"45"
+			(uuid "9d3e633c-9c41-57db-bf6e-97b03e82654f")
+		)
+		(pin
+			"46"
+			(uuid "84a41637-7324-5bfa-80e9-227cecac6f53")
+		)
+		(pin
+			"47"
+			(uuid "6542940b-fbd3-59ab-9c62-3c479973951f")
+		)
+		(pin
+			"48"
+			(uuid "f1520022-d962-57b0-84f7-97b1de05204e")
+		)
+		(pin
+			"49"
+			(uuid "18b1acb9-6b4e-5f5a-8542-6e8535ca71d0")
+		)
+		(pin
+			"50"
+			(uuid "69c108b1-ba0d-5761-954c-9244c6e6b788")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"+12V"
+		(shape passive)
+		(at 58.42 60.96 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5eb6deee-9b5c-5307-9383-2e2ae74fc81f")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 83.82 60.96 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "78e9cbe8-9f38-537c-9c0d-7d3117574212")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 58.42 63.5 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6db99099-d2e7-59ff-a1e4-7ee70feee385")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"+5V"
+		(shape passive)
+		(at 83.82 63.5 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "94082a56-afb2-5f27-8fa9-0696d8535bde")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"+5V"
+		(shape passive)
+		(at 58.42 66.04 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "eff59569-fd87-5708-8247-503d2dd191ab")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 83.82 66.04 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7e2290fd-2267-5253-bd77-150e1d8615b5")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 58.42 68.58)
+		(uuid "34982a32-6339-5f22-a188-802259a36c4f")
+	)
+	(global_label
+		"ID1"
+		(shape passive)
+		(at 83.82 68.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e7e9a05f-ef9f-5c66-971d-e2c234432b34")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"ID2"
+		(shape passive)
+		(at 58.42 71.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6d6b5d0b-ef01-5149-a451-cf11997a5b5c")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"ID3"
+		(shape passive)
+		(at 83.82 71.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "34f6cba5-2c05-51c6-902e-4fcd57312267")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 58.42 73.66)
+		(uuid "ee2fc20e-a259-5aba-a0d8-01ec0192092f")
+	)
+	(global_label
+		"WHEEL0"
+		(shape passive)
+		(at 83.82 73.66 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "df9c31b5-74dc-579d-bd17-9bdc64942e2b")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"WHEEL1"
+		(shape passive)
+		(at 58.42 76.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1e03123c-1277-50b6-87d1-52a1a83fc496")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"WHEEL2"
+		(shape passive)
+		(at 83.82 76.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b01446b5-0d36-58ba-9389-3e5b96834145")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"WHEEL3"
+		(shape passive)
+		(at 58.42 78.74 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "14f76c2b-d48f-5f58-a6e3-f43a4a4731e1")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 83.82 78.74)
+		(uuid "50343243-f4c9-530b-9be4-78f6f38a3ec6")
+	)
+	(no_connect
+		(at 58.42 81.28)
+		(uuid "9e450d50-e51e-5087-a33e-21b279aaa2af")
+	)
+	(no_connect
+		(at 83.82 81.28)
+		(uuid "a405b4fb-bd76-56f3-aadb-8aec18fd43b7")
+	)
+	(no_connect
+		(at 58.42 83.82)
+		(uuid "e9375e63-a357-59e6-956f-085c383116b6")
+	)
+	(no_connect
+		(at 83.82 83.82)
+		(uuid "9de9e82c-9674-501d-bd9c-a411fb273bed")
+	)
+	(no_connect
+		(at 58.42 86.36)
+		(uuid "530452e8-cef5-5eb1-9658-688d34f3fa9d")
+	)
+	(no_connect
+		(at 83.82 86.36)
+		(uuid "8152ece0-701d-55c1-91e2-7414f2c101f2")
+	)
+	(no_connect
+		(at 58.42 88.9)
+		(uuid "7bfd33e0-5fc9-5075-a0bc-b1692d172bea")
+	)
+	(no_connect
+		(at 83.82 88.9)
+		(uuid "68fb6a95-6acb-5189-ab4a-21aa41a1881c")
+	)
+	(no_connect
+		(at 58.42 91.44)
+		(uuid "b9b231d1-0838-5ba9-a73b-5d68c4c44d6b")
+	)
+	(no_connect
+		(at 83.82 91.44)
+		(uuid "8e055699-aa82-5df4-aa30-6b684e6252d0")
+	)
+	(no_connect
+		(at 58.42 93.98)
+		(uuid "b69dd6e2-b30d-5523-972f-3a55b7748ba0")
+	)
+	(no_connect
+		(at 83.82 93.98)
+		(uuid "046ac17e-21d7-506d-ba8a-db7514bfb455")
+	)
+	(no_connect
+		(at 58.42 96.52)
+		(uuid "f7f7e2d5-4478-5fb1-81d4-6f8e8bc0d872")
+	)
+	(no_connect
+		(at 83.82 96.52)
+		(uuid "931210af-c696-5103-a23d-09fd59b9d3cb")
+	)
+	(no_connect
+		(at 58.42 99.06)
+		(uuid "42a6ad59-0870-5b22-935d-7acba41d97fd")
+	)
+	(no_connect
+		(at 83.82 99.06)
+		(uuid "3816dc45-18af-5e31-bb21-a771d2dc5746")
+	)
+	(no_connect
+		(at 58.42 101.6)
+		(uuid "6e7c82f6-53f7-5194-9ed6-bcaa8076fd4a")
+	)
+	(no_connect
+		(at 83.82 101.6)
+		(uuid "fe25fb24-a741-5696-8cc2-502503a8fcc4")
+	)
+	(no_connect
+		(at 58.42 104.14)
+		(uuid "0be86a99-b83e-5018-9da5-25ae817e30af")
+	)
+	(no_connect
+		(at 83.82 104.14)
+		(uuid "5d5115af-62dd-5052-b1ba-f5ec218b3215")
+	)
+	(no_connect
+		(at 58.42 106.68)
+		(uuid "48d9e43c-610a-55e2-b752-ea54dd110334")
+	)
+	(no_connect
+		(at 83.82 106.68)
+		(uuid "00b92959-347f-5943-8179-8e815f38ae84")
+	)
+	(no_connect
+		(at 58.42 109.22)
+		(uuid "e4990252-fd5e-594f-a8c2-a6cef71996d8")
+	)
+	(no_connect
+		(at 83.82 109.22)
+		(uuid "69fce2f8-f1fc-52ee-b3b1-a782c047e784")
+	)
+	(no_connect
+		(at 58.42 111.76)
+		(uuid "474d1caa-bd19-535c-a3fb-cd2494d6a840")
+	)
+	(no_connect
+		(at 83.82 111.76)
+		(uuid "8642840a-1b1a-595c-abf2-148498f6a2ef")
+	)
+	(no_connect
+		(at 58.42 114.3)
+		(uuid "88343afd-3431-558f-8c8e-200b49eed54f")
+	)
+	(no_connect
+		(at 83.82 114.3)
+		(uuid "e371aac6-9b75-5b77-a1fc-67ba9104d2b5")
+	)
+	(no_connect
+		(at 58.42 116.84)
+		(uuid "3dcfd064-cbb0-5620-9598-06e076799529")
+	)
+	(no_connect
+		(at 83.82 116.84)
+		(uuid "d306bd7b-b596-5c8f-ad78-8412cfac475d")
+	)
+	(global_label
+		"+3V3"
+		(shape passive)
+		(at 58.42 119.38 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d3111b76-1f76-560b-82c1-149b5af0fe32")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"+3V3"
+		(shape passive)
+		(at 83.82 119.38 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4955afdc-4f40-56d1-afd9-5668031c2a77")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 58.42 121.92 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "214d3b68-4d51-5343-b778-f1dad21f714f")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 83.82 121.92 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2ece9e8d-20e0-54ea-a35c-0e7c5e9a8929")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 172.72 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "79099e79-d744-5083-a7c8-98e6baff38b1")
+		(property
+			"Reference"
+			"J10"
+			(at 172.72 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Wheel 0 sensor (Micro-Fit 3.0, 3-pin)"
+			(at 172.72 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"YamuraSPD:MicroFit3_43650-0300_BoardEdge"
+			(at 172.72 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 172.72 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "75ace9bf-1518-5f34-a177-c45cff1e0716")
+		)
+		(pin
+			"2"
+			(uuid "5d3e00b4-68e3-5fc9-ad8d-4be1bf686298")
+		)
+		(pin
+			"3"
+			(uuid "6064838b-8347-5cff-852e-5a26db3d60cc")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "J10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS0"
+		(shape passive)
+		(at 167.64 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "efeb3d15-daf1-50a6-b003-45c3fa8998c5")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"SIG0"
+		(shape passive)
+		(at 167.64 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3e6d5806-bac7-5b40-b84c-a59164dd6be3")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 167.64 48.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e5278989-1100-5b22-ac77-fa6f86588cbb")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 142.24 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "63c2ec48-6480-5e3f-a432-1e536dc949dd")
+		(property
+			"Reference"
+			"F0"
+			(at 142.24 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"MF-R025"
+			(at 142.24 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D7.5mm_W4.4mm_P5.00mm"
+			(at 142.24 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 142.24 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "a7d17a2b-8f26-5d2a-9db5-7f323142c972")
+		)
+		(pin
+			"2"
+			(uuid "ec35cad5-ae40-56c7-9229-ed64d0d88833")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "F0")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS0"
+		(shape passive)
+		(at 142.24 41.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "58a41f7c-5911-57c4-9981-87520574e214")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 142.24 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"VSENS"
+		(shape passive)
+		(at 142.24 49.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "555aa9d4-afdf-5df9-8eda-190cef35dada")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 142.24 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 233.68 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "802f4857-c9f6-53a6-8da8-938b06c7967c")
+		(property
+			"Reference"
+			"R102"
+			(at 233.68 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"2.2k"
+			(at 233.68 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 233.68 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 233.68 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "7f3ea51b-2c41-5ec4-8287-df70e6753cd7")
+		)
+		(pin
+			"2"
+			(uuid "45c7b0d1-aa6a-5b93-920d-2543cc7847f9")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"SIG0"
+		(shape passive)
+		(at 233.68 41.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "263fd7f2-7351-5504-bf81-27938c0535e0")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 233.68 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"+3V3"
+		(shape passive)
+		(at 233.68 49.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "25f9dddd-d75d-58f5-b27e-56d29edb73c7")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 233.68 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 264.16 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2f2d528a-9321-5f2f-80d3-bde37f519f9a")
+		(property
+			"Reference"
+			"R101"
+			(at 264.16 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"4.7k"
+			(at 264.16 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 264.16 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 264.16 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "0a306862-8f00-51dd-b00b-f8737e2d2847")
+		)
+		(pin
+			"2"
+			(uuid "ff119740-0368-5c71-95fe-5e3707a17bbb")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"SIG0"
+		(shape passive)
+		(at 264.16 41.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "59b07a68-b7ae-5406-8413-a848b7a22fa1")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 264.16 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT0"
+		(shape passive)
+		(at 264.16 49.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fdd03cd9-23a5-5793-b0a6-7712fbf0b706")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 264.16 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 294.64 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b2aa2067-af5d-51b0-a07f-8d5608f8978c")
+		(property
+			"Reference"
+			"C101"
+			(at 294.64 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"10nF"
+			(at 294.64 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 294.64 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 294.64 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "750f06a9-c511-546f-a511-25d6b9b18ce0")
+		)
+		(pin
+			"2"
+			(uuid "7786dd5f-9c7b-5534-87b0-7a8938d4c45b")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "C101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 294.64 41.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "47629813-9e9a-5793-a2a5-54a35db2e022")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 294.64 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT0"
+		(shape passive)
+		(at 294.64 49.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ac3e72e2-d246-5918-a8b4-df859f422f40")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 294.64 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 203.2 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "664c1a8f-5703-5216-8ac1-43c1fe1dc031")
+		(property
+			"Reference"
+			"C102"
+			(at 203.2 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"100nF"
+			(at 203.2 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 203.2 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 203.2 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "b8043c60-c739-5061-b465-d254a90f4f37")
+		)
+		(pin
+			"2"
+			(uuid "af8ec527-22a3-5f9b-85ca-e0f71dfdcae3")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "C102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS0"
+		(shape passive)
+		(at 203.2 41.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0ebe9d0c-7d0c-5faf-871e-a672af09318b")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 203.2 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 203.2 49.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "42b785a2-5b9f-537e-b681-2d07f5b10925")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 203.2 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 325.12 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c990ab59-73a7-5e58-95cb-3dfacbf8e95a")
+		(property
+			"Reference"
+			"R103"
+			(at 325.12 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"1k"
+			(at 325.12 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 325.12 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 325.12 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "c69e8270-c582-5022-9d2d-9c6795e428d2")
+		)
+		(pin
+			"2"
+			(uuid "ca90f9ed-1c2d-51b6-9960-99f876613a3a")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"WHEEL0"
+		(shape passive)
+		(at 325.12 41.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cfa98c69-b551-521f-a1c8-28a482470511")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 325.12 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET0"
+		(shape passive)
+		(at 325.12 49.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d13b9410-ce59-5251-8d20-1620db1c0c84")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 325.12 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 355.6 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b27580b4-0020-5f48-8b81-a848a3d05fb5")
+		(property
+			"Reference"
+			"R104"
+			(at 355.6 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"1k"
+			(at 355.6 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 355.6 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 355.6 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "b3742a82-070f-5428-a1dd-2f805d5b8c3f")
+		)
+		(pin
+			"2"
+			(uuid "44388fe2-0bbb-562d-a9af-4ce78b2b8b57")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"LEDA0"
+		(shape passive)
+		(at 355.6 41.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e1f8738f-5a85-5d21-af26-236cbb9e08d5")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 355.6 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET0"
+		(shape passive)
+		(at 355.6 49.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "96276883-061d-5fe5-b43c-2a73d2959a9e")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 355.6 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 386.08 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0d09ec7a-6fbf-50c4-91ee-2b48263162d1")
+		(property
+			"Reference"
+			"D10"
+			(at 386.08 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Wheel 0 target (red)"
+			(at 386.08 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"LED_THT:LED_D3.0mm"
+			(at 386.08 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 386.08 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "dac93a15-3ff4-5e89-873b-f4a6f2496e39")
+		)
+		(pin
+			"2"
+			(uuid "2c5bc758-d000-5c53-8391-0f4fd2e4cdf7")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "D10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 382.27 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "29382196-fa1d-5ce6-bf49-2df589fe2b79")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 382.27 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"LEDA0"
+		(shape passive)
+		(at 389.89 45.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3b8fbbfd-f78c-5d47-a3ba-fc3935fa5a06")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 389.89 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 172.72 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "557df10d-d2bd-531b-b284-c633fc7150e7")
+		(property
+			"Reference"
+			"J11"
+			(at 172.72 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Wheel 1 sensor (Micro-Fit 3.0, 3-pin)"
+			(at 172.72 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"YamuraSPD:MicroFit3_43650-0300_BoardEdge"
+			(at 172.72 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 172.72 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "3ec6309a-87c3-508c-b77b-8500a1cd9636")
+		)
+		(pin
+			"2"
+			(uuid "5b8504ca-f7c7-5ee5-8951-a4e2194edb97")
+		)
+		(pin
+			"3"
+			(uuid "22646afa-664c-5d5a-90f2-bae30f3d8d29")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "J11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS1"
+		(shape passive)
+		(at 167.64 83.82 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1481f8b1-5236-514b-b475-61a8fa1748bd")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"SIG1"
+		(shape passive)
+		(at 167.64 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b4c25e69-a9ae-5c1c-82a6-25c1cf1de1b1")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 167.64 88.9 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "dc78c26d-e6f8-5254-a7d6-045deac3dac7")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 142.24 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "96aeacc2-ae1b-5fbd-9195-adfe310fe6ea")
+		(property
+			"Reference"
+			"F1"
+			(at 142.24 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"MF-R025"
+			(at 142.24 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D7.5mm_W4.4mm_P5.00mm"
+			(at 142.24 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 142.24 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "aa9e9dd7-d95f-51ef-a782-8772e4a8ee4e")
+		)
+		(pin
+			"2"
+			(uuid "3240a66b-79f7-5087-90ab-ce7e633a2020")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS1"
+		(shape passive)
+		(at 142.24 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "35a37dad-70a5-5fbf-8244-1edf01814963")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 142.24 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"VSENS"
+		(shape passive)
+		(at 142.24 90.17 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "721eccd3-50ae-5679-b5fb-6c743671f7e5")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 142.24 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 233.68 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "834d5e2b-6c0d-53c4-b8d6-02aa33d23329")
+		(property
+			"Reference"
+			"R112"
+			(at 233.68 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"2.2k"
+			(at 233.68 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 233.68 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 233.68 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "021c8a81-402c-5cdf-8598-31ba3f5202c4")
+		)
+		(pin
+			"2"
+			(uuid "4c2e9546-d641-5752-8138-976e1e7e30f8")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"SIG1"
+		(shape passive)
+		(at 233.68 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5490f980-f22b-507f-a18f-9d9db9fdaa18")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 233.68 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"+3V3"
+		(shape passive)
+		(at 233.68 90.17 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b54bc86d-8bb3-59b4-a97f-d810c7ae954c")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 233.68 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 264.16 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e37e8c22-c1b9-53fb-af9f-b0903460aaa1")
+		(property
+			"Reference"
+			"R111"
+			(at 264.16 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"4.7k"
+			(at 264.16 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 264.16 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 264.16 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "49e95f66-038e-57fd-9df9-a615bb5ddba6")
+		)
+		(pin
+			"2"
+			(uuid "79bc08c3-9e0a-5c2f-8f55-92f66c0c7951")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"SIG1"
+		(shape passive)
+		(at 264.16 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "05301d3e-989b-5030-b339-9e4ff8b4d998")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 264.16 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT1"
+		(shape passive)
+		(at 264.16 90.17 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "af562c52-cd37-5f00-bdff-6d446f8de356")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 264.16 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 294.64 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bcb12dd3-0ead-514c-83b4-9895e5990b60")
+		(property
+			"Reference"
+			"C111"
+			(at 294.64 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"10nF"
+			(at 294.64 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 294.64 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 294.64 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "5bd4d242-7c6f-521c-af6e-b3a320d34cf7")
+		)
+		(pin
+			"2"
+			(uuid "2e78cd74-af3c-59fb-bdb8-b9d0563e72ec")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "C111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 294.64 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "615355e7-b336-538a-851f-7328a8c897ad")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 294.64 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT1"
+		(shape passive)
+		(at 294.64 90.17 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "24d4a244-14ea-5bd4-bd5b-6d8bd8bbe8af")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 294.64 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 203.2 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "81388b60-cf6f-5771-b8cf-1fba53f045a3")
+		(property
+			"Reference"
+			"C112"
+			(at 203.2 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"100nF"
+			(at 203.2 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 203.2 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 203.2 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "5e529b4a-270b-5497-9f0f-a87fe6ee4981")
+		)
+		(pin
+			"2"
+			(uuid "76fa8ff2-c772-5694-8046-e3710e68251b")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "C112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS1"
+		(shape passive)
+		(at 203.2 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c2f47bc0-3a63-51c6-aaf2-72fa8f160536")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 203.2 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 203.2 90.17 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "80c5ac01-1148-53c9-8aad-fe0a898fbc3e")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 203.2 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 325.12 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "61fd8151-cd9b-546d-857a-ab60dd93f32c")
+		(property
+			"Reference"
+			"R113"
+			(at 325.12 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"1k"
+			(at 325.12 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 325.12 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 325.12 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "8b58a90b-e564-5848-8320-752fd7a00eea")
+		)
+		(pin
+			"2"
+			(uuid "ea4967d6-c324-553a-9f71-1193b7ccc151")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R113")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"WHEEL1"
+		(shape passive)
+		(at 325.12 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "623eeef4-c2a1-513e-ae63-ca6b21854821")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 325.12 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET1"
+		(shape passive)
+		(at 325.12 90.17 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f818d209-63ae-5deb-a37f-90cb186ac772")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 325.12 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 355.6 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ba68e5c8-5870-5c62-9907-ca3fa9f00a80")
+		(property
+			"Reference"
+			"R114"
+			(at 355.6 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"1k"
+			(at 355.6 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 355.6 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 355.6 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "1f97e45d-5896-5f86-8fd1-25f18c548cef")
+		)
+		(pin
+			"2"
+			(uuid "175647ef-81a4-5f46-8f6f-6dfaeff4feae")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R114")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"LEDA1"
+		(shape passive)
+		(at 355.6 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "90030d58-4fc7-562a-af9c-707a08c540ff")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 355.6 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET1"
+		(shape passive)
+		(at 355.6 90.17 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "21e9d473-2f29-5a58-9b6d-f282c84a7231")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 355.6 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 386.08 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ddb6f36f-a3da-5432-a8dc-085c3a4d4a27")
+		(property
+			"Reference"
+			"D11"
+			(at 386.08 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Wheel 1 target (red)"
+			(at 386.08 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"LED_THT:LED_D3.0mm"
+			(at 386.08 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 386.08 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "6fd10751-e261-5563-a56c-a36ff12ba85b")
+		)
+		(pin
+			"2"
+			(uuid "43ccb511-ab7c-5e2d-801d-237426c6c5c8")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "D11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 382.27 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f49031f4-d67b-567c-ae1c-cbedc1f1a471")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 382.27 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"LEDA1"
+		(shape passive)
+		(at 389.89 86.36 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bd9c12fb-5580-5c28-bf12-5ef6d909a53f")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 389.89 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 172.72 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "201e2115-c7bd-5d34-af4a-85c17256ed83")
+		(property
+			"Reference"
+			"J12"
+			(at 172.72 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Wheel 2 sensor (Micro-Fit 3.0, 3-pin)"
+			(at 172.72 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"YamuraSPD:MicroFit3_43650-0300_BoardEdge"
+			(at 172.72 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 172.72 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "96b802cb-9607-5a8b-a056-53b5c9a16c9e")
+		)
+		(pin
+			"2"
+			(uuid "2a54a722-abc9-5f1c-b0ec-179fbecba56e")
+		)
+		(pin
+			"3"
+			(uuid "2632060e-2a45-5c8f-8a93-b8b732fa8e9c")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS2"
+		(shape passive)
+		(at 167.64 124.46 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3cef0409-b7f1-5812-a8bb-a50a766d620e")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"SIG2"
+		(shape passive)
+		(at 167.64 127 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b4fc3893-cfc6-5de7-876c-3ee8b045c4ba")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 167.64 129.54 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a0c16e21-c19c-5ce5-b836-013534303a38")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 142.24 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ba79d35d-0a19-5bd0-afd3-b96b09f4532c")
+		(property
+			"Reference"
+			"F2"
+			(at 142.24 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"MF-R025"
+			(at 142.24 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D7.5mm_W4.4mm_P5.00mm"
+			(at 142.24 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 142.24 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "6635bfb0-b9e3-57ad-bf8b-d87167ea0113")
+		)
+		(pin
+			"2"
+			(uuid "7462eae3-458a-547d-b23a-6dba0b0dc36f")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "F2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS2"
+		(shape passive)
+		(at 142.24 123.19 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "04349523-2cf4-5713-abdf-54077edf90a0")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 142.24 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"VSENS"
+		(shape passive)
+		(at 142.24 130.81 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "44792a05-6424-5f2f-bbb7-f3d439b1d241")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 142.24 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 233.68 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "65fc4b4d-2141-5c10-b096-21d9354be370")
+		(property
+			"Reference"
+			"R122"
+			(at 233.68 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"2.2k"
+			(at 233.68 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 233.68 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 233.68 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "174b72db-c86f-5348-af41-f347fb30ad0d")
+		)
+		(pin
+			"2"
+			(uuid "2658ca9d-aa42-55ba-950e-9d131bec2140")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"SIG2"
+		(shape passive)
+		(at 233.68 123.19 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "647da012-0788-5198-ac88-aed1df74a035")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 233.68 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"+3V3"
+		(shape passive)
+		(at 233.68 130.81 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cb534f2c-3916-5216-827a-8a59a626bb67")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 233.68 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 264.16 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f11b9922-8521-5faf-92c6-ec5e271a1aed")
+		(property
+			"Reference"
+			"R121"
+			(at 264.16 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"4.7k"
+			(at 264.16 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 264.16 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 264.16 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "e7cc66d1-b887-5b1c-9e20-b557f77eec6a")
+		)
+		(pin
+			"2"
+			(uuid "c1085087-bbf4-5215-a303-c62d05138d77")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R121")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"SIG2"
+		(shape passive)
+		(at 264.16 123.19 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f26ea925-268c-5a0a-afd7-3d875d4f0923")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 264.16 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT2"
+		(shape passive)
+		(at 264.16 130.81 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d2db6357-94c7-5af3-ba7d-250bfe4ded65")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 264.16 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 294.64 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "521e1251-7107-573f-8172-b3815261a8fb")
+		(property
+			"Reference"
+			"C121"
+			(at 294.64 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"10nF"
+			(at 294.64 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 294.64 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 294.64 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "94799bec-4d4c-51c8-bdd4-4fa999774a52")
+		)
+		(pin
+			"2"
+			(uuid "cf891570-27fd-5ed6-82da-1641c7894e7c")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "C121")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 294.64 123.19 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a14f7518-0a37-5a23-b386-74370351959d")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 294.64 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT2"
+		(shape passive)
+		(at 294.64 130.81 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7b2d8db5-5be9-5402-9927-6ef875a5e50c")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 294.64 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 203.2 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1194ad9f-7380-555f-80bb-cc546ed9e5e7")
+		(property
+			"Reference"
+			"C122"
+			(at 203.2 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"100nF"
+			(at 203.2 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 203.2 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 203.2 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "1525d751-2a0d-594d-9b23-a2c0bdc64c3c")
+		)
+		(pin
+			"2"
+			(uuid "379e135d-de2d-5314-9139-be6d18424d0c")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "C122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS2"
+		(shape passive)
+		(at 203.2 123.19 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c4a3b66d-7241-5d6c-9904-2aaeff56e288")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 203.2 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 203.2 130.81 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "023aba8c-b7e0-5353-bc7d-27c4c78a7c6d")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 203.2 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 325.12 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aec6ff91-3cc4-50db-b2de-c99c288ffd63")
+		(property
+			"Reference"
+			"R123"
+			(at 325.12 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"1k"
+			(at 325.12 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 325.12 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 325.12 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "8306f6cc-bc18-5210-8e3a-de3bba278e70")
+		)
+		(pin
+			"2"
+			(uuid "aa62a336-6091-5894-b2dd-9d44fc3c7ee6")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R123")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"WHEEL2"
+		(shape passive)
+		(at 325.12 123.19 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4dba2717-2e71-5254-aaa4-7d88753b1208")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 325.12 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET2"
+		(shape passive)
+		(at 325.12 130.81 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5e19ca0c-5963-5344-826a-a046481b6c1b")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 325.12 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 355.6 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4a0af47a-51a9-5e9e-b850-dc12e780d639")
+		(property
+			"Reference"
+			"R124"
+			(at 355.6 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"1k"
+			(at 355.6 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 355.6 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 355.6 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "30af1db8-b75d-5eeb-af94-44d0c9af0ad3")
+		)
+		(pin
+			"2"
+			(uuid "38c563ea-7357-52b5-a104-69a5c212a38d")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R124")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"LEDA2"
+		(shape passive)
+		(at 355.6 123.19 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a69825ed-8034-5540-a878-e2880ac1f4c4")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 355.6 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET2"
+		(shape passive)
+		(at 355.6 130.81 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c526bccc-c7bd-50b0-b866-008f864c28fe")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 355.6 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 386.08 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "df84d0ee-0747-5c2e-8391-7d3601292304")
+		(property
+			"Reference"
+			"D12"
+			(at 386.08 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Wheel 2 target (red)"
+			(at 386.08 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"LED_THT:LED_D3.0mm"
+			(at 386.08 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 386.08 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "dc048904-0feb-56dd-9151-a6648bdaa7b0")
+		)
+		(pin
+			"2"
+			(uuid "6997daae-3f8c-5a8d-830e-380054056fd7")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "D12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 382.27 127 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6c9af983-8c4c-557f-b9fd-33492eed198a")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 382.27 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"LEDA2"
+		(shape passive)
+		(at 389.89 127 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f5e84402-d5ec-5588-a934-080cfc0d950e")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 389.89 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 172.72 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d462e063-8f21-537d-8f2f-9c1f0f8bf367")
+		(property
+			"Reference"
+			"J13"
+			(at 172.72 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Wheel 3 sensor (Micro-Fit 3.0, 3-pin)"
+			(at 172.72 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"YamuraSPD:MicroFit3_43650-0300_BoardEdge"
+			(at 172.72 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 172.72 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "f2b832ae-f477-5b57-b261-882e9fccd35d")
+		)
+		(pin
+			"2"
+			(uuid "aa13831d-cb3a-5508-bed1-8b3239bf0e43")
+		)
+		(pin
+			"3"
+			(uuid "c4d945a7-5685-5a05-a759-73ac2c8c3419")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS3"
+		(shape passive)
+		(at 167.64 165.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d92bbb23-5c92-5b73-9c74-1558c8343817")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"SIG3"
+		(shape passive)
+		(at 167.64 167.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "19c33c69-c687-53c0-8ac9-98c14d12cee4")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 167.64 170.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3295fe2b-23db-5841-a565-fe20e5c46d54")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 167.64 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 142.24 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "34e9e58e-1b4f-5407-b66f-98c97a099956")
+		(property
+			"Reference"
+			"F3"
+			(at 142.24 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"MF-R025"
+			(at 142.24 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D7.5mm_W4.4mm_P5.00mm"
+			(at 142.24 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 142.24 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "d3fcc853-76c9-5eab-b2a7-f52e903cdf8d")
+		)
+		(pin
+			"2"
+			(uuid "c742ea6c-09a1-5b06-997b-fe14e206a72d")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "F3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS3"
+		(shape passive)
+		(at 142.24 163.83 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f8fac5f9-52db-5ab7-a13c-7fbb094306e5")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 142.24 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"VSENS"
+		(shape passive)
+		(at 142.24 171.45 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "acf9cdc9-37d2-56ef-985b-9100f1f4a212")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 142.24 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 233.68 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "65593cd7-abfc-5090-bb6b-68dd35581997")
+		(property
+			"Reference"
+			"R132"
+			(at 233.68 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"2.2k"
+			(at 233.68 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 233.68 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 233.68 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "173de122-f85b-5d00-9c56-7c3bacfb7755")
+		)
+		(pin
+			"2"
+			(uuid "26ba7f33-8fa7-5497-933d-d35c1dd357d2")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"SIG3"
+		(shape passive)
+		(at 233.68 163.83 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2e7620e1-cfd3-574e-ae1e-06948d68f36a")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 233.68 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"+3V3"
+		(shape passive)
+		(at 233.68 171.45 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "221689ee-8210-58fd-94a4-40af17c391d4")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 233.68 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 264.16 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4ec9612d-28e8-5da7-b656-27e9a684746b")
+		(property
+			"Reference"
+			"R131"
+			(at 264.16 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"4.7k"
+			(at 264.16 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 264.16 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 264.16 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "fab507b6-f5e9-5a83-8d2a-63b20ac50ff8")
+		)
+		(pin
+			"2"
+			(uuid "16b1e3f8-6a6b-554d-90b4-4b40750481d0")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R131")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"SIG3"
+		(shape passive)
+		(at 264.16 163.83 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fa443906-a414-5bfa-b24b-cbf74f26c75d")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 264.16 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT3"
+		(shape passive)
+		(at 264.16 171.45 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "21649007-51be-5a37-8d42-3e8f85e9ab94")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 264.16 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 294.64 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "548bc251-99b6-52b7-a035-02aa823d915e")
+		(property
+			"Reference"
+			"C131"
+			(at 294.64 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"10nF"
+			(at 294.64 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 294.64 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 294.64 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "0fb19a58-eb16-5d0b-9fee-a9f5bc4c4179")
+		)
+		(pin
+			"2"
+			(uuid "50b6b35d-293a-571b-91b0-30800ad99ff2")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "C131")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 294.64 163.83 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d9a23b16-02d4-5290-b748-84cf109f087f")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 294.64 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT3"
+		(shape passive)
+		(at 294.64 171.45 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c3b3e35e-7b42-566a-aad8-fd8ec05c594c")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 294.64 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 203.2 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9218d477-0f76-502a-8b92-45250f759b43")
+		(property
+			"Reference"
+			"C132"
+			(at 203.2 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"100nF"
+			(at 203.2 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 203.2 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 203.2 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "f62e2f14-0cf1-5a8b-a35f-4433e64f54a1")
+		)
+		(pin
+			"2"
+			(uuid "2b903802-2bda-50b9-8482-659ba134a5ef")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "C132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"VS3"
+		(shape passive)
+		(at 203.2 163.83 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ca78c569-a698-5658-afcc-a1cab5e51789")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 203.2 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 203.2 171.45 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4b796c61-b919-57aa-9559-1a7a008592df")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 203.2 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 325.12 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1cbe3020-6ff1-566c-ae30-4c5ed39f8502")
+		(property
+			"Reference"
+			"R133"
+			(at 325.12 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"1k"
+			(at 325.12 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 325.12 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 325.12 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "574efc59-2dc5-5a4e-a8dc-84aac63c2b3d")
+		)
+		(pin
+			"2"
+			(uuid "8cf7f649-aeea-547e-97cf-4e31c2ab18b9")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R133")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"WHEEL3"
+		(shape passive)
+		(at 325.12 163.83 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "285622ac-c2bc-5804-ac1c-33d03bbde179")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 325.12 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET3"
+		(shape passive)
+		(at 325.12 171.45 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "19a24743-a30c-5bda-b8f0-8e251fe388dc")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 325.12 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 355.6 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0739c051-16eb-5dbe-95ff-c8e4a633906a")
+		(property
+			"Reference"
+			"R134"
+			(at 355.6 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"1k"
+			(at 355.6 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 355.6 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 355.6 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "1ed41a58-21f9-5651-af90-bed7bfb7d62e")
+		)
+		(pin
+			"2"
+			(uuid "a6edce4c-dc86-53a0-9db2-ac9939361a7a")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "R134")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"LEDA3"
+		(shape passive)
+		(at 355.6 163.83 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e1e786a5-8b66-5811-bc82-4a64c718beb1")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 355.6 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET3"
+		(shape passive)
+		(at 355.6 171.45 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "47c65c1e-402b-5aa4-aa0e-03f44c4e73c7")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 355.6 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 386.08 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ea895a6b-021b-57ff-8954-305d1cc79e2d")
+		(property
+			"Reference"
+			"D13"
+			(at 386.08 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Wheel 3 target (red)"
+			(at 386.08 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"LED_THT:LED_D3.0mm"
+			(at 386.08 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 386.08 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "85d41ac4-ccef-5741-9157-63a701a9a6b0")
+		)
+		(pin
+			"2"
+			(uuid "5de8cedb-7cd7-5bd7-b694-4ec70a5396d2")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "D13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 382.27 167.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3a71aff3-bb05-55c7-a2d1-de2b3faf78e0")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 382.27 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"LEDA3"
+		(shape passive)
+		(at 389.89 167.64 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0d78a000-9167-5bec-9328-ccbdfe5e0162")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 389.89 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "YamuraSPD:74HC14")
+		(at 71.12 182.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "00752e83-1d3b-5b31-b9e6-ddcd193730dc")
+		(property
+			"Reference"
+			"U1"
+			(at 71.12 179.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"74HC14 (SN74HC14N)"
+			(at 71.12 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Package_DIP:DIP-14_W7.62mm_Socket"
+			(at 71.12 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 71.12 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "0a47f508-ec8d-549d-9c89-3401336354f7")
+		)
+		(pin
+			"2"
+			(uuid "022ddee3-542b-5f93-ad80-021f2bb2b005")
+		)
+		(pin
+			"3"
+			(uuid "c5317963-250e-554a-84a7-d5d00a9e773a")
+		)
+		(pin
+			"4"
+			(uuid "f47773b0-dc71-52cd-90f1-556c57325ed1")
+		)
+		(pin
+			"5"
+			(uuid "190727d9-28cb-5456-84b4-054388041841")
+		)
+		(pin
+			"6"
+			(uuid "b8dd8a5c-3e8d-5c30-aa38-a34898fde0a2")
+		)
+		(pin
+			"9"
+			(uuid "0e55c51a-b847-5eaf-85f6-6f2b8a593197")
+		)
+		(pin
+			"8"
+			(uuid "e707013c-19ee-5ead-aaf8-b3ca4fec7770")
+		)
+		(pin
+			"11"
+			(uuid "ed7cff60-3be0-52ce-b6e9-63c3cf73dfbc")
+		)
+		(pin
+			"10"
+			(uuid "ebe1780e-6dfa-5def-9b83-e3e01e9845e0")
+		)
+		(pin
+			"13"
+			(uuid "25ad9128-87e5-51e4-a37c-714fdea497ec")
+		)
+		(pin
+			"12"
+			(uuid "af817111-29af-5895-9fb2-cef3b899d552")
+		)
+		(pin
+			"14"
+			(uuid "b00e745e-60ee-5c6a-96da-6de1c50b1ed2")
+		)
+		(pin
+			"7"
+			(uuid "54bc809b-3af9-5a00-b18d-36362869b432")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"FLT0"
+		(shape passive)
+		(at 58.42 167.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3c34416d-5348-5c06-8a7c-035758e78ae4")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET0"
+		(shape passive)
+		(at 83.82 167.64 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9ab172ce-db7e-5ed3-be91-170373476149")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT1"
+		(shape passive)
+		(at 58.42 172.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d1a5c52f-30cb-5fc8-a0fc-ecb5fc0149c4")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET1"
+		(shape passive)
+		(at 83.82 172.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d6749c34-e49e-5384-92f2-1cc54332564b")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT2"
+		(shape passive)
+		(at 58.42 177.8 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "82a8d34c-3fdd-5ae9-a21e-d6507403187f")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET2"
+		(shape passive)
+		(at 83.82 177.8 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d63969b5-b6b9-5f0c-80ba-0d4677ec2748")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"FLT3"
+		(shape passive)
+		(at 58.42 182.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "04fde702-4873-5b2d-9b52-229626d0d8c2")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"DET3"
+		(shape passive)
+		(at 83.82 182.88 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8f23d1bc-f8f7-57d2-aef3-96044a9701bd")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 58.42 187.96 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "670230c9-6983-5fc7-abdb-9b86d91b1f5f")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 83.82 187.96)
+		(uuid "a02ca422-1fa1-5c9a-ba94-f67b83e3d59d")
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 58.42 193.04 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b527387e-a111-53b9-9a78-0fa2fef9854b")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 83.82 193.04)
+		(uuid "c6d6f1ac-ae2a-53c9-a547-a8c3877144c3")
+	)
+	(global_label
+		"+3V3"
+		(shape passive)
+		(at 58.42 198.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f992ecde-31f2-579c-b240-b4dcda4b64c3")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 58.42 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 83.82 198.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "57133ccf-6a4a-5b1d-bbc9-c3653011ef03")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 83.82 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 71.12 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5b66b697-582c-5e0c-bc2d-5e5c314ebbbf")
+		(property
+			"Reference"
+			"C1"
+			(at 71.12 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"100nF"
+			(at 71.12 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 71.12 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 71.12 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "4a1012c3-18d2-54a7-a5f6-0cba66491960")
+		)
+		(pin
+			"2"
+			(uuid "8c72236a-8016-5c63-8180-737af3c6926a")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 71.12 217.17 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "30e6b554-bd6b-5e14-a246-3af5fa695c87")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 71.12 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"+3V3"
+		(shape passive)
+		(at 71.12 224.79 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d5812046-c536-5408-85e6-070ac7b660ab")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 71.12 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 142.24 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3776d34b-5a39-5962-9322-8ce2cf66a1b0")
+		(property
+			"Reference"
+			"JP1"
+			(at 142.24 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Sensor supply: 5 V / 12 V"
+			(at 142.24 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 142.24 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 142.24 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "61a8a8dd-95e6-53d5-8e3a-a803507d944e")
+		)
+		(pin
+			"2"
+			(uuid "bb66de96-d418-5dcb-a253-4019b0eafac6")
+		)
+		(pin
+			"3"
+			(uuid "cff4392d-3f94-5a5d-bbc5-e74f8a7cb020")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"+5V"
+		(shape passive)
+		(at 137.16 218.44 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "007a3839-4126-5955-b8da-fa3d70051176")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 137.16 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"VSENS"
+		(shape passive)
+		(at 137.16 220.98 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6e3bc352-7dd2-5b3b-bd7a-c82d8b07c19f")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 137.16 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"+12V"
+		(shape passive)
+		(at 137.16 223.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "11df7942-37c8-5634-bae9-ad565aeabfb7")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 137.16 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 200.66 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3da8d21f-4351-5b98-b7e8-a3d032a3def9")
+		(property
+			"Reference"
+			"JP2"
+			(at 200.66 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Box ID 1 (Teensy 1)"
+			(at 200.66 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 200.66 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 200.66 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "88529017-e3f4-50f4-845f-eaf9e44fcda0")
+		)
+		(pin
+			"2"
+			(uuid "62ab2e0d-e461-55b7-9e40-8cf625e9928f")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "JP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"ID1"
+		(shape passive)
+		(at 195.58 220.98 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a96418dc-0ac2-54ce-b031-6571f3ef8919")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 195.58 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 195.58 223.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b760db48-fdb1-5735-a52c-b33690b053ce")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 195.58 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 241.3 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f8e9bc0c-871f-5007-98f2-6c22ab83833a")
+		(property
+			"Reference"
+			"JP3"
+			(at 241.3 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Box ID 2 (Teensy 2)"
+			(at 241.3 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 241.3 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 241.3 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "99ae701c-8b55-5835-ba57-e79372a5ef28")
+		)
+		(pin
+			"2"
+			(uuid "b115d156-878b-577b-9ec5-07ce35f8431b")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"ID2"
+		(shape passive)
+		(at 236.22 220.98 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "52e739e3-1e87-5a07-84ae-f854dbc226f0")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 236.22 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 236.22 223.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e2123d2f-e225-5788-a835-83c522ebe73a")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 236.22 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 281.94 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5e352ce7-2ea3-527d-a0e9-1c701e3f7112")
+		(property
+			"Reference"
+			"JP4"
+			(at 281.94 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"Box ID 3 (Teensy 3)"
+			(at 281.94 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 281.94 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 281.94 220.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "4e261405-e2e6-5a9d-922b-9286ee3e7710")
+		)
+		(pin
+			"2"
+			(uuid "be1dfae9-eb25-5115-b7d3-9121260ad336")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "JP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"ID3"
+		(shape passive)
+		(at 276.86 220.98 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "155840c3-a809-50a7-b5d3-6c01a625de72")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 276.86 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 276.86 223.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "712678d9-6462-52b7-bb41-720c4744378b")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 276.86 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 30.48 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "56c0e881-465a-57bf-83af-314c6de1ff75")
+		(property
+			"Reference"
+			"#FLG01"
+			(at 30.48 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"PWR_FLAG"
+			(at 30.48 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 30.48 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 30.48 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "28d843de-c844-594e-ae71-68d515165d6f")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"+12V"
+		(shape passive)
+		(at 30.48 30.48 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ead01302-7a5c-580b-ba89-b54bd2626901")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 30.48 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 50.8 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "f52eeb58-6153-51a1-9e5e-0cbceb7694df")
+		(property
+			"Reference"
+			"#FLG02"
+			(at 50.8 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"PWR_FLAG"
+			(at 50.8 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 50.8 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 50.8 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "368b7c4b-e8c6-516c-8251-2de12321c2d2")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"+5V"
+		(shape passive)
+		(at 50.8 30.48 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c8ee2592-d2d6-5f0e-b24f-aa2f3018694d")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 50.8 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 71.12 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "56c42e49-5bab-55bd-9998-dee6b002b78c")
+		(property
+			"Reference"
+			"#FLG03"
+			(at 71.12 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"PWR_FLAG"
+			(at 71.12 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 71.12 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 71.12 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "97ff2fa6-2575-5303-8551-d1e5d807b995")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"+3V3"
+		(shape passive)
+		(at 71.12 30.48 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e09d35b2-d837-57dc-9f9a-4959496b42cf")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 71.12 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 91.44 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "f7d0ccb4-81db-5e01-8dad-2bf13c0a54c4")
+		(property
+			"Reference"
+			"#FLG04"
+			(at 91.44 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"PWR_FLAG"
+			(at 91.44 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 91.44 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 91.44 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin
+			"1"
+			(uuid "fe176f3d-3705-57ec-9272-bff1ba82dbf4")
+		)
+		(instances
+			(project
+				"YamuraSpeedDaughter_T41"
+				(path
+					"/afcea072-7f22-5287-983f-fead3b557a57"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label
+		"GND"
+		(shape passive)
+		(at 91.44 30.48 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1e4271b5-a19a-5b68-a063-b034d64d6a98")
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 91.44 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(text
+		"Wheel speed daughter: stacks 11 mm above YamuraBase_T41; J1 = male 2x25 on the underside into the base's J5. Wheels 0-3 = Teensy pins 5-8 (YamuraNode_Speed)."
+		(exclude_from_sim no)
+		(at 25.4 256.54 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "03efdcdc-16d2-5f6a-b5f9-97988815cf28")
+	)
+	(text
+		"For 3-wire hall switches with an open-collector (NPN) output. JP1 sets the supply for all four: 5 V or 12 V. Signals are pulled up to 3.3 V whatever the supply."
+		(exclude_from_sim no)
+		(at 25.4 262.89 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "3904024d-8457-53f2-b5ea-af3b8dc4665d")
+	)
+	(text
+		"The 74HC14 inverts: its output rises, and the LED lights, when a target reaches the sensor. JP2-JP4 on Teensy 1-3: all fitted = CAN 0x80-0x83."
+		(exclude_from_sim no)
+		(at 25.4 269.24 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "f81fe0bc-af1f-576b-8bfc-4fe96990d6de")
+	)
+	(sheet_instances
+		(path
+			"/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

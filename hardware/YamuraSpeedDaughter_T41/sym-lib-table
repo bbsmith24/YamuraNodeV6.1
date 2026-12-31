@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "YamuraSPD")(type "KiCad")(uri "${KIPRJMOD}/YamuraSPD.kicad_sym")(options "")(descr "YamuraLog wheel speed daughter project symbols"))
+)

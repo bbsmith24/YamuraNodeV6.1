@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "YamuraSPD")(type "KiCad")(uri "${KIPRJMOD}/YamuraSPD.pretty")(options "")(descr "YamuraLog wheel speed daughter project footprints"))
+)
