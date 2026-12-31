@@ -13,6 +13,8 @@ Quick start (PlatformIO):
 platformio run -e teensy40 --target upload
 ```
 
+For the base board stack (Teensy 4.1, `hardware/YamuraGPSDaughter_T41`), use `-e teensy41` instead.
+
 Notes:
 - Libraries are declared in `platformio.ini` (`FlexCAN_T4` by tonton81, plus any sensor libraries).
 - Shared message structures come from `../YamuraLog_Common/src/YamuraLog_Structures.h`.
