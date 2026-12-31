@@ -10,6 +10,9 @@ Build and upload:
 platformio run -e teensy40 --target upload
 ```
 
+For the base board stack (Teensy 4.1, `hardware/YamuraRPMDaughter_T41`), use `-e teensy41` instead. That board has its own
+buffered tach input, described in its README; the circuit below is for a hand-wired node.
+
 ## Wiring
 
 | Teensy 4.0 | Connection |
@@ -107,8 +110,8 @@ Check before trusting it:
    up, buffer the signal instead of driving the opto LED from the tach wire.
    A 2N7000 with its gate on the tach wire through 100 kΩ (with a 12 V zener
    gate to ground) can switch the opto LED from switched 12 V through R1, so
-   the tach wire sees almost no load. That buffer inverts the signal, so
-   change the interrupt in `setup()` to `RISING`.
+   the tach wire sees almost no load. The polarity stays the same (tach high
+   = opto LED on), so leave the interrupt in `setup()` at `FALLING`.
 
 ### Signal polarity
 
