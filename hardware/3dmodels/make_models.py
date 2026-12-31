@@ -38,6 +38,7 @@ MODELS = {
     ],
     # Molex Micro-Fit 3.0 43650-0300: outline from the KiCad footprint, height approx
     "MicroFit_43650_3": [("Micro-Fit 3-pin header", -3.325, -8.92, 0, 9.325, 0.98, 7.0, BLACK)],
+    "MicroFit_43650_2": [("Micro-Fit 2-pin header", -3.325, -8.92, 0, 6.325, 0.98, 7.0, BLACK)],
     # SparkFun GPS-RTK-SMA breakout, 43.18 mm square (SparkFun's drawing), on 8.5 mm sockets. Origin = its top-left
     # corner, SMA at the bottom. Part heights approx.
     "GPS_RTK_SMA": [

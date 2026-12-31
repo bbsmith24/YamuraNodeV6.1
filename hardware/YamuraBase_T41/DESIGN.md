@@ -194,7 +194,7 @@ Ten node types need eight daughter designs, each fitted only with the parts its 
 | **Sensor** | IRTire, BT | I2C connector + pull-ups, sensor mounting, ESP32 socket (BT) with 1 k in series on the data lines, status LED outputs | I2C 18/19, Serial2 7/8, ESP32 EN 2, LEDs 13/22 |
 | **A/D** ([YamuraADDaughter_T41](../YamuraADDaughter_T41/README.md), designed) | AD | 8 analog/digital inputs; jumpers per port for sensor supply (3.3/5/12 V), range and pull-up | 14-21, LED 13 |
 | **Wheel speed** ([YamuraSpeedDaughter_T41](../YamuraSpeedDaughter_T41/README.md), designed 2026-12-30) | Speed | 4 hall sensor inputs on the A/D daughter's connectors, 5/12 V supply jumper, 74HC14, target LEDs, node ID jumpers | 5-8, 1/2/3 |
-| **RPM** | RPM | H11L1 tach opto, shift-light transistor | 5, 9 |
+| **RPM** ([YamuraRPMDaughter_T41](../YamuraRPMDaughter_T41/README.md), designed 2026-12-30) | RPM | Buffered H11L1 tach input, shift light transistor and fused 12 V, status LED | 5, 9, LED 13 |
 | **OBD-II** | OBDII | second SN65HVD230 module (terminator removed), connector to the car's CAN | CAN1 22/23 |
 | none | Analyze | base board alone | - |
 
@@ -203,7 +203,7 @@ Ten node types need eight daughter designs, each fitted only with the parts its 
   `teensy40`. Each must be built for `teensy41` when it moves to this base.
 - **On hold (2026-12-26):** the Sensor daughter, now only for IRTire and BT. GPS, GPS-RTK and the IMU have their own
   daughters (the IMU's Adafruit 4502 replaces the discontinued LSM9DS1).
-- **Still needed before layout (Sensor and RPM daughters):** the sensor and ESP32 modules' sizes and pin orders; the panel
+- **Still needed before layout (Sensor daughter):** the sensor and ESP32 modules' sizes and pin orders; the panel
   connectors for their cables.
 
 ## Decisions (agreed with the user 2026-12-20, later changes dated)

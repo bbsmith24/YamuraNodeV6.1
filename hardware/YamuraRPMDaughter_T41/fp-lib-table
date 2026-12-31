@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "YamuraRPM")(type "KiCad")(uri "${KIPRJMOD}/YamuraRPM.pretty")(options "")(descr "YamuraLog RPM daughter project footprints"))
+)

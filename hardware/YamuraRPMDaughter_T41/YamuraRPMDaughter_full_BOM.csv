@@ -1,0 +1,29 @@
+Group,Qty,Part,Part number / spec,Board refs,Where / notes
+PCB,1,"RPM daughter board, 99.5 x 68 mm, 2 layers, 1.6 mm",fab/YamuraRPMDaughter_T41_gerbers.zip,,Fabricators usually sell 5 or more
+Semiconductors,1,"H11L1 optocoupler, Schmitt output, DIP-6",H11L1M or similar,U1,
+Semiconductors,1,"N-channel MOSFET, TO-92",2N7000,Q1,Tach buffer. Check the pinout: S G D
+Semiconductors,1,"NPN transistor, 0.8 A, TO-92",BC337-40,Q2,Shift light. Check the pinout: C B E
+Semiconductors,1,"Zener diode 12 V, 0.5 W, DO-35","BZX55C12, 1N5242B or similar",D2,
+Semiconductors,1,"Diode 1 A, DO-41",1N4007,D3,
+Semiconductors,1,"LED 3 mm, green",,D1,Status
+Resistors,2,100 k 1/4 W axial,,"R1, R2",1% or 5%
+Resistors,1,3.3 k 1/4 W axial,,R3,1% or 5%
+Resistors,1,4.7 k 1/4 W axial,,R4,1% or 5%
+Resistors,2,1 k 1/4 W axial,,"R5, R8",1% or 5%
+Resistors,1,680 ohm 1/4 W axial,,R6,1% or 5%
+Resistors,2,10 k 1/4 W axial,,R7,One on the board; one in the tach wire at the splice
+Capacitors,1,"1 nF ceramic disc, 50 V, 5 mm lead spacing",,C1,
+Capacitors,1,"100 nF ceramic disc, 50 V, 5 mm lead spacing",,C2,
+Fuses,1,"Resettable fuse (PTC), 0.25 A hold, 60 V",Bourns MF-R025,F1,Shift light supply
+Board connectors,1,"Male pin header 2x25, 2.54 mm",,J1,"On the underside, into the base board's J5"
+Board connectors,1,"DIP-6 socket, 7.62 mm",,U1,
+Board connectors,1,"Micro-Fit 3.0 right-angle header, 3 circuit, with PCB peg",Molex 43650-0300,J10,Tach. Through the box wall
+Board connectors,1,"Micro-Fit 3.0 right-angle header, 2 circuit, with PCB peg",Molex 43650-0200,J11,Shift light. Through the box wall
+Cables,1,"Micro-Fit 3.0 plug housing (receptacle), 3 circuit",Molex 43645-0300,,Tach
+Cables,1,"Micro-Fit 3.0 plug housing (receptacle), 2 circuit",Molex 43645-0200,,Shift light
+Cables,6,"Micro-Fit 3.0 female crimp terminal, 20-24 AWG",Molex 43030-0007,,4 used + spares
+Cables,1,"Shielded cable for the tach, 20-24 AWG",,,Length to suit
+Cables,1,"2-wire cable for the shift light, 20-24 AWG",,,Length to suit
+Shift light,1,"12 V LED light, 0.25 A or less",Your choice,,
+Hardware,4,"M3 standoff, 11 mm, female-female",,,Base board to this board. Also on the base board's list: buy one set
+Hardware,4,"M3 screw, 6 mm",,,Top of the standoffs. The base board's box standoffs hold the bottom

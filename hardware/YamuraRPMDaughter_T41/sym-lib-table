@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "YamuraRPM")(type "KiCad")(uri "${KIPRJMOD}/YamuraRPM.kicad_sym")(options "")(descr "YamuraLog RPM daughter project symbols"))
+)
