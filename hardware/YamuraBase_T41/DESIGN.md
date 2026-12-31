@@ -184,13 +184,14 @@ Totals: 40 signals (every Teensy 4.1 edge pin except CAN3), 8 UARTs (Serial1-8),
 Every node uses this base board with a daughter on J5. The hub has its own single board instead
 (`YamuraHubSB_T41`), to keep its box low. Every box is powered from the bus.
 
-Ten node types need six daughter designs, each fitted only with the parts its node uses:
+Ten node types need seven daughter designs, each fitted only with the parts its node uses:
 
 | Daughter (proposed) | Nodes | On the daughter | Teensy pins |
 |---|---|---|---|
 | **GPS-RTK** ([YamuraGPSRTKDaughter_T41](../YamuraGPSRTKDaughter_T41/README.md), designed 2026-12-30) | GPSRTK | SparkFun GPS-RTK-SMA breakout (ZED-F9P), Seeed XIAO ESP32-S3, 1 k in series on the data lines, two LEDs | I2C 18/19, Serial2 7/8, PPS 9, LEDs 13/22 |
 | **IMU** ([YamuraIMUDaughter_T41](../YamuraIMUDaughter_T41/README.md), designed 2026-12-30) | Accel | Adafruit 4502 (ISM330DHCX) soldered in, 3.3 V filter, I2C pull-ups, LED | I2C 18/19, INT1 2, LED 13 |
-| **Sensor** | GPS, IRTire, BT | I2C connector + pull-ups, sensor mounting, ESP32 socket (BT) with 1 k in series on the data lines, status LED outputs | I2C 18/19, Serial2 7/8, ESP32 EN 2, LEDs 13/22 |
+| **GPS** ([YamuraGPSDaughter_T41](../YamuraGPSDaughter_T41/README.md), designed 2026-12-30) | GPS | SparkFun GPS-15193 breakout (ZOE-M8Q), 3.3 V filter, two LEDs, U.FL to SMA cable | I2C 18/19, PPS 9, LEDs 13/22 |
+| **Sensor** | IRTire, BT | I2C connector + pull-ups, sensor mounting, ESP32 socket (BT) with 1 k in series on the data lines, status LED outputs | I2C 18/19, Serial2 7/8, ESP32 EN 2, LEDs 13/22 |
 | **A/D** ([YamuraADDaughter_T41](../YamuraADDaughter_T41/README.md), designed) | AD | 8 analog/digital inputs; jumpers per port for sensor supply (3.3/5/12 V), range and pull-up | 14-21, LED 13 |
 | **Pulse** | Speed, RPM | 4 wheel-speed inputs, node ID jumpers, H11L1 tach opto, shift-light transistor | 5-8, 1/2/3, 9 |
 | **OBD-II** | OBDII | second SN65HVD230 module (terminator removed), connector to the car's CAN | CAN1 22/23 |
@@ -199,8 +200,8 @@ Ten node types need six daughter designs, each fitted only with the parts its no
 - **Pin 5 is wheel input 0 on Speed and the tach input on RPM.** Fit the parts for one or the other, or add a jumper.
 - **Firmware:** pin numbers don't change, but AD, Accel, GPS, IRTire, Speed, RPM, OBDII and BT still build for
   `teensy40`. Each must be built for `teensy41` when it moves to this base.
-- **On hold (2026-12-26):** the Sensor daughter, until the GPS module is chosen. The IMU has
-  its own daughter (Adafruit 4502, replacing the discontinued LSM9DS1).
+- **On hold (2026-12-26):** the Sensor daughter, now only for IRTire and BT. GPS, GPS-RTK and the IMU have their own
+  daughters (the IMU's Adafruit 4502 replaces the discontinued LSM9DS1).
 - **Still needed before layout:** the sensor and ESP32 modules' sizes and pin orders; the wheel-speed sensors'
   supply and output voltages (Teensy inputs are 3.3 V only); the panel connectors for the sensor cables.
 

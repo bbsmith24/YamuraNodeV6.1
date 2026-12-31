@@ -56,6 +56,16 @@ MODELS = {
         ("STEMMA QT L", 0.2, 6.2, SPACER_H + T, 4.7, 12.4, SPACER_H + T + 3.0, GREY), ("STEMMA QT R", 20.7, 6.2, SPACER_H + T, 25.2, 12.4, SPACER_H + T + 3.0, GREY),
         ("ISM330DHCX", 11.2, 7.6, SPACER_H + T, 14.2, 10.1, SPACER_H + T + 0.9, SILVER),
     ],
+    # SparkFun GPS-15193 breakout (ZOE-M8Q), 25.4 mm square (SparkFun's board file), on 8.5 mm sockets. Origin = its
+    # top-left corner, 8-pin row at the bottom. Part heights approx.
+    "GPS_15193": [
+        ("GPS socket, 8", 1.27, 22.86, 0, 21.59, 25.4, SOCKET_H, BLACK), ("GPS socket, 4", 6.35, 0.0, 0, 16.51, 2.54, SOCKET_H, BLACK),
+        ("GPS pin strip, 8", 1.27, 22.86, SOCKET_H, 21.59, 25.4, SEAT, BLACK), ("GPS pin strip, 4", 6.35, 0.0, SOCKET_H, 16.51, 2.54, SEAT, BLACK),
+        ("GPS breakout PCB", 0, 0, SEAT, 25.4, 25.4, SEAT + T, RED),
+        ("ZOE-M8Q", 10.45, 10.45, SEAT + T, 14.95, 14.95, SEAT + T + 1.0, BLACK),
+        ("Qwiic", 0.3, 9.7, SEAT + T, 5.1, 15.7, SEAT + T + 3.0, BLACK),
+        ("U.FL with plug", 10.7, 5.0, SEAT + T, 13.7, 8.0, SEAT + T + 2.5, YELLOW),
+    ],
     # Seeed XIAO, 21 x 17.8 mm, on 8.5 mm sockets. Origin = centre, USB at the top.
     "XIAO": [
         ("XIAO socket L", -8.89, -8.89, 0, -6.35, 8.89, SOCKET_H, BLACK), ("XIAO socket R", 6.35, -8.89, 0, 8.89, 8.89, SOCKET_H, BLACK),

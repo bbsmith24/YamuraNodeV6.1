@@ -1,0 +1,19 @@
+Group,Qty,Part,Part number / spec,Board refs,Where / notes
+PCB,1,"GPS daughter board, 99.5 x 68 mm, 2 layers, 1.6 mm",fab/YamuraGPSDaughter_T41_gerbers.zip,,Fabricators usually sell 5 or more
+Modules,1,"SparkFun GPS breakout, ZOE-M8Q (Qwiic)",SparkFun GPS-15193,A1,The U.FL version. SAM-M8Q versions don't fit
+Antenna,1,"U.FL to SMA female cable, 100 mm, bulkhead","SparkFun WRL-09145 or similar",,Box wall to the breakout. Check that its SMA has a panel nut
+Antenna,1,"Active GPS antenna, L1, SMA male","SparkFun GPS-14986 (magnetic, 3 m) or similar",,"Outside the car, clear view of the sky"
+Semiconductors,1,"LED 3 mm, yellow",,D1,Status
+Semiconductors,1,"LED 3 mm, green",,D2,GPS
+Resistors,1,2.2 ohm 1/4 W axial,,R1,
+Resistors,3,1 k 1/4 W axial,,"R2, R3, R4",1% or 5%
+Capacitors,1,"10 uF X7R ceramic, radial, 10 V or more",5 mm pitch,C1,Same part as the base board's C8
+Capacitors,1,"100 nF ceramic disc, 50 V",5 mm pitch,C2,
+Board connectors,1,"Male pin header 2x25, 2.54 mm",,J1,"On the underside, into the base board's J5"
+Board connectors,1,"Female header 1x8, 2.54 mm, 8.5 mm tall",,A1,
+Board connectors,1,"Female header 1x4, 2.54 mm, 8.5 mm tall",,A1,
+Board connectors,1,"Male pin strip, 2.54 mm: 8 + 4 pins",,,On the underside of the breakout
+Hardware,2,"M3 standoff, 11 mm, female-female, nylon",,A1,Under the breakout
+Hardware,4,"M3 screw, 6 mm, nylon",,A1,"Breakout standoffs, 2 from each side"
+Hardware,4,"M3 standoff, 11 mm, female-female",,,Base board to this board. Also on the base board's list: buy one set
+Hardware,4,"M3 screw, 6 mm",,,Top of the standoffs. The base board's box standoffs hold the bottom

@@ -7,6 +7,7 @@ Writes, in hardware/step/:
     YamuraADDaughter_T41.step                         the A/D node's daughter with its parts
     YamuraGPSRTKDaughter_T41.step                     the GPS-RTK node's daughter with its modules
     YamuraIMUDaughter_T41.step                        the IMU node's daughter with its breakout
+    YamuraGPSDaughter_T41.step                        the GPS node's daughter with its breakout
     YamuraHubSB_T41.step                              the single-board hub with its parts and display
     YamuraHubSB_box.step                              the same + display standoffs and plugs (for the box)
 Origin of all: the board's top-left corner z = 0 at the board's back.
@@ -46,6 +47,10 @@ MODELS = {
     "YamuraIMUDaughter_T41": {
         "J1": (False, [(HEADER50, (84.77, -3.81, -1.6), (0, 180, 0))]),
         "A1": (False, [(OURS % "IMU_4502", (0, 0, 0), (0, 0, 0))]),
+    },
+    "YamuraGPSDaughter_T41": {
+        "J1": (False, [(HEADER50, (84.77, -3.81, -1.6), (0, 180, 0))]),
+        "A1": (False, [(OURS % "GPS_15193", (0, 0, 0), (0, 0, 0))]),
     },
     "YamuraHubSB_T41": {
         "A1": (False, [(OURS % "Teensy41_LP", (0, 0, 0), (0, 0, 0))]),

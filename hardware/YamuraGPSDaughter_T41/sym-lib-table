@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "YamuraGPS")(type "KiCad")(uri "${KIPRJMOD}/YamuraGPS.kicad_sym")(options "")(descr "YamuraLog GPS daughter project symbols"))
+)
