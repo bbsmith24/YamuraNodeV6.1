@@ -1,5 +1,5 @@
-// YamuraLog V6.1 (Teensy 4.0 CAN FD IMU (accel + gyro) node)
-// Teensy 4.0/CAN FD
+// YamuraLog V6.1 (Teensy 4.0 / 4.1 CAN FD IMU (accel + gyro) node)
+// Teensy 4.0 or 4.1/CAN FD
 //
 // Brian B. Smith
 // brianbsmith.com
@@ -11,7 +11,15 @@
 #include <Wire.h>             // I2C for accelerometer
 #include "../../YamuraLog_Common/src/YamuraLog_Structures.h"
 
+// Which IMU: IMU_ISM330DHCX comes from the PlatformIO environment teensy40_ism330dhcx;
+// without it, the MPU6050
+#ifndef IMU_ISM330DHCX
 #define MPU6050
+#endif
+#ifdef IMU_ISM330DHCX
+#include "ISM330DHCX.h"
+Ism330dhcx imu;
+#endif
 #ifdef LSM9DS1
 #include <SparkFunLSM9DS1.h>  // imu
 // LSM9DS1 imu object
@@ -20,7 +28,7 @@ LSM9DS1 imu;
 #ifdef MPU6050
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
-// LSM9DS1 imu object
+// MPU6050 imu object
 Adafruit_MPU6050 imu;
 #endif 
 
@@ -55,7 +63,11 @@ union IMU_Gyro_Data
 #define GYRO_CAL_MAX_DEV     15.0F    // deg/s - any single reading this far from the mean = moving
 #define GYRO_BIAS_MAX        50.0F    // deg/s - reject stored values beyond this as corrupt
 #define GYRO_BIAS_EEPROM_ADDR 0
+#ifdef IMU_ISM330DHCX                       // one each, so a new sensor never uses the old one's bias
+#define GYRO_BIAS_MAGIC      0x59474232UL   // "YGB2"
+#else
 #define GYRO_BIAS_MAGIC      0x59474231UL   // "YGB1"
+#endif
 struct GyroBiasRecord
 {
   uint32_t magic;
@@ -84,11 +96,13 @@ FlexCAN_T4FD<CAN3, RX_SIZE_256, TX_SIZE_16> canFD;  // can3 port
 // timer for samples
 uint32_t sampleDelay = SAMPLE_100Hz;
 IntervalTimer timer;
+volatile bool sampleDue = false;   // set by the timer, cleared by loop()
 uint8_t d = 0;
 char buffer512[512];
 // adjust for local to hub time
 uint32_t deltaTime = 0;
 // forward declarations
+void SampleTimer();
 void SendSensorValues();
 void ReadGyroRaw(float gyro[3]);
 void CalibrateGyroBias();
@@ -103,7 +117,11 @@ void setup(void)
   Serial.begin(115200);
   delay(1000);
   #ifdef VERBOSE
+  #ifdef ARDUINO_TEENSY41
+  Serial.println("YamuraLog IMU Node/Teensy 4.1");
+  #else
   Serial.println("YamuraLog IMU Node/Teensy 4.0");
+  #endif
   #endif
   digitalWrite(STATUS_LED, LOW);
   //
@@ -124,6 +142,9 @@ void setup(void)
       #endif
       #ifdef MPU6050
       Serial.print("MPU6050 ");
+      #endif
+      #ifdef IMU_ISM330DHCX
+      Serial.print("ISM330DHCX ");
       #endif
       Serial.println("not found on I2C bus - retry in 5 sec");    
     #endif
@@ -147,6 +168,9 @@ void setup(void)
   #ifdef MPU6050
   imu.setAccelerometerRange(MPU6050_RANGE_4_G);
   imu.setGyroRange(MPU6050_RANGE_500_DEG);
+  // low-pass under half the 100 Hz message rate. The library's default is 260 Hz, which lets engine
+  // and road vibration through to show up as slow movement that isn't there
+  imu.setFilterBandwidth(MPU6050_BAND_44_HZ);
   #endif
 
   #ifdef VERBOSE
@@ -156,7 +180,11 @@ void setup(void)
     #ifdef MPU6050
     Serial.println("MPU6050 (imu) initialized on I2C");
     #endif
+    #ifdef IMU_ISM330DHCX
+    Serial.println("ISM330DHCX (imu) initialized on I2C");
+    #endif
   #endif
+  delay(100);   // let the gyro start and the filters settle
   // measure gyro bias before sending anything - box should be still
   CalibrateGyroBias();
   //
@@ -177,10 +205,18 @@ void setup(void)
   canFD.setMBFilterRange(MB0, 0x10, 0x10);
   canFD.enhanceFilter(MB0);
   // sensor value send timer
-  timer.begin(SendSensorValues, (sampleDelay * 1000));
+  timer.begin(SampleTimer, (sampleDelay * 1000));
 }
 //
-// send sensor data
+// timer interrupt - only marks a sample as due. The I2C read is too slow for an interrupt,
+// so loop() does it
+//
+void SampleTimer()
+{
+  sampleDue = true;
+}
+//
+// read the imu and send it (from loop, when a sample is due)
 //
 void SendSensorValues()
 {
@@ -206,6 +242,19 @@ void SendSensorValues()
   imuGyroData.dataStructure.gyro[0] = g.gyro.x * RAD_TO_DEG_F;   // rad/s -> deg/s
   imuGyroData.dataStructure.gyro[1] = g.gyro.y * RAD_TO_DEG_F;
   imuGyroData.dataStructure.gyro[2] = g.gyro.z * RAD_TO_DEG_F;
+  #endif
+  #ifdef IMU_ISM330DHCX
+  float accel[3], gyro[3];
+  if(!imu.read(accel, gyro))
+  {
+    return;   // I2C error: a missing sample is better than a wrong one
+  }
+  imuGyroData.dataStructure.timestamp = millis()+deltaTime;
+  for(int axis = 0; axis < 3; axis++)
+  {
+    imuGyroData.dataStructure.accel[axis] = accel[axis];   // g
+    imuGyroData.dataStructure.gyro[axis] = gyro[axis];     // deg/s
+  }
   #endif
   // remove zero-rate bias
   for(int axis = 0; axis < 3; axis++)
@@ -254,6 +303,13 @@ void ReadGyroRaw(float gyro[3])
   gyro[0] = g.gyro.x * RAD_TO_DEG_F;
   gyro[1] = g.gyro.y * RAD_TO_DEG_F;
   gyro[2] = g.gyro.z * RAD_TO_DEG_F;
+  #endif
+  #ifdef IMU_ISM330DHCX
+  float accel[3];
+  if(!imu.read(accel, gyro))
+  {
+    gyro[0] = gyro[1] = gyro[2] = 1000.0F;   // I2C error: fails the stillness check
+  }
   #endif
 }
 //
@@ -343,13 +399,17 @@ void CalibrateGyroBias()
   #endif
 }
 //
-// loop - check for received messages
-// send handled by timer
+// loop - send a sample when the timer says one is due, check for received messages
 //
 void loop() 
 {
   // needed for sequential frame transmit and callback queues
   canFD.events();
+  if(sampleDue)
+  {
+    sampleDue = false;
+    SendSensorValues();
+  }
   CANFD_message_t msg;
   if (canFD.readMB(msg))
   {
