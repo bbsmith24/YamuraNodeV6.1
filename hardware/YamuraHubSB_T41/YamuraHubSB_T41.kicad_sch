@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "YamuraLog hub - single board")
-		(date "2026-12-30")
-		(rev "L")
+		(date "2026-12-31")
+		(rev "M")
 		(company "Yamura Motors LLC")
 		(comment 1 "Teensy 4.1, AirLift, 5V/3V3, CAN FD, 4in display")
 	)

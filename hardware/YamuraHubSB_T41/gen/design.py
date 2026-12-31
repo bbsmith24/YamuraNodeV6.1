@@ -16,7 +16,7 @@ Layout (coordinates are the top view, display side):
 BOARD_W, MAIN_H = 116.0, 71.5           # display 108 x 60.88, + 4 mm each side and 3.5 mm on top for the corner screws
 BOARD_H = MAIN_H + 22.0                 # + the strip with the LEDs and DB9s
 TITLE = "YamuraLog hub - single board"
-REV = "L"                               # L: J5 and J7 up against the Teensy, more room for their plugs. K: 116 mm wide, box screws in the 4 corners, buttons back on the panel (J5), LEDs centred under the display. J (no I): buttons 25 mm apart for race gloves. H: panel button and LED connectors J5/J6 removed, 11.5 mm buttons. G: strip 5 mm further from the display. F: 8 mm shorter, box screws clear of the display, buttons and LEDs on board. E: J5-J7 on the back. D: power switch connector J7. C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
+REV = "M"                               # M: display header J2 turned round, pin 1 at the top as on the real MSP4031; CAN module socket A2 turned round for a module fitted chip side up. L: J5 and J7 up against the Teensy, more room for their plugs. K: 116 mm wide, box screws in the 4 corners, buttons back on the panel (J5), LEDs centred under the display. J (no I): buttons 25 mm apart for race gloves. H: panel button and LED connectors J5/J6 removed, 11.5 mm buttons. G: strip 5 mm further from the display. F: 8 mm shorter, box screws clear of the display, buttons and LEDs on board. E: J5-J7 on the back. D: power switch connector J7. C: display soldered in (no socket). B: DB9 females for the bus instead of Mini-Fit Jr; all power from the bus
 NAME = "YamuraHubSB_T41"
 LIB = "YamuraHubSB"
 
@@ -57,12 +57,12 @@ teensy_pinnets = {num: TEENSY_NETS[n] for num, n in TEENSY_PINS.items() if n in 
 
 # ---------------------------------------------------------------------------
 # Display MSP4031: PCB 108 x 60.88, M3 holes 3.0 mm in from each edge, 14-pin header 2.0 mm in from
-# the left short edge, centred, pin 1 (VCC) nearest the bottom edge (front view)
+# the left short edge, centred, pin 1 (VCC) nearest the TOP edge (front view; LCD wiki MSP4031 size drawing, 2023-11-16)
 DISP_W, DISP_H = 108.0, 60.88
 DISP_X0, DISP_Y0 = (BOARD_W - DISP_W) / 2, 7.06
 DISP_HOLES = [(DISP_X0 + 3.0, DISP_Y0 + 3.0), (DISP_X0 + 105.0, DISP_Y0 + 3.0),
               (DISP_X0 + 3.0, DISP_Y0 + 57.88), (DISP_X0 + 105.0, DISP_Y0 + 57.88)]
-DISP_HDR_X, DISP_HDR_PIN1_Y = DISP_X0 + 2.0, DISP_Y0 + 13.93 + 33.02
+DISP_HDR_X, DISP_HDR_PIN1_Y = DISP_X0 + 2.0, DISP_Y0 + 13.93
 # Box mounting: M3 holes in the board's 4 corners, outside the display, so the screws can be reached from the front with
 # the display soldered on. The display's own holes only hold the display.
 BOX_HOLES = [(3.5, 3.5), (BOARD_W - 3.5, 3.5), (3.5, BOARD_H - 3.5), (BOARD_W - 3.5, BOARD_H - 3.5)]
@@ -106,8 +106,8 @@ def cap(ref, value, fp, pos, net, rot=0, **k):
 PARTS = [
     dict(ref="A1", value="Teensy 4.1", fp=LIB + ":Teensy41", pos=(TEENSY_X, TEENSY_Y), rot=180, side="B",
          ref_pos=(TEENSY_X, 20.0), sym="local:Teensy41", pins=teensy_pinnets),
-    dict(ref="A2", value="SN65HVD230 CAN breakout (VP230), R2 removed", fp=SOCK % 6, pos=(CANMOD_X, CANMOD_Y),
-         rot=0, side="B", ref_pos=(CANMOD_X, CANMOD_Y + 14.9), sym="local:CANModule",
+    dict(ref="A2", value="SN65HVD230 CAN breakout (VP230), R2 removed", fp=SOCK % 6, pos=(CANMOD_X, CANMOD_Y + 12.7),   # module chip side up: pin 1 at the bottom
+         rot=180, side="B", ref_pos=(CANMOD_X, CANMOD_Y + 14.9), sym="local:CANModule",
          pins={"1": "+3V3", "2": "GND", "3": "CAN_TX", "4": "CAN_RX", "5": "CANH", "6": "CANL"},
          pinnames=["3V3", "GND", "CTX", "CRX", "CANH", "CANL"], label_side="right"),
     dict(ref="A3", value="Adafruit AirLift (4201)", fp=SOCK % 12, pos=(AIRLIFT_PIN1_X, AIRLIFT_Y), rot=90, side="B",
@@ -118,7 +118,7 @@ PARTS = [
          label_side="below"),
     dict(ref="J2", value="Display MSP4031, soldered in (14 pins)",
          fp="Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical",
-         pos=(DISP_HDR_X, DISP_HDR_PIN1_Y), rot=180, side="F", sym="Connector_Generic:Conn_01x14",
+         pos=(DISP_HDR_X, DISP_HDR_PIN1_Y), rot=0, side="F", sym="Connector_Generic:Conn_01x14",
          ref_pos=(9.6, 18.5), pins={"1": "+5V", "2": "GND", "3": "TFT_CS", "4": "TFT_RST", "5": "TFT_DC", "6": "MOSI",
                "7": "SCK", "8": "+5V"},
          pinnames=["VCC", "GND", "LCD_CS", "LCD_RST", "LCD_RS", "SDI", "SCK", "LED", "SDO",

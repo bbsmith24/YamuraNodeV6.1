@@ -6,11 +6,14 @@ conditioning, OBD-II transceiver, and so on).
 
 Status: **proposal, waiting for approval**. Nothing is laid out yet.
 
+**Note (2026-12-31):** the hub carrier mentioned below was the first hub design. It has been removed; the hub is now the
+single board [YamuraHubSB_T41](../YamuraHubSB_T41/README.md). The carrier is only in the YamuraHubV6.1 git history (`teensy41`, commit ab9da37).
+
 ## What the survey found
 
 | Source | Pins / parts it uses |
 |---|---|
-| Hub carrier rev C (`YamuraHubV6.1/hardware/YamuraHub_T41`) | 12 V in on J1 → D1 1N5822 → TVS 1.5KE20A → R-78E5.0 (5 V); Teensy's own 3V3 for the CAN board; 220 µF + 10 µF hold-up on 3V3 (SD hot-insert); Waveshare SN65HVD230 on a 4-pin socket (CAN3 30/31); 2 × DB9 male in parallel; 1.1 A PTC to DB9 pin 9. Box-specific: AirLift (SPI 11/12/13, CS 5, RST 6, BUSY 9), display (CS 15, DC 2, RST 4), buttons 16/17/18, LEDs 21/22, I2C2 24/25 spare |
+| Hub carrier rev C (removed) | 12 V in on J1 → D1 1N5822 → TVS 1.5KE20A → R-78E5.0 (5 V); Teensy's own 3V3 for the CAN board; 220 µF + 10 µF hold-up on 3V3 (SD hot-insert); Waveshare SN65HVD230 on a 4-pin socket (CAN3 30/31); 2 × DB9 male in parallel; 1.1 A PTC to DB9 pin 9. Box-specific: AirLift (SPI 11/12/13, CS 5, RST 6, BUSY 9), display (CS 15, DC 2, RST 4), buttons 16/17/18, LEDs 21/22, I2C2 24/25 spare |
 | YamuraNode_AD | A0-A7 = pins 14-21 (8 ports, analog or digital); LED 13 |
 | YamuraNode_Accel (IMU) | I2C 18/19 (MPU6050 / LSM9DS1); LED 13 |
 | YamuraNode_GPS | I2C 18/19 (u-blox); LEDs 13, 22 (`GNSS_CS 10` is defined but unused) |
@@ -74,14 +77,11 @@ Each box has two board-mounted DB9 females wired in parallel (bus in and bus out
 | 3, 6, shell | GND |
 | 9 | +12V bus |
 
-This is the hub rev C board's pinout. The others (1, 4, 5, 8) are not connected. A short from +12V to CAN can't damage the
+The others (1, 4, 5, 8) are not connected. A short from +12V to CAN can't damage the
 transceiver: the SN65HVD230 bus pins are rated −4 to +16 V.
 
 **Cables:** DB9 male to male, straight through, with pins 2, 3, 6, 7 and 9 all wired. **Never use a null-modem
 cable:** it swaps pins 2 and 3, which grounds CAN_L. Pin 9 carries 12 V, so don't plug the bus into a PC serial port.
-
-**Mixing with older boxes:** the pinout is the hub rev C board's, so no adapter is needed, only the right
-genders: rev C has DB9 males, so its cable is female at that end.
 
 ### Termination
 

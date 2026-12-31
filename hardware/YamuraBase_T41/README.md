@@ -1,12 +1,12 @@
-# YamuraLog base board, Teensy 4.1 (rev C)
+# YamuraLog base board, Teensy 4.1 (rev D)
 
 One base board for every node box (the hub has its own board, [YamuraHubSB_T41](../YamuraHubSB_T41/README.md)).
 It carries the parts every box shares; the box-specific parts go on a **daughter board** plugged into the 2x25 header J5. See
 [DESIGN.md](DESIGN.md) for the survey of the existing boards, the full J5 pin table (which box uses
 which pin) and the decisions behind the design.
 
-A 2-layer, all through-hole board, 99.5 × 68 mm (inside the board makers' cheap 100 × 100 mm size), built in KiCad 10 with the same scripted flow as
-the hub carrier (`YamuraHubV6.1/hardware/YamuraHub_T41`).
+A 2-layer, all through-hole board, 99.5 × 68 mm (inside the board makers' cheap 100 × 100 mm size), built in KiCad 10 from
+`gen/design.py`.
 
 | File | Contents |
 |---|---|
@@ -31,7 +31,7 @@ the box standoffs underneath.
 - **5 V:** U1 R-78E5.0-1.0 (1 A switcher), C2 47 µF + C3 100 nF. Feeds the Teensy VIN and J5.
 - **3.3 V:** U2 R-78E3.3-1.0 (1 A switcher), C4 47 µF + C5 100 nF. Feeds J5 and the CAN module.
   The Teensy's own 3.3 V (net +3V3_T) stays local, with C7 220 µF + C8 10 µF hold-up for
-  microSD hot-insert (hub rev C fix). It is not on J5.
+  microSD hot-insert. It is not on J5.
 - **CAN FD (A2):** 1x6 socket for the generic SN65HVD230 "VP230" breakout, pin order **3V3, GND,
   CTX, CRX, CANH, CANL**. FlexCAN_T4FD<CAN3> on Teensy pins 30 (CRX3) and 31 (CTX3).
   The module's body sits over the zone marked on the back fab layer, beside the socket; nothing tall is placed there.
@@ -68,7 +68,7 @@ plugs into the spare DB9 of the box at one end of the bus and feeds every box:
 
 - **The resistor matters:** the pigtail takes the DB9 a terminator plug would use, so it has to be that end's terminator
   too. The other end of the bus gets an ordinary terminator plug.
-- **Use only one.** Don't also power the bus from an older rev C hub, which feeds pin 9 from its own 12 V connector.
+- **Use only one.** Don't feed 12 V into pin 9 from a second place.
 - **The 3 A fuse protects the cables and the DB9 pins.** Don't fit a bigger one without checking the connectors' rating.
 - **Unplugging a cable mid-bus** cuts power to every box beyond it, so stop logging first.
 
@@ -82,9 +82,6 @@ read 60 Ω on any connector.
 
 **Cables:** DB9 male to male, straight through, with pins 2, 3, 6, 7 and 9 all wired. **Never use a null-modem
 cable:** it swaps pins 2 and 3, which grounds CAN_L. Pin 9 carries 12 V, so don't plug the bus into a PC serial port.
-
-**Mixing with older boxes:** the pinout is the hub rev C board's, so no adapter is needed, only the right
-genders: rev C has DB9 males, so its cable is female at that end.
 
 ## Daughter boards
 
@@ -109,8 +106,8 @@ Daughter design notes:
 ## Assembly notes
 - **Cut the Teensy's VUSB-VIN pad** on its underside.
 - **Remove R2 on the CAN module.**
-- **Mount the module** with its body over the marked zone beside A2 (either face of the module
-  works; the pin order on the socket is what matters).
+- **Mount the module** **chip side up**, with its body over the marked zone beside A2. Seen from the back, 3V3 is
+  the bottom pin. Up to rev C the socket was the other way round and only fitted a module chip side down.
 - **Solder J5 on the front,** everything else on the back.
 
 ## 3D models
@@ -131,7 +128,7 @@ Fab outputs: `fab/YamuraBase_T41_gerbers.zip` (Gerbers + Excellon drill) and
 footprint, not the module), the CAN module itself,
 DB9 jackscrews (4-40) for the box wall, DB9 males for cables and terminators, and M3 × 11 mm standoffs for the daughter. Renders and layer plots are in `docs/`.
 
-## Check results (rev C)
+## Check results (rev D)
 - **ERC:** 0 errors, 0 warnings.
 - **DRC with schematic parity:** 0 unconnected pads, 0 board/schematic mismatches, 0 errors.
 - **Remaining DRC warnings, not errors:**
@@ -139,6 +136,6 @@ DB9 jackscrews (4-40) for the box wall, DB9 males for cables and terminators, an
     J5 is on the front between the Teensy's rows, and its pin tails sit in the 8.5 mm gap under the socketed
     Teensy. The rule is set to warning in the project file.
   - 3 × *starved thermal*: GND pads with a partial pour connection; all are also connected by
-    tracks (same as the hub carrier).
-- **Not checked on hardware.** Before ordering, check the VP230 module's pin order against the
-  socket (3V3, GND, CTX, CRX, CANH, CANL) and that its body clears the parts beside it.
+    tracks.
+- **Not checked on hardware.** Before ordering, check that the VP230 module's body clears the
+  parts beside it. Its pin order (3V3, GND, CTX, CRX, CANH, CANL) was checked on the real module.

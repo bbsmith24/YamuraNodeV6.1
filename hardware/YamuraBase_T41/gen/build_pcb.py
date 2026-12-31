@@ -204,6 +204,7 @@ def main():
     x0, y0, x1, y1 = D.CANMOD_ZONE
     rect(pcbnew.B_Fab, x0, y0, x1, y1, 0.1)
     text(board, "CAN module body", (x0 + x1) / 2, y0 + 3.0, 0.8, pcbnew.B_Fab)
+    text(board, "CAN module: chip side up", (x0 + x1) / 2 + 1.0, y0 + 12.0, 0.8, B)
     # front: only the daughter header. Daughter reference outline (= board outline) on Dwgs.User
     rect(pcbnew.Dwgs_User, 0.5, 0.5, D.BOARD_W - 0.5, D.BOARD_H - 0.5, 0.1)
     text(board, "Daughter board reference outline (Dwgs.User): stacks 11 mm above on H1-H4", 40.0, 53.5, 1.0, pcbnew.Dwgs_User)

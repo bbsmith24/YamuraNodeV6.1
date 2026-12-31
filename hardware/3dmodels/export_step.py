@@ -31,10 +31,11 @@ HEADER50 = LIB % "Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x25_P2.54mm_Ver
 
 # board -> ref -> (keep the footprint's own models?, [(file, offset x, y(up), z, rotation x, y, z)])
 MODELS = {
+    # the CAN module model has pin 1 at the top; the sockets have it at the bottom (chip side up)
     "YamuraBase_T41": {
         "A1": (False, [(SOCKET24, (-7.62, 29.21, 0), (0, 0, 0)), (SOCKET24, (7.62, 29.21, 0), (0, 0, 0)),
                        (OURS % "Teensy41_board", (0, 0, 0), (0, 0, 0))]),
-        "A2": (True, [(OURS % "CANModule_VP230", (0, 0, 0), (0, 0, 0))]),
+        "A2": (True, [(OURS % "CANModule_VP230", (0, -12.7, 0), (0, 0, 180))]),
     },
     "YamuraADDaughter_T41": {
         # J1 is a front footprint but its header is on the underside: turned over about y
@@ -65,9 +66,10 @@ MODELS = {
     },
     "YamuraHubSB_T41": {
         "A1": (False, [(OURS % "Teensy41_LP", (0, 0, 0), (0, 0, 0))]),
-        "A2": (False, [(OURS % "CANModule_VP230_LP", (0, 0, 0), (0, 0, 0))]),
+        "A2": (False, [(OURS % "CANModule_VP230_LP", (0, -12.7, 0), (0, 0, 180))]),
         "A3": (False, [(OURS % "AirLift_4201_LP", (0, 0, 0), (0, 0, 0))]),
-        "J2": (False, [(OURS % "Display_MSP4031_soldered", (0, 0, 0), (0, 0, 0))]),
+        # the model was drawn for a header with pin 1 at the bottom; J2 has it at the top since rev M
+        "J2": (False, [(OURS % "Display_MSP4031_soldered", (0, -33.02, 0), (0, 0, 180))]),
         "F1": (False, [(OURS % "PTC_MF-R110_flat", (0, 0, 0), (0, 0, 0))]),
         # LEDs stand 4 mm off the board so their domes reach through the lid
         **{r: (False, [(LIB % "LED_THT.3dshapes/LED_D5.0mm", (0, 0, 4), (0, 0, 0))]) for r in ("D3", "D4")},

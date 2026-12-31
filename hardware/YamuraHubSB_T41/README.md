@@ -1,4 +1,4 @@
-# YamuraLog hub, single board (rev L)
+# YamuraLog hub, single board (rev M)
 
 The whole hub on one board, for the lowest box: Teensy 4.1, Adafruit AirLift, CAN FD transceiver, 5 V and
 3.3 V supplies, and the 4.0" display, soldered in. It replaces the
@@ -66,7 +66,6 @@ to the box wall.
 - **CAN:** FlexCAN_T4FD<CAN3>, pins 30/31. No termination on the board: use external 120 Ω plugs (DB9 male, 120 Ω
   from pin 2 to pin 7). Cables are DB9 male to male, straight through, pins 2, 3, 6, 7 and 9 wired; **never null-modem**.
   See the [base board's README](../YamuraBase_T41/README.md#termination).
-- **Dropped from the older hub carrier:** its spare I2C/GPS header (D24/D25), which the firmware doesn't use.
 
 ## Order as well as the BOM
 
@@ -102,20 +101,20 @@ to the box wall.
 ## Check before ordering
 
 1. **AirLift:** pin order VIN, 3Vo, GND, SCK, MISO, MOSI, CS, BUSY, RST, GP0, RXI, TXO, on the edge opposite the antenna.
-2. **Display:** header 2.0 mm in from the left short edge, centred, pin 1 (VCC) nearest the bottom edge, front view.
-3. **CAN module:** 3V3, GND, CTX, CRX, CANH, CANL, body within the outline on B.Fab.
+2. **Display:** header 2.0 mm in from the left short edge, centred, pin 1 (VCC) nearest the **top** edge, front view (LCD wiki MSP4031
+   size drawing). Up to rev L this board had it reversed. Check your display: VCC is printed beside pin 1 on its back.
+3. **CAN module:** 3V3, GND, CTX, CRX, CANH, CANL (checked on the real module). Fit it **chip side up**, body within the
+   outline on B.Fab: seen from the back, 3V3 is the bottom pin.
 4. **Sockets:** the heights here assume 5.0 mm sockets plus a 2.5 mm pin strip. Measure what you buy.
 5. **Display pin length and gap:** the pins must reach through this board at a 5 mm gap. That takes about 7.5 mm of pin
    below the display's PCB, counting the plastic strip; about 8.5 mm is assumed. Use 4 mm standoffs if they're short, as
    long as the parts on the display's back clear the trimmed leads.
 
-## Check results (rev L)
+## Check results (rev M)
 
 - **ERC:** 0 errors, 0 warnings.
-- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Six warnings: GND pads (A3, U2, A1, C4) with a
-  partial pour connection, and two pin labels that touch a pad or an outline.
-- Teensy nets compared with the hub carrier rev C: the same, apart from the dropped I2C pins and the renamed 3.3 V net.
-  Display hole positions and pinout are the same as the earlier hub daughter board's.
+- **DRC with schematic parity:** 0 errors, 0 unconnected, 0 mismatches. Five warnings: three pin labels that touch a pad or an outline, and two
+  GND pads with a partial pour connection.
 - **Not built or checked against real parts.**
 
 ## Regenerating

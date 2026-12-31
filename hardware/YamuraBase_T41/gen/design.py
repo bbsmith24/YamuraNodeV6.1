@@ -19,7 +19,7 @@ BOARD_W, BOARD_H = 99.5, 68.0             # under 100 x 100 mm: the board makers
 # Mounting holes, shared with the daughter: box - standoff - base - 11 mm standoff - daughter.
 HOLE_PITCH_X, HOLE_PITCH_Y = 92.5, 54.88
 TITLE = "YamuraLog base board - Teensy 4.1"
-REV = "C"                         # C: 9.5 mm narrower (right side); B: DB9 females for the bus, all power from the bus
+REV = "D"                         # D: CAN module socket A2 turned round for a module fitted chip side up; C: 9.5 mm narrower (right side); B: DB9 females for the bus, all power from the bus
 NAME = "YamuraBase_T41"          # KiCad project name
 LIB = "YamuraBase"               # project symbol / footprint library name
 
@@ -103,7 +103,8 @@ PARTS = [
          fp="Connector_PinSocket_2.54mm:PinSocket_2x25_P2.54mm_Vertical", pos=J5_POS, rot=0, side="F",
          ref_pos=(TEENSY_X, 66.9), sym="local:DaughterHeader", pins=HDR_NETS),
     dict(ref="A2", value="SN65HVD230 CAN breakout (VP230), R2 removed",
-         fp="Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical", pos=(27.0, 33.0), rot=0, side="B",
+         fp="Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical", pos=(27.0, 45.7), rot=180,   # module chip side up: pin 1 at the bottom
+         side="B",
          ref_pos=(27.0, 30.0), sym="local:CANModule",
          pins={"1": "+3V3", "2": "GND", "3": "CAN_TX", "4": "CAN_RX", "5": "CANH", "6": "CANL"},
          pinnames=["3V3", "GND", "CTX", "CRX", "CANH", "CANL"], label_side="left"),

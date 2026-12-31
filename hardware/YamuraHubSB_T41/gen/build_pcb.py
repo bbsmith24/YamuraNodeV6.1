@@ -208,6 +208,7 @@ def main():
     text(board, "12 V in on J3 or J4 pin 9", 28.0, 68.5, 0.8, B)
     text(board, "J3/J4: 2 CANL  7 CANH  3,6 GND  9 +12V", 28.0, 70.5, 0.8, B)
     text(board, "CAN module", 49.3, 45.0, 0.9, B)
+    text(board, "chip side up", 49.3, 46.8, 0.8, B)
     text(board, "AirLift", 26.7, 18.0, 1.0, B)
     text(board, "fold flat", 63.6, 27.0, 0.8, B)
     kx0, ky0, kx1, ky1 = D.KEEPOUTS[0]
