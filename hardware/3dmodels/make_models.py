@@ -38,6 +38,25 @@ MODELS = {
     ],
     # Molex Micro-Fit 3.0 43650-0300: outline from the KiCad footprint, height approx
     "MicroFit_43650_3": [("Micro-Fit 3-pin header", -3.325, -8.92, 0, 9.325, 0.98, 7.0, BLACK)],
+    # SparkFun GPS-RTK-SMA breakout, 43.18 mm square (SparkFun's drawing), on 8.5 mm sockets. Origin = its top-left
+    # corner, SMA at the bottom. Part heights approx.
+    "GPS_RTK_SMA": [
+        ("GPS socket L", 0.0, 12.7, 0, 2.54, 38.1, SOCKET_H, BLACK), ("GPS socket R", 40.64, 12.7, 0, 43.18, 35.56, SOCKET_H, BLACK),
+        ("GPS pin strip L", 0.0, 12.7, SOCKET_H, 2.54, 38.1, SEAT, BLACK), ("GPS pin strip R", 40.64, 12.7, SOCKET_H, 43.18, 35.56, SEAT, BLACK),
+        ("GPS breakout PCB", 0, 0, SEAT, 43.18, 43.18, SEAT + T, RED),
+        ("ZED-F9P", 10.6, 17.0, SEAT + T, 32.6, 34.0, SEAT + T + 2.4, SILVER),
+        ("GPS USB-C", 8.4, -1.5, SEAT + T, 17.4, 6.0, SEAT + T + 3.3, SILVER),
+        ("GPS SMA body", 16.25, 38.7, SEAT - 2.4, 22.6, 43.2, SEAT + T + 2.4, YELLOW),
+        ("GPS SMA barrel", 16.25, 43.2, SEAT - 2.4, 22.6, 50.9, SEAT + T + 2.4, YELLOW),
+    ],
+    # Seeed XIAO, 21 x 17.8 mm, on 8.5 mm sockets. Origin = centre, USB at the top.
+    "XIAO": [
+        ("XIAO socket L", -8.89, -8.89, 0, -6.35, 8.89, SOCKET_H, BLACK), ("XIAO socket R", 6.35, -8.89, 0, 8.89, 8.89, SOCKET_H, BLACK),
+        ("XIAO pin strip L", -8.89, -8.89, SOCKET_H, -6.35, 8.89, SEAT, BLACK), ("XIAO pin strip R", 6.35, -8.89, SOCKET_H, 8.89, 8.89, SEAT, BLACK),
+        ("XIAO PCB", -8.9, -10.5, SEAT, 8.9, 10.5, SEAT + 1.0, BLACK),
+        ("XIAO USB-C", -4.5, -11.7, SEAT + 1.0, 4.5, -4.3, SEAT + 4.3, SILVER),
+        ("ESP32 shield", -5.5, -3.0, SEAT + 1.0, 5.5, 8.0, SEAT + 2.8, SILVER),
+    ],
     # Cable plug on the DB9 (KiCad has a model of the DB9 itself), outside a 2 mm box wall (approx).
     "DB9_plug": [("DB9 cable plug (outside the box)", -21.54, 13.0, -1.3, 10.46, 53.0, 14.0, GREY)],
     # AirLift 4201, 33.0 x 31.8 mm, flat on the daughter's underside: local +x = board -x

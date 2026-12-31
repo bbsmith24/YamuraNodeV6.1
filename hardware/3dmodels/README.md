@@ -13,6 +13,8 @@ envelopes, not accurate models.
 | PTC MF-R110 (F1) | Bourns: 8.9 wide × 14.0 long × 3.0 mm thick, folded flat (hub only) |
 | AirLift | Adafruit outline 33.0 × 31.8 mm; ESP32 position estimated |
 | Teensy 4.1 | 61 × 17.8 mm outline; USB, SD slot and chip positions estimated |
+| GPS-RTK-SMA breakout | SparkFun drawing: 43.18 mm square, pins and antenna connector; **part heights estimated** |
+| XIAO | KiCad footprint: 21 × 17.8 mm, USB; **heights estimated** |
 | CAN module | the zone reserved for it in the base design; **measure yours** |
 | Micro-Fit header (A/D board) | outline from the KiCad footprint; **7 mm height estimated** |
 | DB9 cable plug | 32 × 15 × 40 mm outside a 2 mm box wall, **estimated**; the DB9 itself is KiCad's model |

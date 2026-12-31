@@ -5,6 +5,7 @@ Run with KiCad's python, after make_models.py:
 Writes, in hardware/step/:
     YamuraBase_T41.step                               the base board with its parts
     YamuraADDaughter_T41.step                         the A/D node's daughter with its parts
+    YamuraGPSRTKDaughter_T41.step                     the GPS-RTK node's daughter with its modules
     YamuraHubSB_T41.step                              the single-board hub with its parts and display
     YamuraHubSB_box.step                              the same + display standoffs and plugs (for the box)
 Origin of all: the board's top-left corner z = 0 at the board's back.
@@ -35,6 +36,11 @@ MODELS = {
         # J1 is a front footprint but its header is on the underside: turned over about y
         "J1": (False, [(HEADER50, (84.77, -3.81, -1.6), (0, 180, 0))]),
         **{"J1%d" % n: (False, [(OURS % "MicroFit_43650_3", (0, 0, 0), (0, 0, 0))]) for n in range(8)},
+    },
+    "YamuraGPSRTKDaughter_T41": {
+        "J1": (False, [(HEADER50, (84.77, -3.81, -1.6), (0, 180, 0))]),
+        "A1": (False, [(OURS % "GPS_RTK_SMA", (0, 0, 0), (0, 0, 0))]),
+        "A2": (False, [(OURS % "XIAO", (0, 0, 0), (0, 0, 0))]),
     },
     "YamuraHubSB_T41": {
         "A1": (False, [(OURS % "Teensy41_LP", (0, 0, 0), (0, 0, 0))]),

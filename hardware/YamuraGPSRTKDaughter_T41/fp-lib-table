@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "YamuraGPSRTK")(type "KiCad")(uri "${KIPRJMOD}/YamuraGPSRTK.pretty")(options "")(descr "YamuraLog GPS-RTK daughter project footprints"))
+)
