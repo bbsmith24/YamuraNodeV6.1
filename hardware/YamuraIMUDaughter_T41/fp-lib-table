@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "YamuraIMU")(type "KiCad")(uri "${KIPRJMOD}/YamuraIMU.pretty")(options "")(descr "YamuraLog IMU daughter project footprints"))
+)

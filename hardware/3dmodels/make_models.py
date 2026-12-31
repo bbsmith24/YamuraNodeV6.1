@@ -49,6 +49,13 @@ MODELS = {
         ("GPS SMA body", 16.25, 38.7, SEAT - 2.4, 22.6, 43.2, SEAT + T + 2.4, YELLOW),
         ("GPS SMA barrel", 16.25, 43.2, SEAT - 2.4, 22.6, 50.9, SEAT + T + 2.4, YELLOW),
     ],
+    # Adafruit 4502 IMU breakout, 25.4 x 17.78 mm, soldered on pin headers. Origin = its top-left corner. Heights approx.
+    "IMU_4502": [
+        ("IMU pin strip, 9", 1.27, 13.97, 0, 24.13, 16.51, SPACER_H, BLACK), ("IMU pin strip, 5", 6.35, 1.27, 0, 19.05, 3.81, SPACER_H, BLACK),
+        ("IMU breakout PCB", 0, 0, SPACER_H, 25.4, 17.78, SPACER_H + T, BLACK),
+        ("STEMMA QT L", 0.2, 6.2, SPACER_H + T, 4.7, 12.4, SPACER_H + T + 3.0, GREY), ("STEMMA QT R", 20.7, 6.2, SPACER_H + T, 25.2, 12.4, SPACER_H + T + 3.0, GREY),
+        ("ISM330DHCX", 11.2, 7.6, SPACER_H + T, 14.2, 10.1, SPACER_H + T + 0.9, SILVER),
+    ],
     # Seeed XIAO, 21 x 17.8 mm, on 8.5 mm sockets. Origin = centre, USB at the top.
     "XIAO": [
         ("XIAO socket L", -8.89, -8.89, 0, -6.35, 8.89, SOCKET_H, BLACK), ("XIAO socket R", 6.35, -8.89, 0, 8.89, 8.89, SOCKET_H, BLACK),

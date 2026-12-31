@@ -14,6 +14,7 @@ envelopes, not accurate models.
 | AirLift | Adafruit outline 33.0 × 31.8 mm; ESP32 position estimated |
 | Teensy 4.1 | 61 × 17.8 mm outline; USB, SD slot and chip positions estimated |
 | GPS-RTK-SMA breakout | SparkFun drawing: 43.18 mm square, pins and antenna connector; **part heights estimated** |
+| Adafruit 4502 IMU | Adafruit board file: 25.4 × 17.78 mm; **part heights estimated** |
 | XIAO | KiCad footprint: 21 × 17.8 mm, USB; **heights estimated** |
 | CAN module | the zone reserved for it in the base design; **measure yours** |
 | Micro-Fit header (A/D board) | outline from the KiCad footprint; **7 mm height estimated** |

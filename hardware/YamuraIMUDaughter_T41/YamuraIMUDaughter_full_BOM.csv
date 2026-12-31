@@ -1,0 +1,14 @@
+Group,Qty,Part,Part number / spec,Board refs,Where / notes
+PCB,1,"IMU daughter board, 99.5 x 68 mm, 2 layers, 1.6 mm",fab/YamuraIMUDaughter_T41_gerbers.zip,,Fabricators usually sell 5 or more
+Modules,1,"Adafruit ISM330DHCX 6-axis IMU breakout",Adafruit 4502,A1,"Soldered in, not socketed"
+Semiconductors,1,"LED 3 mm, green",,D1,Status
+Resistors,1,10 ohm 1/4 W axial,,R1,
+Resistors,2,4.7 k 1/4 W axial,,"R2, R3",1% or 5%
+Resistors,1,1 k 1/4 W axial,,R4,
+Capacitors,1,"10 uF X7R ceramic, radial, 10 V or more",5 mm pitch,C1,Same part as the base board's C8
+Capacitors,1,"100 nF ceramic disc, 50 V",5 mm pitch,C2,
+Board connectors,1,"Male pin header 2x25, 2.54 mm",,J1,"On the underside, into the base board's J5"
+Board connectors,1,"Male pin strip, 2.54 mm: 9 + 5 pins",,A1,Usually comes with the breakout
+Hardware,4,"M3 standoff, 11 mm, female-female",,,Base board to this board. Also on the base board's list: buy one set
+Hardware,4,"M3 screw, 6 mm",,,Top of the standoffs. The base board's box standoffs hold the bottom
+Hardware,2,"M2.5 x 10 screw and nut, nylon, with 2.5 mm spacer",,A1,Optional: extra support for the breakout
