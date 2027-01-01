@@ -43,7 +43,7 @@ scripted flow (`gen/design.py` → schematic → netlist → board → grid rout
 | CAN3 | 1x6 socket for the generic SN65HVD230 "VP230" breakout: **3V3, GND, CTX, CRX, CANH, CANL** (2.54 mm) | the user's modules (photo 2026-12-20); CANH/CANL go straight through the socket, no flying wires. The module's **R2 (next to CANH/CANL) is its 120 Ω terminator: remove it** |
 | Termination | **none on the board**: external DB9 terminator plug | see Termination below |
 | CAN bus | J3, J4 right-angle DB9 females, in parallel (pass-through) | soldered to the board, through the box wall (see CAN bus connectors below) |
-| Power LED | 3 mm LED + 1 k on +5V | optional, shows the box is powered |
+| Power LED | none | removed in rev E: the box is closed |
 | Daughter header | J5 2x25, 2.54 mm | see the pinout table below |
 | Mounting | 4 × M3 on a 92.5 × 54.88 mm pattern; board 99.5 × 68 mm (rev C) | shared by the box standoffs (below) and the daughter standoffs (above) |
 
@@ -189,12 +189,12 @@ Ten node types need eight daughter designs, each fitted only with the parts its 
 | Daughter (proposed) | Nodes | On the daughter | Teensy pins |
 |---|---|---|---|
 | **GPS-RTK** ([YamuraGPSRTKDaughter_T41](../YamuraGPSRTKDaughter_T41/README.md), designed 2026-12-30) | GPSRTK | SparkFun GPS-RTK-SMA breakout (ZED-F9P), Seeed XIAO ESP32-S3, 1 k in series on the data lines, two LEDs | I2C 18/19, Serial2 7/8, PPS 9, LEDs 13/22 |
-| **IMU** ([YamuraIMUDaughter_T41](../YamuraIMUDaughter_T41/README.md), designed 2026-12-30) | Accel | Adafruit 4502 (ISM330DHCX) soldered in, 3.3 V filter, I2C pull-ups, LED | I2C 18/19, INT1 2, LED 13 |
-| **GPS** ([YamuraGPSDaughter_T41](../YamuraGPSDaughter_T41/README.md), designed 2026-12-30) | GPS | SparkFun GPS-15193 breakout (ZOE-M8Q), 3.3 V filter, two LEDs, U.FL to SMA cable | I2C 18/19, PPS 9, LEDs 13/22 |
+| **IMU** ([YamuraIMUDaughter_T41](../YamuraIMUDaughter_T41/README.md), designed 2026-12-30) | Accel | Adafruit 4502 (ISM330DHCX) soldered in, 3.3 V filter, I2C pull-ups | I2C 18/19, INT1 2 |
+| **GPS** ([YamuraGPSDaughter_T41](../YamuraGPSDaughter_T41/README.md), designed 2026-12-30) | GPS | SparkFun GPS-15193 breakout (ZOE-M8Q), 3.3 V filter, GPS LED, U.FL to SMA cable | I2C 18/19, PPS 9, LED 22 |
 | **Sensor** | IRTire, BT | I2C connector + pull-ups, sensor mounting, ESP32 socket (BT) with 1 k in series on the data lines, status LED outputs | I2C 18/19, Serial2 7/8, ESP32 EN 2, LEDs 13/22 |
-| **A/D** ([YamuraADDaughter_T41](../YamuraADDaughter_T41/README.md), designed) | AD | 8 analog/digital inputs; jumpers per port for sensor supply (3.3/5/12 V), range and pull-up | 14-21, LED 13 |
+| **A/D** ([YamuraADDaughter_T41](../YamuraADDaughter_T41/README.md), designed) | AD | 8 analog/digital inputs; jumpers per port for sensor supply (3.3/5/12 V), range and pull-up | 14-21 |
 | **Wheel speed** ([YamuraSpeedDaughter_T41](../YamuraSpeedDaughter_T41/README.md), designed 2026-12-30) | Speed | 4 hall sensor inputs on the A/D daughter's connectors, 5/12 V supply jumper, 74HC14, target LEDs, node ID jumpers | 5-8, 1/2/3 |
-| **RPM** ([YamuraRPMDaughter_T41](../YamuraRPMDaughter_T41/README.md), designed 2026-12-30) | RPM | Buffered H11L1 tach input, shift light transistor and fused 12 V, status LED | 5, 9, LED 13 |
+| **RPM** ([YamuraRPMDaughter_T41](../YamuraRPMDaughter_T41/README.md), designed 2026-12-30) | RPM | Buffered H11L1 tach input, shift light transistor and fused 12 V | 5, 9 |
 | **OBD-II** | OBDII | second SN65HVD230 module (terminator removed), connector to the car's CAN | CAN1 22/23 |
 | none | Analyze | base board alone | - |
 

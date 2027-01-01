@@ -1,4 +1,4 @@
-# YamuraLog RPM daughter board (rev A)
+# YamuraLog RPM daughter board (rev B)
 
 Reads engine RPM from the car's tachometer wire and drives a shift light. Stacks on the [base board](../YamuraBase_T41/README.md).
 
@@ -18,7 +18,7 @@ Seen from the top, left to right: tach reads **GND TACH --**, the light reads **
 |---|---|
 | 5 | tach, falling edge |
 | 9 | shift light, high = on |
-| 13 | D1, green: tach pulses arriving |
+| 13 | not connected here; the Teensy's own LED is on while tach pulses arrive |
 
 ## Tach wire
 
@@ -73,7 +73,7 @@ real parts before cutting. The openings aren't sealed.
 
 ## Check before ordering
 
-1. **Transistor pinouts**, flat side facing you, left to right: 2N7000 S G D, BC337 C B E. Some makers differ, and substitutes such as the 2N2222
+1. **Transistor pinouts**, flat side facing you, left to right: 2N7000 S G D, BC337 C B E (buy Diotec's **BC337-40BK**, still in production; its datasheet agrees). Some makers differ, and substitutes such as the 2N2222
    or BS170 often do.
 2. The Micro-Fit parts, the MF-R025's size and the H11L1's pinout against the makers' datasheets.
 3. The daughter's underside clears the base's front parts at 11 mm: trim both boards' leads.
@@ -84,8 +84,9 @@ real parts before cutting. The openings aren't sealed.
 finished board), ERC and DRC. It discards hand edits made in KiCad. The routing can differ a little from run to run, so read the DRC result
 each time; if it warns about a GND pad's pour connection, run it again. Then export the gerbers again. STEP model: `../step/YamuraRPMDaughter_T41.step`.
 
-## Check results (rev A)
+## Check results (rev B)
 
 - **ERC:** 0. **DRC with schematic parity:** 0 errors, 0 warnings, 0 unconnected pads, 0 mismatches.
 - The header, its signals and the mounting holes line up with base board rev C.
+- Rev B only removes the status LED. The Teensy's own LED, also on pin 13, shows the node's status; it can only be seen with the box open.
 - Not built or tested.

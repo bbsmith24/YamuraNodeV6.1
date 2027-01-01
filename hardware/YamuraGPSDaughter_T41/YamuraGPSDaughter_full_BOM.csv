@@ -3,10 +3,9 @@ PCB,1,"GPS daughter board, 99.5 x 68 mm, 2 layers, 1.6 mm",fab/YamuraGPSDaughter
 Modules,1,"SparkFun GPS breakout, ZOE-M8Q (Qwiic)",SparkFun GPS-15193,A1,The U.FL version. SAM-M8Q versions don't fit
 Antenna,1,"U.FL to SMA female cable, 100 mm, bulkhead","SparkFun WRL-09145 or similar",,Box wall to the breakout. Check that its SMA has a panel nut
 Antenna,1,"Active GPS antenna, L1, SMA male","SparkFun GPS-14986 (magnetic, 3 m) or similar",,"Outside the car, clear view of the sky"
-Semiconductors,1,"LED 3 mm, yellow",,D1,Status
 Semiconductors,1,"LED 3 mm, green",,D2,GPS
 Resistors,1,2.2 ohm 1/4 W axial,,R1,
-Resistors,3,1 k 1/4 W axial,,"R2, R3, R4",1% or 5%
+Resistors,2,1 k 1/4 W axial,,"R2, R4",1% or 5%
 Capacitors,1,"10 uF X7R ceramic, radial, 10 V or more",5 mm pitch,C1,Same part as the base board's C8
 Capacitors,1,"100 nF ceramic disc, 50 V",5 mm pitch,C2,
 Board connectors,1,"Male pin header 2x25, 2.54 mm",,J1,"On the underside, into the base board's J5"

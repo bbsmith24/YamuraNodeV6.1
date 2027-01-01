@@ -1,4 +1,4 @@
-# YamuraLog base board, Teensy 4.1 (rev D)
+# YamuraLog base board, Teensy 4.1 (rev E)
 
 One base board for every node box (the hub has its own board, [YamuraHubSB_T41](../YamuraHubSB_T41/README.md)).
 It carries the parts every box shares; the box-specific parts go on a **daughter board** plugged into the 2x25 header J5. See
@@ -50,7 +50,7 @@ the box standoffs underneath.
 - **Height:** nothing on the back is taller than the socketed Teensy, about 16 mm (socket 8.5, pin strip 2.5,
   board 1.6, USB 3). The DB9s are 12.5 mm.
 
-- **Power LED (D4, R1)** on +5V.
+- **No power LED:** the box is closed. (Removed in rev E.)
 - **J5 daughter header:** header pin = **Teensy pin + 7** for Teensy pins 0-29, **+ 5** for 32-41.
   Pin 1 +12V, 2/3/6/49/50 GND, 4/5 +5V, 47/48 +3V3. All signals are 3.3 V logic, not 5 V tolerant.
   Full table in DESIGN.md.
@@ -128,14 +128,13 @@ Fab outputs: `fab/YamuraBase_T41_gerbers.zip` (Gerbers + Excellon drill) and
 footprint, not the module), the CAN module itself,
 DB9 jackscrews (4-40) for the box wall, DB9 males for cables and terminators, and M3 × 11 mm standoffs for the daughter. Renders and layer plots are in `docs/`.
 
-## Check results (rev D)
+## Check results (rev E)
 - **ERC:** 0 errors, 0 warnings.
 - **DRC with schematic parity:** 0 unconnected pads, 0 board/schematic mismatches, 0 errors.
 - **Remaining DRC warnings, not errors:**
   - 50 × *PTH inside courtyard*: J5's pins sit inside the Teensy's courtyard. That's deliberate:
     J5 is on the front between the Teensy's rows, and its pin tails sit in the 8.5 mm gap under the socketed
     Teensy. The rule is set to warning in the project file.
-  - 3 × *starved thermal*: GND pads with a partial pour connection; all are also connected by
-    tracks.
+  - 1 × *starved thermal*: a GND pad with a partial pour connection; a track connects it too.
 - **Not checked on hardware.** Before ordering, check that the VP230 module's body clears the
   parts beside it. Its pin order (3V3, GND, CTX, CRX, CANH, CANL) was checked on the real module.

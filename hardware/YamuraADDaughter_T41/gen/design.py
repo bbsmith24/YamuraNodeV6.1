@@ -18,7 +18,7 @@ Eight identical ports (YamuraNode_AD ports 0-7 = Teensy pins 14-21). For each po
 
 BOARD_W, BOARD_H = 99.5, 68.0            # same outline and holes as the base board; under 100 x 100 mm
 TITLE = "YamuraLog A/D daughter - 8 ports, 3.3/5/12 V sensors"
-REV = "C"                               # C: 27.5 mm narrower, same size as the base; B: right-angle Micro-Fit sensor connectors through the box walls
+REV = "D"                               # D: status LED removed; C: 27.5 mm narrower, same size as the base; B: right-angle Micro-Fit sensor connectors through the box walls
 NAME = "YamuraADDaughter_T41"
 LIB = "YamuraADD"
 PORTS = 8
@@ -36,7 +36,7 @@ POWER_NETS = ["+12V", "+5V", "+3V3"]
 
 def hp(teensy): return str(teensy + 7)
 HDR_NETS = {"1": "+12V", "2": "GND", "3": "GND", "6": "GND", "49": "GND", "50": "GND", "4": "+5V", "5": "+5V",
-            "47": "+3V3", "48": "+3V3", hp(13): "LED_DRV"}
+            "47": "+3V3", "48": "+3V3"}
 for _n in range(PORTS): HDR_NETS[hp(14 + _n)] = "AD%d" % _n
 
 ALT = {0: "RX1/CRX2/CS1", 1: "TX1/CTX2/MISO1", 7: "RX2", 8: "TX2", 10: "CS", 11: "MOSI", 12: "MISO",
@@ -124,10 +124,6 @@ PARTS += [
          pins={"1": "+3V3", "2": "GND"}),
     dict(ref="C2", value="100nF", fp=DISC, pos=(71.2, 34.0), rot=0, side="F", ref_pos=(73.7, 34.0), sym="Device:C",
          pins={"1": "+3V3", "2": "GND"}),
-    dict(ref="R1", value="1k", fp=R_7, pos=(88.9, 25.0), rot=0, side="F", ref_pos=(92.7, 25.0), sym="Device:R",
-         pins={"1": "LED_DRV", "2": "LED_A"}),
-    dict(ref="D1", value="Status (green)", fp="LED_THT:LED_D3.0mm", pos=(91.5, 30.0), rot=0, side="F", ref_pos=(96.1, 30.0),
-         sym="Device:LED", pins={"2": "LED_A", "1": "GND"}),
 ]
 KEEPOUTS = []
 

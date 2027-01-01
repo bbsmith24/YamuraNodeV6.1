@@ -1,4 +1,4 @@
-# YamuraLog A/D daughter board (rev C)
+# YamuraLog A/D daughter board (rev D)
 
 Eight analog/digital inputs for the A/D node, stacked on the [base board](../YamuraBase_T41/README.md). Each port
 powers its sensor from the node and takes a **3.3 V, 5 V or 12 V** signal, set by jumpers.
@@ -115,8 +115,9 @@ real parts before cutting**. Bending the fuses over could save about 3-4 mm of h
 `sh gen/build.sh` in Git Bash, from this folder: schematic, netlist, board, routing, `gen/check_ports.py` (traces every
 port in the finished board), ERC and DRC. It discards hand edits made in KiCad. STEP model: `../step/YamuraADDaughter_T41.step`.
 
-## Check results (rev C)
+## Check results (rev D)
 
 - **ERC:** 0. **DRC with schematic parity:** 0 errors, 0 unconnected pads, 0 mismatches.
 - **DRC warnings:** two GND pads with a thin or partial pour connection; tracks connect them too.
+- Rev D only removes the status LED (D1, R1). The Teensy's own LED, also on pin 13, shows the node's status; it can only be seen with the box open.
 - Not built or tested.

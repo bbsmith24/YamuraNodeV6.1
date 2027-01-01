@@ -1,10 +1,9 @@
 Group,Qty,Part,Part number / spec,Board refs,Where / notes
 Semiconductors,2,"MCP6004-I/P quad op-amp, DIP-14",Microchip MCP6004-I/P,"U1, U2","Rail-to-rail, 3.3 V supply. Don't substitute an LM324"
-Semiconductors,1,"LED 3 mm, green",,D1,Status
 Resistors,8,100 k 1% 1/4 W axial,,"R101, R111, R121, R131, R141, R151, R161, R171",Must be 1%
 Resistors,8,150 k 1% 1/4 W axial,,"R102, R112, R122, R132, R142, R152, R162, R172",Must be 1%
 Resistors,8,24 k 1% 1/4 W axial,,"R103, R113, R123, R133, R143, R153, R163, R173",Must be 1%
-Resistors,9,1 k 1/4 W axial,,"R104, R114, R124, R134, R144, R154, R164, R174, R1",1% or 5%
+Resistors,8,1 k 1/4 W axial,,"R104, R114, R124, R134, R144, R154, R164, R174",1% or 5%
 Resistors,8,4.7 k 1/4 W axial,,"R105, R115, R125, R135, R145, R155, R165, R175",1% or 5%
 Capacitors,8,"10 nF ceramic disc, 50 V, 5 mm lead spacing",,"C101, C111, C121, C131, C141, C151, C161, C171",
 Capacitors,2,"100 nF ceramic disc, 50 V, 5 mm lead spacing",,"C1, C2",

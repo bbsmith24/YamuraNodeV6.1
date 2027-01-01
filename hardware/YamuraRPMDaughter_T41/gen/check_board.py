@@ -20,5 +20,5 @@ assert through("R4", net("U1", 4)) == "+3V3" and through("R5", net("U1", 4)) == 
 assert through("F1", net("J11", 1)) == "+12V" and net("Q2", 1) == net("J11", 2) and net("Q2", 3) == "GND"
 assert through("R6", teensy(9)) == net("Q2", 2) and through("R7", net("Q2", 2)) == "GND"
 assert net("D3", 1) == net("J11", 1) and net("D3", 2) == net("J11", 2)
-assert through("R8", teensy(13)) == net("D1", 2) and net("D1", 1) == "GND"
+assert free("J1", 13 + 7) and b.FindFootprintByReference("D1") is None      # no status LED
 print("RPM daughter OK: tach goes through the buffer and opto to Teensy 5, the shift light hangs off Teensy 9")

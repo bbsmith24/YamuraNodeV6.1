@@ -15,7 +15,7 @@ Shift light (Teensy pin 9): BC337 switches the light's ground; its 12 V comes th
 
 BOARD_W, BOARD_H = 99.5, 68.0            # same outline and holes as the base board
 TITLE = "YamuraLog RPM daughter - tach input and shift light"
-REV = "A"
+REV = "B"                               # B: status LED removed (the Teensy's own LED shows the same)
 NAME = "YamuraRPMDaughter_T41"
 LIB = "YamuraRPM"
 
@@ -31,7 +31,7 @@ POWER_NETS = ["+12V", "+3V3"]
 
 def hp(teensy): return str(teensy + 7)
 HDR_NETS = {"1": "+12V", "2": "GND", "3": "GND", "6": "GND", "49": "GND", "50": "GND", "47": "+3V3", "48": "+3V3",
-            hp(5): "T5_TACH", hp(9): "T9_SHIFT", hp(13): "LED_STATUS"}
+            hp(5): "T5_TACH", hp(9): "T9_SHIFT"}
 
 ALT = {0: "RX1/CRX2/CS1", 1: "TX1/CTX2/MISO1", 7: "RX2", 8: "TX2", 10: "CS", 11: "MOSI", 12: "MISO",
        13: "SCK/LED", 14: "A0/TX3", 15: "A1/RX3", 16: "A2/RX4/SCL1", 17: "A3/TX4/SDA1", 18: "A4/SDA",
@@ -96,13 +96,9 @@ vert("D3", "1N4007", DO41, LX + 13.2, 12.5, "Device:D", {"1": "LIGHT_12V", "2": 
 to92("Q2", "BC337-40", "Transistor_BJT:Q_NPN_CBE", LX + 2.5, y(16.0), {"1": "LIGHT_SW", "2": "SHIFT_B", "3": "GND"})
 horiz("R6", "680", LX - 0.5, y(25.0), {"1": "SHIFT_B", "2": "T9_SHIFT"})
 vert("R7", "10k", R_7, LX + 9.0, 13.0, "Device:R", {"1": "GND", "2": "SHIFT_B"}, 7.62)
-# status LED, same place as on the other daughters
-horiz("R8", "1k", 88.9, 25.0, {"1": "LED_STATUS", "2": "LED_A"})
-PARTS.append(dict(ref="D1", value="Status (green)", fp="LED_THT:LED_D3.0mm", pos=(91.5, 30.0), rot=0, side="F", ref_pos=(96.1, 30.0), ref_size=0.8,
-                  sym="Device:LED", pins={"1": "GND", "2": "LED_A"}))
 
 SILK = [("TACH", TX + 7.5, y(10.2), 1.2, 0), ("SHIFT LIGHT", LX + 6.5, y(10.2), 1.2, 0),       # (text, x, y, size, angle)
-        ("YamuraLog", 92.8, 13.0, 1.0, 0), ("RPM", 92.8, 15.2, 1.0, 0), ("rev " + REV, 92.8, 17.4, 1.0, 0), ("STATUS", 92.8, 33.2, 0.8, 0),
+        ("YamuraLog", 92.8, 13.0, 1.0, 0), ("RPM", 92.8, 15.2, 1.0, 0), ("rev " + REV, 92.8, 17.4, 1.0, 0),
         ("TEENSY USB SIDE", 41.0, 2.5, 1.2, 0)]
 for i, t in enumerate(("Pins, left to right:", "Tach: GND TACH --", "Light: switched, +12V", "12 V light, 0.25 A max")):
     SILK.append((t, 89.5 + 1.8 * i, 48.0, 0.8, 90))

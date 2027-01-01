@@ -6,8 +6,8 @@
 	(paper "A2")
 	(title_block
 		(title "YamuraLog A/D daughter - 8 ports, 3.3/5/12 V sensors")
-		(date "2026-12-30")
-		(rev "C")
+		(date "2026-12-31")
+		(rev "D")
 		(company "Yamura Motors LLC")
 		(comment 1 "2-layer through-hole A/D daughter: 8 ports, jumpers for sensor supply, range and pull-up")
 	)
@@ -2763,247 +2763,6 @@
 			)
 		)
 		(symbol
-			"Device:LED"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property
-				"Reference"
-				"D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Value"
-				"LED"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Footprint"
-				""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Datasheet"
-				""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Description"
-				"Light emitting diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Sim.Pins"
-				"1=K 2=A"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"ki_keywords"
-				"LED diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"ki_fp_filters"
-				"LED* LED_SMD:* LED_THT:*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol
-				"LED_0_1"
-				(polyline
-					(pts
-						(xy -3.048 -0.762)
-						(xy -4.572 -2.286)
-						(xy -3.81 -2.286)
-						(xy -4.572 -2.286)
-						(xy -4.572 -1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.778 -0.762)
-						(xy -3.302 -2.286)
-						(xy -2.54 -2.286)
-						(xy -3.302 -2.286)
-						(xy -3.302 -1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 0)
-						(xy 1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -1.27)
-						(xy -1.27 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -1.27)
-						(xy 1.27 1.27)
-						(xy -1.27 0)
-						(xy 1.27 -1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol
-				"LED_1_1"
-				(pin
-					passive
-					line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name
-						"K"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number
-						"1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin
-					passive
-					line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name
-						"A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number
-						"2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol
 			"power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -3601,29 +3360,9 @@
 		(at 58.42 63.5)
 		(uuid "9f57543f-3575-528b-aa7d-2ffce4aef28c")
 	)
-	(global_label
-		"LED_DRV"
-		(shape passive)
-		(at 83.82 63.5 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
+	(no_connect
+		(at 83.82 63.5)
 		(uuid "68cbda30-c027-55dd-8eba-5b56db8f922b")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 83.82 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
 	(global_label
 		"AD0"
@@ -16410,242 +16149,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 71.12 330.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "8e4c017c-bdc1-55a9-a6b0-21aa9de41cc5")
-		(property
-			"Reference"
-			"R1"
-			(at 71.12 326.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Value"
-			"1k"
-			(at 71.12 334.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Footprint"
-			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 71.12 330.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Datasheet"
-			""
-			(at 71.12 330.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin
-			"1"
-			(uuid "69d9e639-71dd-5439-9158-1f845a91e56f")
-		)
-		(pin
-			"2"
-			(uuid "914191c8-f759-5d15-900d-cd9a19c018c1")
-		)
-		(instances
-			(project
-				"YamuraADDaughter_T41"
-				(path
-					"/818f4321-5f18-514d-b793-fedbcf467964"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label
-		"LED_DRV"
-		(shape passive)
-		(at 71.12 326.39 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "daacea2d-cfdd-56a6-81c4-ba8ceb40e851")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 71.12 326.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label
-		"LED_A"
-		(shape passive)
-		(at 71.12 334.01 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6a21234b-a368-53c0-b3d0-ec365274a206")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 71.12 334.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 101.6 330.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "cefdbd34-666d-50ca-94fe-7d66e905184e")
-		(property
-			"Reference"
-			"D1"
-			(at 101.6 326.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Value"
-			"Status (green)"
-			(at 101.6 334.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Footprint"
-			"LED_THT:LED_D3.0mm"
-			(at 101.6 330.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Datasheet"
-			""
-			(at 101.6 330.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin
-			"1"
-			(uuid "6696a8ff-d003-5ac8-aade-4c58c539f715")
-		)
-		(pin
-			"2"
-			(uuid "5cbee6cc-1db9-55de-a66d-f31c37b98c43")
-		)
-		(instances
-			(project
-				"YamuraADDaughter_T41"
-				(path
-					"/818f4321-5f18-514d-b793-fedbcf467964"
-					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label
-		"GND"
-		(shape passive)
-		(at 97.79 330.2 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e5f94af5-29e8-5df7-8158-4dce33efffaf")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 97.79 330.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label
-		"LED_A"
-		(shape passive)
-		(at 105.41 330.2 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "94a27cb9-bf9b-54a1-9ac4-f3c2b95c9b7d")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 105.41 330.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 30.48 30.48 0)
 		(unit 1)
@@ -16653,7 +16156,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "4a1a28a2-264d-56ef-9a96-3f3e5a7067af")
+		(uuid "8e4c017c-bdc1-55a9-a6b0-21aa9de41cc5")
 		(property
 			"Reference"
 			"#FLG01"
@@ -16698,7 +16201,7 @@
 		)
 		(pin
 			"1"
-			(uuid "488d8dd2-c604-579f-90d1-0e16cf6ba611")
+			(uuid "69d9e639-71dd-5439-9158-1f845a91e56f")
 		)
 		(instances
 			(project
@@ -16722,7 +16225,7 @@
 			)
 			(justify right)
 		)
-		(uuid "12683301-0d52-5ab2-a399-fb4861c12dc7")
+		(uuid "914191c8-f759-5d15-900d-cd9a19c018c1")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -16743,7 +16246,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "61312315-3525-526e-8eda-c675a3dda13b")
+		(uuid "daacea2d-cfdd-56a6-81c4-ba8ceb40e851")
 		(property
 			"Reference"
 			"#FLG02"
@@ -16788,7 +16291,7 @@
 		)
 		(pin
 			"1"
-			(uuid "9da5cefe-c2fe-5c13-ae8f-c62cfee04c00")
+			(uuid "6a21234b-a368-53c0-b3d0-ec365274a206")
 		)
 		(instances
 			(project
@@ -16812,7 +16315,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b581e0e3-a94b-5187-9157-2afc5fe002d1")
+		(uuid "cefdbd34-666d-50ca-94fe-7d66e905184e")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -16833,7 +16336,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "b66577b1-c8d4-5db7-8591-22b6767c79e7")
+		(uuid "6696a8ff-d003-5ac8-aade-4c58c539f715")
 		(property
 			"Reference"
 			"#FLG03"
@@ -16878,7 +16381,7 @@
 		)
 		(pin
 			"1"
-			(uuid "924f8c74-2a21-56c0-b3c4-8c12684b8433")
+			(uuid "5cbee6cc-1db9-55de-a66d-f31c37b98c43")
 		)
 		(instances
 			(project
@@ -16902,7 +16405,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b7fec8b4-5201-52d9-b8cf-0965be7bde3d")
+		(uuid "e5f94af5-29e8-5df7-8158-4dce33efffaf")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -16923,7 +16426,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "709c68ca-9a9b-56a3-a64e-8bc13ff174fc")
+		(uuid "94a27cb9-bf9b-54a1-9ac4-f3c2b95c9b7d")
 		(property
 			"Reference"
 			"#FLG04"
@@ -16968,7 +16471,7 @@
 		)
 		(pin
 			"1"
-			(uuid "c36445fd-36c5-51ca-a13c-a5eb4cb4960b")
+			(uuid "4a1a28a2-264d-56ef-9a96-3f3e5a7067af")
 		)
 		(instances
 			(project
@@ -16992,7 +16495,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d3a16b69-53a5-505c-862b-07f742a14a67")
+		(uuid "488d8dd2-c604-579f-90d1-0e16cf6ba611")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -17015,7 +16518,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "61f78f21-4ea5-5f3b-9c53-9d522c18e6f2")
+		(uuid "12683301-0d52-5ab2-a399-fb4861c12dc7")
 	)
 	(text
 		"JP1n sensor supply: one jumper from OUT to 3.3 V, 5 V or 12 V. JP2n range: 5V = x0.600, 12V = x0.194, no jumper = 1:1 (3.3 V sensors, all digital signals)."
@@ -17027,7 +16530,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "39889700-4d39-5343-9204-c3a0e1137b70")
+		(uuid "61312315-3525-526e-8eda-c675a3dda13b")
 	)
 	(text
 		"JP3n pull-up 4.7k to 3.3 V: switches, open-collector outputs, thermistors. The followers run from 3.3 V, so the Teensy pins can't be over-driven."
@@ -17039,7 +16542,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4d086ea4-e375-5dec-8351-a82500cdd11b")
+		(uuid "9da5cefe-c2fe-5c13-ae8f-c62cfee04c00")
 	)
 	(sheet_instances
 		(path

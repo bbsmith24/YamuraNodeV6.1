@@ -10,7 +10,7 @@ Single source of truth for parts, placement and connectivity (same flow as the b
 
 BOARD_W, BOARD_H = 99.5, 68.0            # same outline and holes as the base board
 TITLE = "YamuraLog GPS daughter - SparkFun ZOE-M8Q (GPS-15193)"
-REV = "A"
+REV = "B"                               # B: status LED removed (the Teensy's own LED shows the same)
 NAME = "YamuraGPSDaughter_T41"
 LIB = "YamuraGPS"
 
@@ -26,7 +26,7 @@ POWER_NETS = ["+3V3", "GPS_3V3"]
 
 def hp(teensy): return str(teensy + 7)
 HDR_NETS = {"2": "GND", "3": "GND", "6": "GND", "49": "GND", "50": "GND", "47": "+3V3", "48": "+3V3",
-            hp(18): "SDA", hp(19): "SCL", hp(9): "T9_PPS", hp(13): "LED_STATUS", hp(22): "LED_GPS"}
+            hp(18): "SDA", hp(19): "SCL", hp(9): "T9_PPS", hp(22): "LED_GPS"}
 
 ALT = {0: "RX1/CRX2/CS1", 1: "TX1/CTX2/MISO1", 7: "RX2", 8: "TX2", 10: "CS", 11: "MOSI", 12: "MISO",
        13: "SCK/LED", 14: "A0/TX3", 15: "A1/RX3", 16: "A2/RX4/SCL1", 17: "A3/TX4/SDA1", 18: "A4/SDA",
@@ -73,8 +73,6 @@ PARTS = [
     dict(ref="C2", value="100nF", fp=DISC, pos=(51.3, 41.0), rot=0, side="F", ref_pos=(53.8, 41.0), ref_size=0.8, sym="Device:C",
          pins={"1": "GPS_3V3", "2": "GND"}),
     res("R2", "1k", 55.0, 22.0, "GPS_PPS", "T9_PPS"),
-    res("R3", "1k", 88.9, 25.0, "LED_STATUS", "LEDS_A"),
-    led("D1", "Status (yellow)", 91.5, 30.0, "LEDS_A"),
     res("R4", "1k", 88.9, 39.5, "LED_GPS", "LEDG_A"),
     led("D2", "GPS (green)", 91.5, 44.5, "LEDG_A"),
 ]
@@ -85,7 +83,7 @@ for a, b in (((ANT_X - 6.5, BOARD_H - 0.6), (ANT_X - 6.5, 54.0)), ((ANT_X - 6.5,
 CIRCLES = []
 
 SILK = [("YamuraLog", 92.8, 13.0, 1.0, 0), ("GPS", 92.8, 15.2, 1.0, 0), ("rev " + REV, 92.8, 17.4, 1.0, 0),
-        ("STATUS", 92.8, 33.2, 0.8, 0), ("GPS", 92.8, 47.7, 0.8, 0), ("satellites", 92.8, 49.2, 0.8, 0),
+        ("GPS", 92.8, 47.7, 0.8, 0), ("satellites", 92.8, 49.2, 0.8, 0),
         ("SparkFun ZOE-M8Q", GPS_POS[0] + 12.7, GPS_POS[1] + 12.0, 1.0, 0), ("GPS-15193", GPS_POS[0] + 12.7, GPS_POS[1] + 14.0, 1.0, 0),
         ("ANTENNA", ANT_X, 57.0, 1.2, 0), ("SMA in the", ANT_X, 60.0, 0.9, 0), ("box wall", ANT_X, 61.6, 0.9, 0), ("keep clear", ANT_X, 64.5, 0.9, 0),
         ("CAN BUS (DB9) SIDE", 55.0, BOARD_H - 2.5, 1.2, 0), ("TEENSY USB SIDE", 41.0, 2.5, 1.2, 0)]

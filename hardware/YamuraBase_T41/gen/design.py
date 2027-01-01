@@ -19,7 +19,7 @@ BOARD_W, BOARD_H = 99.5, 68.0             # under 100 x 100 mm: the board makers
 # Mounting holes, shared with the daughter: box - standoff - base - 11 mm standoff - daughter.
 HOLE_PITCH_X, HOLE_PITCH_Y = 92.5, 54.88
 TITLE = "YamuraLog base board - Teensy 4.1"
-REV = "D"                         # D: CAN module socket A2 turned round for a module fitted chip side up; C: 9.5 mm narrower (right side); B: DB9 females for the bus, all power from the bus
+REV = "E"                         # E: power LED removed (closed box); D: CAN module socket A2 turned round for a module fitted chip side up; C: 9.5 mm narrower (right side); B: DB9 females for the bus, all power from the bus
 NAME = "YamuraBase_T41"          # KiCad project name
 LIB = "YamuraBase"               # project symbol / footprint library name
 
@@ -139,10 +139,6 @@ PARTS = [
          pins={"1": "+3V3_T", "2": "GND"}),
     dict(ref="C8", value="10uF X7R", fp=DISC, pos=(65.5, 4.5), rot=0, side="B", ref_pos=(63.0, 2.1),
          sym="Device:C", pins={"1": "+3V3_T", "2": "GND"}),
-    dict(ref="R1", value="1k", fp="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
-         pos=(20.0, 43.0), rot=0, side="B", sym="Device:R", pins={"1": "LED_A", "2": "+5V"}),
-    dict(ref="D4", value="LED 3mm (power)", fp="LED_THT:LED_D3.0mm", pos=(8.0, 48.0), rot=0, side="B",
-         sym="Device:LED", pins={"1": "GND", "2": "LED_A"}),              # pad1 = cathode
 ] + [dict(ref=f"H{i+1}", value="M3", hide_ref=True, fp="MountingHole:MountingHole_3.2mm_M3", pos=xy, rot=0,
           side="F", sym="Mechanical:MountingHole", pins={}) for i, xy in enumerate(CORNER_HOLES)]
 

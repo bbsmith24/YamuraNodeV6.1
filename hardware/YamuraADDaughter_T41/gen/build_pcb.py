@@ -127,7 +127,7 @@ def main():
             text(board, s_, x_, y_, 0.8, layer=silk(p))
     F, B = pcbnew.F_SilkS, pcbnew.B_SilkS
     for t, x, y, size, ang in D.SILK: text(board, t, x, y, size, F, ang)
-    for t, y, size in (("YamuraLog", 13.0, 1.0), ("A/D daughter", 15.2, 1.0), ("rev " + D.REV, 17.4, 1.0), ("STATUS", 33.0, 0.8)):
+    for t, y, size in (("YamuraLog", 13.0, 1.0), ("A/D daughter", 15.2, 1.0), ("rev " + D.REV, 17.4, 1.0)):
         text(board, t, 92.8, y, size, F)
     for i, t in enumerate(("Sensor pins (left to right):", "ports 0-3  V+ SIG GND", "ports 4-7  GND SIG V+", "T jumper: sensor supply",
                            "Range: 5V / 12V sensor", "none = 3.3V or digital", "PU: 4.7k to 3.3V")):

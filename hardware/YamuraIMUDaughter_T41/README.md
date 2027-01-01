@@ -1,4 +1,4 @@
-# YamuraLog IMU daughter board (rev A)
+# YamuraLog IMU daughter board (rev B)
 
 The IMU node's daughter, stacked on the [base board](../YamuraBase_T41/README.md). It carries the **Adafruit 4502**
 breakout: an ISM330DHCX accelerometer and gyro.
@@ -28,7 +28,6 @@ The arrows on the silkscreen are the sensor's own axes, the same as those printe
 | INT1 | 2 | data-ready signal. **Not used by the firmware yet** |
 | VIN | - | 3.3 V from the base, through R1 with C1 and C2 as a noise filter |
 | GND | - | both GND pins |
-| - | 13 | D1, status LED: on for a moment at power-up |
 
 - **The breakout runs from 3.3 V only, never 5 V.** It pulls SDA and SCL up to its supply, and the Teensy's pins aren't 5 V tolerant.
 - R2 and R3 add 4.7 k I2C pull-ups; the breakout's own 10 k is weak for 400 kHz.
@@ -65,8 +64,9 @@ own parts list.
 connection in the finished board), ERC and DRC. It discards hand edits made in KiCad. STEP model:
 `../step/YamuraIMUDaughter_T41.step`.
 
-## Check results (rev A)
+## Check results (rev B)
 
 - **ERC:** 0. **DRC with schematic parity:** 0 errors, 0 warnings, 0 unconnected pads, 0 mismatches.
 - The header, its signals and the mounting holes line up with base board rev C.
+- Rev B only removes the status LED. The Teensy's own LED, also on pin 13, shows the node's status; it can only be seen with the box open.
 - Not built or tested.

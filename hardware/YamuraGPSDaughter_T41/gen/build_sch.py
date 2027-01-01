@@ -123,7 +123,7 @@ def build_local_lib():
 # ------------------------------------------------------------------ placement on the sheet (A3, mm)
 SCH_POS = {"J1": (71.12, 91.44), "A1": (180.34, 63.5),
            "R1": (254.0, 45.72), "C1": (284.48, 45.72), "C2": (314.96, 45.72), "R2": (254.0, 83.82),
-           "R3": (254.0, 121.92), "D1": (284.48, 121.92), "R4": (325.12, 121.92), "D2": (355.6, 121.92)}
+           "R4": (325.12, 121.92), "D2": (355.6, 121.92)}
 LABEL_ANG = {0: 180, 180: 0, 90: 270, 270: 90}
 
 def prop(name, val, x, y, hide=False, ang=0):
@@ -183,7 +183,7 @@ def main():
         place("power:PWR_FLAG", f"#FLG0{i+1}", "PWR_FLAG", "", 30.48 + 20.32 * i, 30.48, {"1": net}, in_bom=False, on_board=False)
     # notes
     notes = [
-        (25.4, 187.96, "GPS daughter: stacks 11 mm above YamuraBase_T41; J1 = male 2x25 on the underside into the base's J5. Pins match YamuraNode_GPS (I2C 18/19, LEDs 13 and 22)."),
+        (25.4, 187.96, "GPS daughter: stacks 11 mm above YamuraBase_T41; J1 = male 2x25 on the underside into the base's J5. Pins match YamuraNode_GPS (I2C 18/19, LED 22)."),
         (25.4, 194.31, "A1 has no regulator: 3.3 V only, from the base board, filtered by R1/C1/C2. Its 2.2k I2C pull-ups are used: leave its I2C jumper closed."),
         (25.4, 200.66, "PPS to Teensy 9 is wired but the firmware doesn't use it yet. Antenna: U.FL on A1, by cable to an SMA in the box wall."),
     ]

@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "YamuraLog IMU daughter - Adafruit 4502 (ISM330DHCX)")
-		(date "2026-12-30")
-		(rev "A")
+		(date "2026-12-31")
+		(rev "B")
 		(company "Yamura Motors LLC")
 		(comment 1 "2-layer through-hole; ISM330DHCX breakout on I2C")
 	)
@@ -1924,247 +1924,6 @@
 			(embedded_fonts no)
 		)
 		(symbol
-			"Device:LED"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property
-				"Reference"
-				"D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Value"
-				"LED"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Footprint"
-				""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Datasheet"
-				""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Description"
-				"Light emitting diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"Sim.Pins"
-				"1=K 2=A"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"ki_keywords"
-				"LED diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property
-				"ki_fp_filters"
-				"LED* LED_SMD:* LED_THT:*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol
-				"LED_0_1"
-				(polyline
-					(pts
-						(xy -3.048 -0.762)
-						(xy -4.572 -2.286)
-						(xy -3.81 -2.286)
-						(xy -4.572 -2.286)
-						(xy -4.572 -1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.778 -0.762)
-						(xy -3.302 -2.286)
-						(xy -2.54 -2.286)
-						(xy -3.302 -2.286)
-						(xy -3.302 -1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 0)
-						(xy 1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -1.27)
-						(xy -1.27 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -1.27)
-						(xy 1.27 1.27)
-						(xy -1.27 0)
-						(xy 1.27 -1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol
-				"LED_1_1"
-				(pin
-					passive
-					line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name
-						"K"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number
-						"1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin
-					passive
-					line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name
-						"A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number
-						"2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol
 			"power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -2722,29 +2481,9 @@
 		(at 58.42 83.82)
 		(uuid "ce80233b-badc-51f6-b372-a42eff70c924")
 	)
-	(global_label
-		"LED_STATUS"
-		(shape passive)
-		(at 83.82 83.82 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
+	(no_connect
+		(at 83.82 83.82)
 		(uuid "3ac66562-a95e-58eb-9895-fec3e57c2c26")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 83.82 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
 	(no_connect
 		(at 58.42 86.36)
@@ -3871,242 +3610,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 254 121.92 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "9773b516-400c-5e83-ab13-e72adc9e1e40")
-		(property
-			"Reference"
-			"R4"
-			(at 254 118.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Value"
-			"1k"
-			(at 254 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Footprint"
-			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 254 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Datasheet"
-			""
-			(at 254 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin
-			"1"
-			(uuid "5b671215-5e4f-5377-ad87-73057baac006")
-		)
-		(pin
-			"2"
-			(uuid "3e693d0c-7afd-5c9d-8b31-86df3faf20d7")
-		)
-		(instances
-			(project
-				"YamuraIMUDaughter_T41"
-				(path
-					"/da2a3cf5-fc72-5d7b-8513-67103a65787d"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label
-		"LED_STATUS"
-		(shape passive)
-		(at 254 118.11 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "061a62d8-a5cf-535d-b5c6-db9504504c64")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 254 118.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label
-		"LED_A"
-		(shape passive)
-		(at 254 125.73 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d57866b4-a13a-5b6d-9044-6ccb4ed299d7")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 254 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 284.48 121.92 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "bd9caa06-2d89-5517-8425-09fa6d024050")
-		(property
-			"Reference"
-			"D1"
-			(at 284.48 118.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Value"
-			"Status (green)"
-			(at 284.48 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Footprint"
-			"LED_THT:LED_D3.0mm"
-			(at 284.48 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Datasheet"
-			""
-			(at 284.48 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin
-			"1"
-			(uuid "8220d5ce-c3b7-59f1-b21b-4b9982787d9a")
-		)
-		(pin
-			"2"
-			(uuid "a3316d64-2ebe-5392-8d0f-80a05c6e2c83")
-		)
-		(instances
-			(project
-				"YamuraIMUDaughter_T41"
-				(path
-					"/da2a3cf5-fc72-5d7b-8513-67103a65787d"
-					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label
-		"GND"
-		(shape passive)
-		(at 280.67 121.92 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "cbe89e5f-f4e7-5352-904b-481c0eb7912a")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 280.67 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label
-		"LED_A"
-		(shape passive)
-		(at 288.29 121.92 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "26415135-fd75-5994-87f4-3c024ba13315")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 288.29 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 30.48 30.48 0)
 		(unit 1)
@@ -4114,7 +3617,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "57603a80-173c-5268-885e-3098ebacfcc0")
+		(uuid "9773b516-400c-5e83-ab13-e72adc9e1e40")
 		(property
 			"Reference"
 			"#FLG01"
@@ -4159,7 +3662,7 @@
 		)
 		(pin
 			"1"
-			(uuid "b1fdeb3e-bec6-5093-8c78-175a6b93cd2e")
+			(uuid "5b671215-5e4f-5377-ad87-73057baac006")
 		)
 		(instances
 			(project
@@ -4183,7 +3686,7 @@
 			)
 			(justify right)
 		)
-		(uuid "aeb18a04-ccfa-511b-9360-e19c68537e3e")
+		(uuid "3e693d0c-7afd-5c9d-8b31-86df3faf20d7")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4204,7 +3707,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "8e8064d3-3b82-5e4d-94ce-433941d361e9")
+		(uuid "061a62d8-a5cf-535d-b5c6-db9504504c64")
 		(property
 			"Reference"
 			"#FLG02"
@@ -4249,7 +3752,7 @@
 		)
 		(pin
 			"1"
-			(uuid "5eea3516-29c5-5c56-9834-f414adb0b2d3")
+			(uuid "d57866b4-a13a-5b6d-9044-6ccb4ed299d7")
 		)
 		(instances
 			(project
@@ -4273,7 +3776,7 @@
 			)
 			(justify right)
 		)
-		(uuid "144bcb26-29eb-57eb-9261-82963d553476")
+		(uuid "bd9caa06-2d89-5517-8425-09fa6d024050")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4294,7 +3797,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "23dc3d5c-8c99-5ba8-9c57-68dba132e317")
+		(uuid "8220d5ce-c3b7-59f1-b21b-4b9982787d9a")
 		(property
 			"Reference"
 			"#FLG03"
@@ -4339,7 +3842,7 @@
 		)
 		(pin
 			"1"
-			(uuid "d6f490e8-5965-5d64-9b88-31f70fb16f55")
+			(uuid "a3316d64-2ebe-5392-8d0f-80a05c6e2c83")
 		)
 		(instances
 			(project
@@ -4363,7 +3866,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b9b4cdee-cd47-5b5c-b1fb-3156dd227456")
+		(uuid "cbe89e5f-f4e7-5352-904b-481c0eb7912a")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4377,7 +3880,7 @@
 		)
 	)
 	(text
-		"IMU daughter: stacks 11 mm above YamuraBase_T41; J1 = male 2x25 on the underside into the base's J5. Pins match YamuraNode_Accel (I2C 18/19, LED 13)."
+		"IMU daughter: stacks 11 mm above YamuraBase_T41; J1 = male 2x25 on the underside into the base's J5. Pins match YamuraNode_Accel (I2C 18/19, INT1 2)."
 		(exclude_from_sim no)
 		(at 25.4 187.96 0)
 		(effects
@@ -4386,7 +3889,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "515005bb-aec7-5b10-8dcd-d5caaeb2f3a3")
+		(uuid "26415135-fd75-5994-87f4-3c024ba13315")
 	)
 	(text
 		"A1 runs from 3.3 V only: the breakout pulls SDA and SCL up to its VIN, and the Teensy's pins aren't 5 V tolerant. I2C address 0x6A."
@@ -4398,7 +3901,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0c5be699-633d-5153-b944-eb5ff19ed764")
+		(uuid "57603a80-173c-5268-885e-3098ebacfcc0")
 	)
 	(text
 		"INT1 to Teensy 2 is wired but the firmware doesn't use it yet."
@@ -4410,7 +3913,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e7dbb410-8512-5cc3-adae-39a34d7f985e")
+		(uuid "b1fdeb3e-bec6-5093-8c78-175a6b93cd2e")
 	)
 	(sheet_instances
 		(path

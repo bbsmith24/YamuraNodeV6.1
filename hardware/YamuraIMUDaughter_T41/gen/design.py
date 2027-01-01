@@ -12,7 +12,7 @@ Single source of truth for parts, placement and connectivity (same flow as the b
 
 BOARD_W, BOARD_H = 99.5, 68.0            # same outline and holes as the base board
 TITLE = "YamuraLog IMU daughter - Adafruit 4502 (ISM330DHCX)"
-REV = "A"
+REV = "B"                               # B: status LED removed (the Teensy's own LED shows the same)
 NAME = "YamuraIMUDaughter_T41"
 LIB = "YamuraIMU"
 
@@ -28,7 +28,7 @@ POWER_NETS = ["+3V3", "IMU_3V3"]
 
 def hp(teensy): return str(teensy + 7)
 HDR_NETS = {"2": "GND", "3": "GND", "6": "GND", "49": "GND", "50": "GND", "47": "+3V3", "48": "+3V3",
-            hp(18): "SDA", hp(19): "SCL", hp(2): "IMU_INT1", hp(13): "LED_STATUS"}
+            hp(18): "SDA", hp(19): "SCL", hp(2): "IMU_INT1"}
 
 ALT = {0: "RX1/CRX2/CS1", 1: "TX1/CTX2/MISO1", 7: "RX2", 8: "TX2", 10: "CS", 11: "MOSI", 12: "MISO",
        13: "SCK/LED", 14: "A0/TX3", 15: "A1/RX3", 16: "A2/RX4/SCL1", 17: "A3/TX4/SDA1", 18: "A4/SDA",
@@ -72,9 +72,6 @@ PARTS = [
          pins={"1": "IMU_3V3", "2": "GND"}),
     res("R2", "4.7k", 66.0, 40.0, "SCL", "+3V3"),
     res("R3", "4.7k", 66.0, 44.0, "SDA", "+3V3"),
-    res("R4", "1k", 88.9, 25.0, "LED_STATUS", "LED_A"),
-    dict(ref="D1", value="Status (green)", fp="LED_THT:LED_D3.0mm", pos=(91.5, 30.0), rot=0, side="F", ref_pos=(96.1, 30.0), ref_size=0.8, sym="Device:LED",
-         pins={"1": "GND", "2": "LED_A"}),
 ]
 
 # ---------------------------------------------------------------- axes: X right, Y up the board, Z out of it (right-handed)
@@ -92,7 +89,6 @@ CIRCLES = [(AX, AY, 2.2, 0.4, False), (AX, AY, 0.5, 0.4, True)]      # circle wi
 SILK = [("+X", AX + ALEN + 3.0, AY, 2.5, 0), ("+Y", AX, AY - ALEN - 2.4, 2.5, 0), ("+Z up", AX - 0.5, AY + 4.0, 1.5, 0),
         ("SENSOR AXES", AX + 11.0, AY - 11.0, 1.2, 0),
         ("YamuraLog", 92.8, 13.0, 1.0, 0), ("IMU", 92.8, 15.2, 1.0, 0), ("rev " + REV, 92.8, 17.4, 1.0, 0),
-        ("STATUS", 92.8, 33.2, 0.8, 0),
         ("Adafruit 4502", IMU_POS[0] + 12.7, IMU_POS[1] + 8.5, 1.0, 0), ("SOLDER, no socket", IMU_POS[0] + 12.7, IMU_POS[1] + 10.3, 0.8, 0),
         ("3.3 V only", IMU_POS[0] + 12.7, IMU_POS[1] + 4.7, 0.8, 0),
         ("CAN BUS (DB9) SIDE", 41.0, BOARD_H - 2.5, 1.2, 0), ("TEENSY USB SIDE", 41.0, 2.5, 1.2, 0)]

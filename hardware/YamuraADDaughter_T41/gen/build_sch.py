@@ -118,8 +118,7 @@ def build_local_lib():
         '(fp_lib_table\n  (version 7)\n  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.pretty")(options "")(descr "YamuraLog A/D daughter project footprints"))\n)\n' % (D.LIB, D.LIB))
 
 # ------------------------------------------------------------------ placement on the sheet (A3, mm)
-SCH_POS = {"J1": (71.12, 71.12), "U1": (71.12, 152.4), "U2": (71.12, 215.9), "C1": (142.24, 330.2), "C2": (162.56, 330.2),
-           "R1": (71.12, 330.2), "D1": (101.6, 330.2)}
+SCH_POS = {"J1": (71.12, 71.12), "U1": (71.12, 152.4), "U2": (71.12, 215.9), "C1": (142.24, 330.2), "C2": (162.56, 330.2),}
 for _n in range(D.PORTS):       # one row per port
     _y = 40.64 + _n * 33.02
     for _r, _x in (("JP1%d", 160.02), ("F%d", 190.5), ("J1%d", 220.98), ("R1%d5", 251.46), ("JP3%d", 281.94), ("R1%d1", 312.42),

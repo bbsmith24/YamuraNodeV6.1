@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "YamuraLog GPS daughter - SparkFun ZOE-M8Q (GPS-15193)")
-		(date "2026-12-30")
-		(rev "A")
+		(date "2026-12-31")
+		(rev "B")
 		(company "Yamura Motors LLC")
 		(comment 1 "2-layer through-hole; ZOE-M8Q GPS breakout on I2C")
 	)
@@ -2678,29 +2678,9 @@
 		(at 58.42 83.82)
 		(uuid "bcf3b99e-2991-5274-9a33-99fc61a2c646")
 	)
-	(global_label
-		"LED_STATUS"
-		(shape passive)
-		(at 83.82 83.82 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
+	(no_connect
+		(at 83.82 83.82)
 		(uuid "87c7650d-4d29-5adf-9f64-8fda39948841")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 83.82 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
 	(no_connect
 		(at 58.42 86.36)
@@ -3694,249 +3674,13 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 254 121.92 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "60756644-bbdd-5109-833a-4fabb03b76d4")
-		(property
-			"Reference"
-			"R3"
-			(at 254 118.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Value"
-			"1k"
-			(at 254 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Footprint"
-			"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 254 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Datasheet"
-			""
-			(at 254 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin
-			"1"
-			(uuid "8f8121c1-6f46-591d-9a6b-b39968887be1")
-		)
-		(pin
-			"2"
-			(uuid "737d100d-4991-5fe4-aaa0-8ed417d6767a")
-		)
-		(instances
-			(project
-				"YamuraGPSDaughter_T41"
-				(path
-					"/ae66df83-b60b-596f-b2d9-b890553664fc"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label
-		"LED_STATUS"
-		(shape passive)
-		(at 254 118.11 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "624521ab-7a07-5a2f-bf74-3736315f669c")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 254 118.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label
-		"LEDS_A"
-		(shape passive)
-		(at 254 125.73 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8e02bc52-20a0-50cd-94d0-abe85d9ae78d")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 254 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 284.48 121.92 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "32c88aeb-ea9d-5218-9a5e-f170c7a6188c")
-		(property
-			"Reference"
-			"D1"
-			(at 284.48 118.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Value"
-			"Status (yellow)"
-			(at 284.48 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Footprint"
-			"LED_THT:LED_D3.0mm"
-			(at 284.48 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property
-			"Datasheet"
-			""
-			(at 284.48 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin
-			"1"
-			(uuid "dddc5ad4-4b50-57c2-acd4-763380fe43ae")
-		)
-		(pin
-			"2"
-			(uuid "0ed6fcb4-ee66-55cd-8b74-0f8d1bdab4ae")
-		)
-		(instances
-			(project
-				"YamuraGPSDaughter_T41"
-				(path
-					"/ae66df83-b60b-596f-b2d9-b890553664fc"
-					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label
-		"GND"
-		(shape passive)
-		(at 280.67 121.92 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "41ba7602-a211-567c-8b1d-f123588c59d2")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 280.67 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label
-		"LEDS_A"
-		(shape passive)
-		(at 288.29 121.92 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b0246766-9ad7-52d8-b9f8-de1e67bfdca9")
-		(property
-			"Intersheetrefs"
-			"${INTERSHEET_REFS}"
-			(at 288.29 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 325.12 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1b04d2ef-ef78-5508-92ff-80568475cf4a")
+		(uuid "60756644-bbdd-5109-833a-4fabb03b76d4")
 		(property
 			"Reference"
 			"R4"
@@ -3981,11 +3725,11 @@
 		)
 		(pin
 			"1"
-			(uuid "75af6449-0b80-5c50-b91c-9c908c8d46d5")
+			(uuid "8f8121c1-6f46-591d-9a6b-b39968887be1")
 		)
 		(pin
 			"2"
-			(uuid "6e2ef5c6-a9da-5bf7-a230-e3c3fd32794a")
+			(uuid "737d100d-4991-5fe4-aaa0-8ed417d6767a")
 		)
 		(instances
 			(project
@@ -4009,7 +3753,7 @@
 			)
 			(justify left)
 		)
-		(uuid "73e4929f-4aaa-53f6-9e64-f8a3a297007b")
+		(uuid "624521ab-7a07-5a2f-bf74-3736315f669c")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4033,7 +3777,7 @@
 			)
 			(justify right)
 		)
-		(uuid "22db78b5-a7f2-57f4-ad8f-ef835d8bc9c5")
+		(uuid "8e02bc52-20a0-50cd-94d0-abe85d9ae78d")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4054,7 +3798,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fee33ec7-b54b-5997-a924-59fce9b23bc0")
+		(uuid "32c88aeb-ea9d-5218-9a5e-f170c7a6188c")
 		(property
 			"Reference"
 			"D2"
@@ -4099,11 +3843,11 @@
 		)
 		(pin
 			"1"
-			(uuid "c8c55163-7ebc-556b-84ac-f9555ddab871")
+			(uuid "dddc5ad4-4b50-57c2-acd4-763380fe43ae")
 		)
 		(pin
 			"2"
-			(uuid "217cf136-2a94-5db6-9f23-3f948fb721d0")
+			(uuid "0ed6fcb4-ee66-55cd-8b74-0f8d1bdab4ae")
 		)
 		(instances
 			(project
@@ -4127,7 +3871,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c70a7789-ec00-5d80-9193-c3d15ec52814")
+		(uuid "41ba7602-a211-567c-8b1d-f123588c59d2")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4151,7 +3895,7 @@
 			)
 			(justify left)
 		)
-		(uuid "1965cf2f-a1cc-5441-8358-6f6114613ad1")
+		(uuid "b0246766-9ad7-52d8-b9f8-de1e67bfdca9")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4172,7 +3916,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "7eb3e70e-e80d-503f-a0ec-730de26915b3")
+		(uuid "1b04d2ef-ef78-5508-92ff-80568475cf4a")
 		(property
 			"Reference"
 			"#FLG01"
@@ -4217,7 +3961,7 @@
 		)
 		(pin
 			"1"
-			(uuid "0ced753a-c5f8-53b6-94de-d7ca0e145be9")
+			(uuid "75af6449-0b80-5c50-b91c-9c908c8d46d5")
 		)
 		(instances
 			(project
@@ -4241,7 +3985,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4cef4f6b-b48c-5a14-8353-74dbe995592d")
+		(uuid "6e2ef5c6-a9da-5bf7-a230-e3c3fd32794a")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4262,7 +4006,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "f01e8bef-07c4-5751-89db-f93106fc628f")
+		(uuid "73e4929f-4aaa-53f6-9e64-f8a3a297007b")
 		(property
 			"Reference"
 			"#FLG02"
@@ -4307,7 +4051,7 @@
 		)
 		(pin
 			"1"
-			(uuid "dea062df-3ee2-5e2c-b007-60d262b43c32")
+			(uuid "22db78b5-a7f2-57f4-ad8f-ef835d8bc9c5")
 		)
 		(instances
 			(project
@@ -4331,7 +4075,7 @@
 			)
 			(justify right)
 		)
-		(uuid "dbb5b060-5076-573f-8f86-136325e0f56a")
+		(uuid "fee33ec7-b54b-5997-a924-59fce9b23bc0")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4352,7 +4096,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "476d82f3-d86c-587a-ba13-1d320a92226b")
+		(uuid "c8c55163-7ebc-556b-84ac-f9555ddab871")
 		(property
 			"Reference"
 			"#FLG03"
@@ -4397,7 +4141,7 @@
 		)
 		(pin
 			"1"
-			(uuid "e30b8a45-425a-54d5-870e-234f9d6be0e0")
+			(uuid "217cf136-2a94-5db6-9f23-3f948fb721d0")
 		)
 		(instances
 			(project
@@ -4421,7 +4165,7 @@
 			)
 			(justify right)
 		)
-		(uuid "74228e09-7f69-54b6-85e7-7b51d34aa904")
+		(uuid "c70a7789-ec00-5d80-9193-c3d15ec52814")
 		(property
 			"Intersheetrefs"
 			"${INTERSHEET_REFS}"
@@ -4435,7 +4179,7 @@
 		)
 	)
 	(text
-		"GPS daughter: stacks 11 mm above YamuraBase_T41; J1 = male 2x25 on the underside into the base's J5. Pins match YamuraNode_GPS (I2C 18/19, LEDs 13 and 22)."
+		"GPS daughter: stacks 11 mm above YamuraBase_T41; J1 = male 2x25 on the underside into the base's J5. Pins match YamuraNode_GPS (I2C 18/19, LED 22)."
 		(exclude_from_sim no)
 		(at 25.4 187.96 0)
 		(effects
@@ -4444,7 +4188,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "65d332f5-8e79-5927-898a-ee43dfa7417a")
+		(uuid "1965cf2f-a1cc-5441-8358-6f6114613ad1")
 	)
 	(text
 		"A1 has no regulator: 3.3 V only, from the base board, filtered by R1/C1/C2. Its 2.2k I2C pull-ups are used: leave its I2C jumper closed."
@@ -4456,7 +4200,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "23f60a3e-9390-56b9-bceb-078075c24f84")
+		(uuid "7eb3e70e-e80d-503f-a0ec-730de26915b3")
 	)
 	(text
 		"PPS to Teensy 9 is wired but the firmware doesn't use it yet. Antenna: U.FL on A1, by cable to an SMA in the box wall."
@@ -4468,7 +4212,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b582eff1-2f5f-5bf4-b627-6d1a6692fe64")
+		(uuid "0ced753a-c5f8-53b6-94de-d7ca0e145be9")
 	)
 	(sheet_instances
 		(path

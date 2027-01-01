@@ -1,4 +1,4 @@
-# YamuraLog GPS daughter board (rev A)
+# YamuraLog GPS daughter board (rev B)
 
 The GPS node's daughter, stacked on the [base board](../YamuraBase_T41/README.md). It carries the **SparkFun GPS-15193**
 breakout, a u-blox ZOE-M8Q receiver with an external antenna.
@@ -15,7 +15,6 @@ Use this node or the GPS-RTK node on a bus, not both: they share CAN id 0x50.
 | PPS | 9, through 1 k | one pulse a second. **Not used by the firmware yet** |
 | 3V3 | - | the base board's 3.3 V, through R1 |
 | GND | - | |
-| - | 13 | D1, yellow: on for a moment at power-up |
 | - | 22 | D2, green: receiving satellites |
 
 - **3.3 V only, never 5 V:** the breakout has no regulator. It uses the base board's 3.3 V regulator. R1, C1 and C2 filter out
@@ -63,8 +62,9 @@ parts list.
 connection in the finished board), ERC and DRC. It discards hand edits made in KiCad. STEP model:
 `../step/YamuraGPSDaughter_T41.step`.
 
-## Check results (rev A)
+## Check results (rev B)
 
 - **ERC:** 0. **DRC with schematic parity:** 0 errors, 0 warnings, 0 unconnected pads, 0 mismatches.
 - The header, its signals and the mounting holes line up with base board rev C.
+- Rev B only removes the status LED. The Teensy's own LED, also on pin 13, shows the node's status; it can only be seen with the box open.
 - Not built or tested.
