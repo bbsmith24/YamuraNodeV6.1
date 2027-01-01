@@ -1,5 +1,5 @@
-// YamuraLog V6.1 (Teensy 4.0 CAN FD A2D+Digital node)
-// Teensy 4.0/CAN FD
+// YamuraLog V6.1 (Teensy 4.0/4.1 CAN FD A2D+Digital node)
+// Teensy 4.0 or 4.1/CAN FD
 //
 // Brian B. Smith
 // brianbsmith.com
@@ -86,7 +86,7 @@ void setup(void)
   Serial.begin(115200);
   delay(1000);
   #ifdef VERBOSE
-  Serial.println("YamuraLog A2D and Digital Node/Teensy 4.0");
+  Serial.println("YamuraLog A2D and Digital Node/Teensy 4.x");
   #endif
   digitalWrite(STATUS_LED, LOW);
   //

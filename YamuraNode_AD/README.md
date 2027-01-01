@@ -1,6 +1,6 @@
-# YamuraNode_AD — Teensy 4.0 port
+# YamuraNode_AD — Teensy 4.0 / 4.1
 
-This workspace contains a Teensy 4.0-ready PlatformIO project for the YamuraLog A2D+Digital node.
+This workspace contains a PlatformIO project for the Teensy 4.0 or 4.1 for the YamuraLog A2D+Digital node.
 
 Quick start (PlatformIO):
 
@@ -11,6 +11,8 @@ Quick start (PlatformIO):
 ```bash
 platformio run -e teensy40 --target upload
 ```
+
+For the base board stack (Teensy 4.1, `hardware/YamuraADDaughter_T41`), use `-e teensy41` instead.
 
 ## Ports
 

@@ -108,7 +108,7 @@ real parts before cutting**. Bending the fuses over could save about 3-4 mm of h
 
 1. Part numbers above, the MF-R025's size and the MCP6004's pinout and input current rating (2 mA) against the makers' datasheets.
 2. The daughter's underside clears the base's front parts at 11 mm: trim both boards' leads.
-3. The node firmware still builds for `teensy40`; build it for `teensy41` for this stack.
+3. Build the node firmware for this stack with `pio run -e teensy41` in `YamuraNode_AD` (its default is still the Teensy 4.0).
 
 ## Regenerating
 
