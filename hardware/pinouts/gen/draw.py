@@ -9,7 +9,7 @@ from model import load
 data = load()
 esc = html.escape
 ORDER = [("YamuraHubSB_T41", "Hub (rev M)"),
-         ("YamuraBase_T41", "Node base board (rev D)"),
+         ("YamuraBase_T41", "Node base board (rev E)"),
          ("YamuraADDaughter_T41", "A/D daughter"), ("YamuraGPSDaughter_T41", "GPS daughter"),
          ("YamuraGPSRTKDaughter_T41", "GPS-RTK daughter"), ("YamuraIMUDaughter_T41", "IMU daughter"),
          ("YamuraSpeedDaughter_T41", "Wheel speed daughter"), ("YamuraRPMDaughter_T41", "RPM daughter")]
@@ -36,22 +36,22 @@ def status(f):
     if "isplay" in v and len(f["pads"]) == 14:
         return OK, "Confirmed by the user on the real display, and matches the maker's drawing."
     if "AirLift" in v: return OK, "Confirmed by the user, and matches Adafruit's board file."
-    if "4502" in v: return OK, "Matches Adafruit's board file for the sister board (LSM6DSOX). Adafruit's file for 4502 itself was not found, so compare the printed labels."
-    if "15193" in v: return OK, "Matches SparkFun's board file, pin for pin."
-    if "RTK-SMA" in v: return OK, "Matches SparkFun's board file (v12-SMA), pin for pin."
+    if "4502" in v: return OK, "Confirmed by the user. Size 25.4 (pin side) x 17.8 mm (1.0 x 0.70 in)."
+    if "15193" in v: return OK, "Confirmed by the user, and matches SparkFun's board file, pin for pin."
+    if "RTK-SMA" in v: return OK, "Confirmed by the user, and matches SparkFun's board file (v12-SMA), pin for pin."
     if v == "H11L1": return OK, "Matches onsemi's datasheet (H11L1M)."
-    if v == "2N7000": return OK, "Matches onsemi's datasheet. Flat side as drawn. Other makers can differ."
+    if v == "2N7000": return OK, "Confirmed by the user, and matches onsemi's datasheet. Flat side as drawn. Other makers can differ."
     if v.startswith("R-78E"): return OK, "Confirmed by the user, and matches RECOM's datasheet. Body 11.6 x 8.5 x 10.4 mm, pins 2.0 mm in from the edge."
     if "VP230" in v: return OK, "Order confirmed by the user. Fit it chip side up: with the header on the right as you look at the back of the board, 3V3 is at the bottom."
 
-    if v.startswith("BC337"): return CHECK, "Datasheet not read. Check C-B-E with the flat side as drawn."
-    if "XIAO" in v: return CHECK, "Compare with the labels on the module, USB at the top as drawn."
+    if v.startswith("BC337"): return OK, "Confirmed by the user, and matches Diotec's datasheet: C-B-E, flat side as drawn. Buy Diotec BC337-40BK (other makers have dropped it)."
+    if "XIAO" in v: return OK, "Confirmed by the user. Size 21 x 17.8 (USB side) x 4 mm; USB at the top as drawn."
     if v == "Teensy 4.1": return OK, "Confirmed by the user."
-    if v.startswith(("MCP6004", "74HC14")): return CHECK, "Datasheet not read. Compare with it before ordering."
-    if "Micro-Fit" in v: return CHECK, "Check which end is pin 1 on the real header and plug."
+    if v.startswith(("MCP6004", "74HC14")): return OK, "Confirmed by the user."
+    if "Micro-Fit" in v: return OK, "Confirmed by the user, and matches Molex's drawing: facing the opening with the latch ridge on top, pin 1 is on the right."
     if "DB9" in v: return OK, "Confirmed by the user."
-    if v.startswith("1.5KE"): return CHECK, "The 1.5KE20A works one way round only: band to +12 V. (The CA version works either way.)"
-    if "JST" in v: return CHECK, "Check which end is pin 1 on the real header."
+    if v.startswith("1.5KE"): return OK, "Confirmed by the user. The 1.5KE20A works one way round only: band to +12 V. (The CA version works either way.)"
+    if "JST" in v: return OK, "Confirmed by the user, and matches JST's datasheet: facing the opening with the board underneath, pin 1 is on the left (the opposite end from the Micro-Fit)."
     return None, ""
 NOTE = {"To base J5": "Male pins on the underside, plugged into the base's J5. Seen from the top of the daughter.",
         "Daughter header": "Socket on the front. Pin numbers are the same as each daughter's J1."}
@@ -210,14 +210,7 @@ front = f'''<section class="first"><h1>YamuraLog hub and node boards: part pinou
 <li>Each part is seen from the side of the board it sits on, and turned so pin 1 is at or near the top. Hold your part the same way.</li>
 <li>Drawings of single parts are enlarged {S} times. Board maps are real size.</li></ul>
 <table class="t"><tr><th colspan="2">Marks</th></tr><tr><td class="okc">&#10003;</td><td>Confirmed by the user, or matches the maker's board file or datasheet</td></tr><tr><td class="ckc">&#9744;</td><td>Not confirmed yet: please check</td></tr></table></div>
-<h2>Please check these against your real parts</h2>
-<table class="t wide"><tr><th>Part</th><th>Boards</th><th>What to look at</th></tr>
-
-
-<tr><td>XIAO ESP32-S3</td><td>GPS-RTK A2</td><td>Labels on the module, USB at the top as drawn.</td></tr>
-<tr><td>BC337, MCP6004, 74HC14</td><td>RPM Q2, A/D U1 and U2, Wheel speed U1</td><td>The datasheet for the exact part you buy.</td></tr>
-<tr><td>Micro-Fit and JST XH connectors</td><td>All</td><td>Which end is pin 1 on the header and on its plug, before crimping any cable.</td></tr>
-<tr><td>1.5KE20A</td><td>Hub D2, Base D3</td><td>Band goes to +12 V. The schematic symbol shows a two-way part, but the 1.5KE20A is one-way.</td></tr></table></section>'''
+<h2>Review result</h2><p>Every part on the check list is confirmed (2026-12-31). Parts without a mark are ordinary capacitors, diodes, LEDs and pin headers: just fit them the right way round, as drawn.</p></section>'''
 css = '''@page{size:letter landscape;margin:9mm}*{box-sizing:border-box}body{font:9.5pt/1.35 Arial,Helvetica,sans-serif;color:#111;margin:0;background:#fff}
 section{break-before:page}section.first{break-before:auto}h1{font-size:18pt;margin:0 0 2mm}h2{font-size:13pt;margin:3mm 0 1.5mm}h3{font-size:9.5pt;margin:0 0 .5mm;font-weight:normal}p{margin:0 0 1.5mm}.v{color:#555;font-size:8pt}
 .row{display:flex;gap:5mm;align-items:flex-start;flex-wrap:nowrap}.row ul{margin:0;padding-left:5mm;max-width:150mm}.maps{display:flex;gap:3mm;flex-wrap:nowrap}.maps h3{font-weight:bold}
